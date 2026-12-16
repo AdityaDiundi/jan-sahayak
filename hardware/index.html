@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jan Sahayak — Upgraded Portrait 7" + 80mm Printer + Jetson (DP)</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
   <style>
     :root {
       --bg: #f4f2ed;
@@ -31,16 +32,60 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 20px 24px;
-      gap: 10px;
+      padding: 16px 24px 32px;
+      gap: 14px;
     }
 
     body.meshy-clean {
       background: #f3f2ee;
       justify-content: center;
     }
+    body.meshy-clean nav.site-nav,
     body.meshy-clean .hud-top,
     body.meshy-clean .spec-strip { display: none; }
+
+    /* Unified Site Navigation Bar */
+    nav.site-nav {
+      width: 100%;
+      max-width: 1120px;
+      position: sticky;
+      top: 12px;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 16px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 28px -16px rgba(20, 20, 20, 0.14);
+      flex-wrap: wrap;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
+    .nav-logo { width: 32px; height: 32px; object-fit: contain; display: block; }
+    .nav-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+    .nav-sub { font-size: 11px; color: var(--muted); line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--muted);
+      padding: 5px 11px; border-radius: 999px; transition: all 0.14s ease;
+    }
+    .nav-link:hover { color: var(--ink); background: rgba(20, 20, 20, 0.045); }
+    .nav-link.active { color: var(--ink); background: rgba(20, 20, 20, 0.08); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: #f9f8f5; border: 1px solid rgba(20,20,20,0.08); color: var(--ink);
+    }
+    .nav-pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); }
+    .nav-cta {
+      text-decoration: none; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 9px;
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+    }
+    .nav-cta:hover { background: #262626; }
+    @media (max-width: 960px) { .nav-pill { display: none; } }
 
     .hud-top {
       width: 100%;
@@ -150,6 +195,7 @@
       border-radius: 26px;
       background: linear-gradient(172deg, #efece5 0%, var(--shell) 58%, #e2ddd3 100%);
       transform: translateZ(61px);
+      transform-style: preserve-3d;
       box-shadow:
         inset 0 2px 3px rgba(255, 255, 255, 0.8),
         inset 0 -3px 6px rgba(20, 20, 20, 0.08),
@@ -276,6 +322,7 @@
       align-items: center;
       gap: 8px;
       position: relative;
+      transform-style: preserve-3d;
     }
 
     .chin-left-unit { display: flex; align-items: center; gap: 6px; }
@@ -307,6 +354,7 @@
       gap: 6px;
       position: relative;
       padding-top: 2px;
+      transform-style: preserve-3d;
     }
     .wordmark-mini {
       font-size: 11px;
@@ -323,28 +371,30 @@
       background: linear-gradient(180deg, #dad4c9, #eae5dc);
       box-shadow: inset 0 1.5px 2px rgba(45, 40, 34, 0.18), 0 1px 0 rgba(255, 255, 255, 0.78);
       position: relative;
+      transform-style: preserve-3d;
     }
     .printer-slot-dark { width: 100%; height: 4.5px; border-radius: 3px; background: #141414; }
 
-    /* True 80mm Scaled Thermal Slip (148px inside 359px = 80/194 proportion!) */
+    /* True 80mm Scaled Thermal Slip with Forward 3D Paper Curl */
     .slip-3d {
       position: absolute;
-      top: 8px;
+      top: 7px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 148px;
-      background: #ffffff;
+      width: 146px;
+      background: linear-gradient(180deg, #dcd9d0 0%, #f7f6f2 16%, #ffffff 48%, #f6f4ee 84%, #ebe8e0 100%);
       color: #141414;
-      border-radius: 0 0 7px 7px;
-      padding: 8px 10px;
+      border-radius: 0 0 8px 8px;
+      padding: 8px 10px 10px;
       font-size: 8.5px;
       line-height: 1.38;
-      box-shadow: 0 16px 30px -6px rgba(20, 20, 20, 0.32), 0 0 0 1px rgba(20, 20, 20, 0.1);
+      transform-origin: top center;
+      transform: translateX(-50%) translateZ(2px) rotateX(24deg);
+      box-shadow: 0 20px 26px -6px rgba(24, 20, 16, 0.34), 0 6px 12px -2px rgba(24, 20, 16, 0.14);
       z-index: 60;
       display: none;
     }
     .slip-3d.out { display: block; animation: slipDrop 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes slipDrop { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    @keyframes slipDrop { from { opacity: 0; transform: translateX(-50%) translateZ(0px) rotateX(4deg) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateZ(2px) rotateX(24deg) translateY(0); } }
 
     .ptt-dish-collar {
       position: relative;
@@ -638,9 +688,31 @@
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <a class="nav-brand" href="../">
+      <img class="nav-logo" src="./assets/logo.png" alt="Jan Sahayak shield logo" />
+      <div>
+        <div class="nav-title">Jan Sahayak</div>
+        <div class="nav-sub">Sovereign Offline Civic Legal-Aid</div>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="../">Overview</a>
+      <a class="nav-link" href="../kiosk-web/">Kiosk Demo</a>
+      <a class="nav-link active" href="./">3D Hardware</a>
+      <a class="nav-link" href="./jan_sahayak_7inch_enclosure.scad" download>CAD (.scad)</a>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-pill"><span class="nav-pill-dot"></span>0 Network Bytes</span>
+      <a class="nav-cta" href="../kiosk-web/">Launch Kiosk →</a>
+    </div>
+  </nav>
+
   <div class="hud-top">
     <div class="brand-title">
-      <span>JAN SAHAYAK · PORTRAIT 7" + 80MM PRINTER + JETSON (DP)</span>
+      <span>PORTRAIT 7" + 80MM PRINTER + JETSON (DP)</span>
       <span class="dim-pill">194 × 272 mm Front (22mm) · 66mm Rear Pod</span>
     </div>
     <div class="ctrl-group">
@@ -649,7 +721,7 @@
       <button class="btn-pill cam" onclick="setAngle('side', this)">Side (22→66mm)</button>
       <button class="btn-pill cam" onclick="setAngle('back', this)">Back Fan &amp; 80mm Roll</button>
       <button id="btn-xray" class="btn-pill teal" onclick="toggleXray()">X-Ray Internals &amp; DP</button>
-      <button id="btn-slip" class="btn-pill green" onclick="toggleSlip()">Test 80mm Slip</button>
+      <button id="btn-slip" class="btn-pill green active" onclick="toggleSlip()">80mm Slip</button>
       <button id="btn-meshy" class="btn-pill accent" onclick="toggleMeshyClean()">Meshy Input Mode</button>
     </div>
   </div>
@@ -751,7 +823,7 @@
             <span class="wordmark-mini">JAN SAHAYAK</span>
             <div class="printer-chamfer-bezel" onclick="toggleSlip()" style="cursor:pointer;" title="Click to toggle 80mm OPD slip">
               <div class="printer-slot-dark"></div>
-              <div id="slip-3d" class="slip-3d">
+              <div id="slip-3d" class="slip-3d out">
                 <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
                 <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
                 <div style="font-size:7.5px;color:#52525b;">मज़दूरी दावा · आधार + हाज़िरी पर्ची</div>
