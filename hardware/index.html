@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Sahayak — Upgraded Portrait 7" + 80mm Printer + Jetson (DP)</title>
+  <style>
+    :root {
+      --bg: #f4f2ed;
+      --grid-line: rgba(20, 20, 20, 0.04);
+      --shell: #ebe7df;
+      --shell-edge: #dad4c8;
+      --pod: #ded9ce;
+      --pod-edge: #cbc5b8;
+      --glass: #141414;
+      --terracotta: #c87a5b;
+      --teal: #0f766e;
+      --ink: #141414;
+      --muted: #5c5852;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 60%),
+        linear-gradient(165deg, #f6f4ef 0%, #ebe7de 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 20px 24px;
+      gap: 10px;
+    }
+
+    body.meshy-clean {
+      background: #f3f2ee;
+      justify-content: center;
+    }
+    body.meshy-clean .hud-top,
+    body.meshy-clean .spec-strip { display: none; }
+
+    .hud-top {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(20, 20, 20, 0.05);
+    }
+
+    .brand-title { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+    .dim-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--teal);
+      background: rgba(15, 118, 110, 0.09);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .btn-pill {
+      appearance: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn-pill:hover { border-color: rgba(20, 20, 20, 0.35); }
+    .btn-pill.active { background: #141414; color: #fff; border-color: #141414; }
+    .btn-pill.accent.active { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+    .btn-pill.teal.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .btn-pill.green.active { background: #15803d; border-color: #15803d; color: #fff; }
+
+    /* Extra bottom margin keeps extended 80mm slip above .spec-strip */
+    .stage-wrap {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 530px;
+      padding-bottom: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 20;
+      perspective: 1700px;
+      cursor: grab;
+      user-select: none;
+    }
+    .stage-wrap:active { cursor: grabbing; }
+
+    /* Scale 1.85px = 1mm:
+       Portrait Front : 194 x 272 x 22 mm -> 359 x 503 x 41 px (Z: +20 .. +61)
+       Stepped Pod    : 164 x 242 x 44 mm -> 303 x 448 x 81 px (Z: -61 .. +20)
+    */
+    .device-3d {
+      width: 359px;
+      height: 503px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-7deg) rotateY(-24deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .device-3d.dragging { transition: none; }
+
+    .front-slice {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: var(--shell-edge);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .pod-slice {
+      position: absolute;
+      width: 303px;
+      height: 448px;
+      left: 50%;
+      top: 50%;
+      margin-left: -151.5px;
+      margin-top: -224px;
+      border-radius: 22px;
+      background: var(--pod-edge);
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .device-3d.xray .front-slice,
+    .device-3d.xray .pod-slice { opacity: 0.12; }
+
+    .face-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: linear-gradient(172deg, #efece5 0%, var(--shell) 58%, #e2ddd3 100%);
+      transform: translateZ(61px);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.8),
+        inset 0 -3px 6px rgba(20, 20, 20, 0.08),
+        0 0 0 1px rgba(20, 20, 20, 0.09);
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      transition: background 0.25s ease;
+    }
+    .device-3d.xray .face-front {
+      background: rgba(235, 231, 223, 0.14);
+      box-shadow: inset 0 0 0 2px rgba(20, 20, 20, 0.22);
+    }
+
+    .face-front-rear-rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: #d9d3c7;
+      transform: rotateY(180deg) translateZ(-20px);
+      backface-visibility: hidden;
+      box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.12);
+    }
+
+    .cam-brow { width: 100%; height: 34px; display: flex; align-items: center; justify-content: center; }
+    .arducam-bezel {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #25272b, #141518);
+      box-shadow: 0 2px 5px rgba(20, 20, 20, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .m12-lens {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #2b3544 0%, #0d1014 60%, #030304 100%);
+      border: 1.5px solid #3c3f45;
+      position: relative;
+    }
+    .m12-lens::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(120, 185, 255, 0.65) 0%, #09131d 60%, #000 100%);
+    }
+
+    .lcd-bezel-tight {
+      width: 310px;
+      height: 344px;
+      background: var(--glass);
+      border-radius: 12px;
+      padding: 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.08), 0 2px 6px rgba(20, 20, 20, 0.16);
+      transition: background 0.25s ease;
+    }
+    .device-3d.xray .lcd-bezel-tight { background: rgba(20, 20, 20, 0.14); }
+
+    .lcd-active {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      background: #faf9f6;
+      overflow: hidden;
+      padding: 10px 12px;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .device-3d.xray .lcd-active { opacity: 0.15; }
+
+    .lcd-ui { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+    body.meshy-clean .lcd-active { background: #1a1e22; display: flex; align-items: center; justify-content: center; }
+    body.meshy-clean .lcd-ui { display: none; }
+    .meshy-clean-emblem { display: none; }
+    body.meshy-clean .meshy-clean-emblem { display: flex; align-items: center; justify-content: center; color: rgba(235, 231, 223, 0.5); }
+
+    .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #64605a; }
+    .lcd-listen-pill { background: rgba(15, 118, 110, 0.09); color: #0f766e; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+    .lcd-headline h1 { font-size: 14.5px; font-weight: 800; color: #141414; line-height: 1.22; letter-spacing: -0.02em; }
+    .lcd-headline p { font-size: 9px; color: #64605a; margin-top: 2px; }
+    .lcd-list { display: flex; flex-direction: column; gap: 6px; }
+    .lcd-row {
+      background: #fff;
+      border: 1px solid rgba(20, 20, 20, 0.09);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lcd-row .r-main { font-size: 9.5px; font-weight: 700; color: #141414; display: block; }
+    .lcd-row .r-sub { font-size: 7.5px; color: #64605a; display: block; }
+    .lcd-row .r-chev { color: #a8a29e; font-size: 11px; }
+    .lcd-foot { text-align: center; font-size: 7.5px; color: #78716c; border-top: 1px solid rgba(20, 20, 20, 0.06); padding-top: 4px; }
+
+    /* Unified Portrait Lower Chin housing 80mm OEM Thermal Slot */
+    .lower-chin {
+      width: 326px;
+      height: 82px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .chin-left-unit { display: flex; align-items: center; gap: 6px; }
+    .mic-chin-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #2f2d2a;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .flat-spk-grille {
+      width: 22px;
+      height: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 6px;
+      background: rgba(20, 20, 20, 0.03);
+    }
+    .spk-bar { height: 2px; width: 100%; border-radius: 2px; background: #6e6961; opacity: 0.72; }
+
+    .printer-module-face {
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+    .wordmark-mini { font-size: 7.5px; font-weight: 700; letter-spacing: 0.09em; color: #9e988e; text-shadow: 0 1px 0 rgba(255,255,255,0.7); }
+    .printer-chamfer-bezel {
+      width: 158px;
+      padding: 3.5px 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dad4c9, #eae5dc);
+      box-shadow: inset 0 1.5px 2px rgba(45, 40, 34, 0.18), 0 1px 0 rgba(255, 255, 255, 0.78);
+      position: relative;
+    }
+    .printer-slot-dark { width: 100%; height: 4.5px; border-radius: 3px; background: #141414; }
+
+    /* True 80mm Scaled Thermal Slip (148px inside 359px = 80/194 proportion!) */
+    .slip-3d {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      background: #ffffff;
+      color: #141414;
+      border-radius: 0 0 7px 7px;
+      padding: 8px 10px;
+      font-size: 8.5px;
+      line-height: 1.38;
+      box-shadow: 0 16px 30px -6px rgba(20, 20, 20, 0.32), 0 0 0 1px rgba(20, 20, 20, 0.1);
+      z-index: 60;
+      display: none;
+    }
+    .slip-3d.out { display: block; animation: slipDrop 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slipDrop { from { opacity: 0; transform: translateX(-50%) translateY(-10px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+    .ptt-dish-collar {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      padding: 3px;
+      background: #dbd5c9;
+      box-shadow: inset 0 1.5px 3px rgba(38, 34, 28, 0.2), 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ptt-dish-collar::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0f766e;
+      box-shadow: 0 0 4px rgba(15, 118, 110, 0.55);
+    }
+    .ptt-dish {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(130, 62, 38, 0.35);
+      background: radial-gradient(circle at 42% 35%, #d48667 0%, #c47353 62%, #b06041 100%);
+      box-shadow:
+        0 3px 7px -1px rgba(45, 32, 24, 0.24),
+        inset 0 1.5px 2px rgba(255, 234, 224, 0.34),
+        inset 0 -2px 4px rgba(118, 52, 28, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #faf8f4;
+    }
+
+    .face-pod-back {
+      position: absolute;
+      width: 303px;
+      height: 448px;
+      left: 50%;
+      top: 50%;
+      margin-left: -151.5px;
+      margin-top: -224px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, #dcd7cc 0%, #cec8bb 100%);
+      transform: rotateY(180deg) translateZ(61px);
+      backface-visibility: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 1px rgba(20, 20, 20, 0.14);
+    }
+    .pod-cleat-row { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; }
+    .keyhole { width: 20px; height: 32px; border-radius: 10px; background: rgba(20, 20, 20, 0.25); }
+    .pod-fan-grille {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(20, 20, 20, 0.16);
+      background: repeating-radial-gradient(circle, rgba(20, 20, 20, 0.18) 0 3px, transparent 3px 10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #2f2d2a;
+      text-align: center;
+    }
+    .pod-fan-grille span { background: #d5cfc3; padding: 2px 6px; border-radius: 6px; }
+    .pod-printer-door {
+      width: 246px;
+      height: 116px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(20, 20, 20, 0.24);
+      background: rgba(20, 20, 20, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #3f3d39;
+    }
+    .io-tag { padding: 2px 5px; border-radius: 4px; background: #232528; color: #fff; font-size: 7.5px; font-weight: 700; }
+    .io-tag.dp { background: #0f766e; }
+
+    .pod-side-right {
+      position: absolute;
+      width: 81px;
+      height: 400px;
+      left: 50%;
+      top: 50%;
+      margin-left: -40.5px;
+      margin-top: -200px;
+      transform: translateZ(-20px) translateX(151.5px) rotateY(90deg);
+      background: #cbc5b8;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 44px;
+      gap: 7px;
+      transition: opacity 0.25s ease;
+    }
+    .pod-side-left {
+      position: absolute;
+      width: 81px;
+      height: 400px;
+      left: 50%;
+      top: 50%;
+      margin-left: -40.5px;
+      margin-top: -200px;
+      transform: translateZ(-20px) translateX(-151.5px) rotateY(-90deg);
+      background: #cbc5b8;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 44px;
+      gap: 7px;
+      transition: opacity 0.25s ease;
+    }
+    .device-3d.xray .pod-side-right,
+    .device-3d.xray .pod-side-left { opacity: 0.25; }
+    .louver { width: 44px; height: 5px; border-radius: 3px; background: rgba(20, 20, 20, 0.3); }
+
+    .xray-internals {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .device-3d.xray .xray-internals { opacity: 1; }
+
+    .real-jetson {
+      position: absolute;
+      width: 190px;
+      height: 167px;
+      left: 50%;
+      top: 29%;
+      transform: translate(-50%, -50%) translateZ(-22px);
+      background: rgba(26, 32, 36, 0.9);
+      border: 2px solid #059669;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      color: #ecfdf5;
+    }
+    .jetson-fan {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid #34d399;
+      background: radial-gradient(circle, #111827 28%, #1f2937 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      color: #a7f3d0;
+    }
+    .jetson-io-bank { width: 100%; display: flex; justify-content: space-between; gap: 3px; padding-top: 4px; border-top: 1px dashed rgba(52, 211, 153, 0.45); }
+    .j-port { font-size: 6.5px; font-weight: 800; padding: 2px 3.5px; border-radius: 3px; background: #374151; color: #fff; }
+    .j-port.dp { background: #0d9488; }
+
+    .plenum-svg { position: absolute; inset: 0; width: 359px; height: 503px; transform: translateZ(16px); }
+
+    .real-lcd-pcb {
+      position: absolute;
+      width: 199px;
+      height: 306px;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%) translateZ(46px);
+      background: rgba(37, 99, 235, 0.16);
+      border: 2px dashed #2563eb;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px;
+      font-size: 8px;
+      font-weight: 700;
+      color: #1e40af;
+    }
+    .lcd-hdmi-edge { background: #2563eb; color: #fff; font-size: 7px; font-weight: 800; padding: 2px 5px; border-radius: 3px; }
+
+    .real-arducam {
+      position: absolute;
+      width: 66px;
+      height: 62px;
+      left: 50%;
+      top: 7%;
+      transform: translate(-50%, -50%) translateZ(42px);
+      background: rgba(17, 24, 39, 0.88);
+      border: 2px solid #8b5cf6;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #ddd6fe;
+      text-align: center;
+    }
+
+    .real-printer {
+      position: absolute;
+      width: 222px;
+      height: 111px;
+      left: 49%;
+      bottom: 10px;
+      transform: translate(-50%, 0) translateZ(-4px);
+      background: rgba(15, 118, 110, 0.24);
+      border: 2px solid #0f766e;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #064e3b;
+    }
+
+    .real-flat-spk {
+      position: absolute;
+      width: 44px;
+      height: 104px;
+      left: 14px;
+      bottom: 12px;
+      transform: translateZ(44px);
+      background: rgba(245, 158, 11, 0.28);
+      border: 2px solid #d97706;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 7px;
+      font-weight: 800;
+      color: #92400e;
+    }
+
+    .real-gpio-btn {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      right: 16px;
+      bottom: 34px;
+      transform: translateZ(52px);
+      background: rgba(200, 122, 91, 0.36);
+      border: 2px solid #c87a5b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 7px;
+      font-weight: 800;
+      color: #7c2d12;
+    }
+
+    .spec-strip {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .spec-card { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(20, 20, 20, 0.08); border-radius: 10px; padding: 8px 10px; font-size: 11px; }
+    .spec-card strong { display: block; font-size: 11px; color: var(--ink); margin-bottom: 2px; }
+    .spec-card span { color: var(--muted); font-size: 9.8px; line-height: 1.3; display: block; }
+  </style>
+</head>
+<body>
+  <div class="hud-top">
+    <div class="brand-title">
+      <span>JAN SAHAYAK · PORTRAIT 7" + 80MM PRINTER + JETSON (DP)</span>
+      <span class="dim-pill">194 × 272 mm Front (22mm) · 66mm Rear Pod</span>
+    </div>
+    <div class="ctrl-group">
+      <button class="btn-pill cam active" onclick="setAngle('hero', this)">3/4 Hero</button>
+      <button class="btn-pill cam" onclick="setAngle('front', this)">Front</button>
+      <button class="btn-pill cam" onclick="setAngle('side', this)">Side (22→66mm)</button>
+      <button class="btn-pill cam" onclick="setAngle('back', this)">Back Fan &amp; 80mm Roll</button>
+      <button id="btn-xray" class="btn-pill teal" onclick="toggleXray()">X-Ray Internals &amp; DP</button>
+      <button id="btn-slip" class="btn-pill green" onclick="toggleSlip()">Test 80mm Slip</button>
+      <button id="btn-meshy" class="btn-pill accent" onclick="toggleMeshyClean()">Meshy Input Mode</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap" id="stage-orbit">
+    <div class="device-3d" id="device-3d">
+      <!-- Front Shell Depth (22mm) -->
+      <div class="front-slice" style="transform: translateZ(56px);"></div>
+      <div class="front-slice" style="transform: translateZ(48px);"></div>
+      <div class="front-slice" style="transform: translateZ(40px);"></div>
+      <div class="front-slice" style="transform: translateZ(32px);"></div>
+      <div class="front-slice" style="transform: translateZ(24px);"></div>
+
+      <!-- Stepped Rear Pod Depth (44mm) -->
+      <div class="pod-slice" style="transform: translateZ(14px);"></div>
+      <div class="pod-slice" style="transform: translateZ(4px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-6px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-16px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-26px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-36px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-46px);"></div>
+      <div class="pod-slice" style="transform: translateZ(-56px);"></div>
+
+      <div class="face-front-rear-rim"></div>
+      <div class="pod-side-right"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
+      <div class="pod-side-left"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
+
+      <!-- Portrait X-Ray Internals -->
+      <div class="xray-internals">
+        <div class="real-jetson">
+          <div class="jetson-fan">Jetson Orin Nano 8GB<br/>103 × 90.5 × 35 mm<br/>25W Blower</div>
+          <div class="jetson-io-bank">
+            <span class="j-port">19V</span>
+            <span class="j-port dp">DP→HDMI</span>
+            <span class="j-port">USB×4</span>
+            <span class="j-port">RJ45</span>
+          </div>
+        </div>
+
+        <svg class="plenum-svg" viewBox="0 0 359 503" fill="none">
+          <path d="M144 232 L144 300 Q144 318 162 318 L194 318" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 3"/>
+          <rect x="86" y="306" width="114" height="16" rx="4" fill="#0f766e"/>
+          <text x="143" y="317" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">90° Active DP → FPC HDMI</text>
+          <path d="M184 232 L184 374" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M204 232 L258 232 L258 35 L208 35" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4 3"/>
+        </svg>
+
+        <div class="real-lcd-pcb">
+          <span>Waveshare 7" (C) Portrait<br/>107 × 164.9 × 8 mm</span>
+          <span class="lcd-hdmi-edge">HDMI + USB BOTTOM EDGE</span>
+        </div>
+        <div class="real-arducam">IMX179 AF<br/>36×34×14</div>
+        <div class="real-flat-spk">Flat 14mm<br/>4Ω 5W</div>
+        <div class="real-printer">80mm OEM Thermal Printer<br/>120 × 60 × 58 mm (72mm Print)</div>
+        <div class="real-gpio-btn">GP167</div>
+      </div>
+
+      <!-- Portrait Front Face -->
+      <div class="face-front">
+        <div class="cam-brow">
+          <div class="arducam-bezel" title="IMX179 8MP Autofocus Camera"><div class="m12-lens"></div></div>
+        </div>
+
+        <div class="lcd-bezel-tight">
+          <div class="lcd-active">
+            <div class="lcd-ui">
+              <div class="lcd-top">
+                <span>● बिना इंटरनेट · कुछ सेव नहीं</span>
+                <span class="lcd-listen-pill">सुनें</span>
+              </div>
+              <div class="lcd-headline">
+                <h1>अपनी बात बोलकर कहें</h1>
+                <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
+              </div>
+              <div class="lcd-list">
+                <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त कानूनी मदद · 15100</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत सुरक्षा</span><span class="r-sub">महिला हेल्पलाइन · 181</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span class="r-chev">›</span></div>
+              </div>
+              <div class="lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
+            </div>
+            <div class="meshy-clean-emblem">
+              <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 005 0L5 7zm14 0l-2.5 6a3 3 0 005 0L19 7zM8 21h8"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="lower-chin">
+          <div class="chin-left-unit">
+            <span class="mic-chin-dot" title="Isolated 16kHz Mic Port"></span>
+            <div class="flat-spk-grille" title="Flat 14mm 4Ω 5W Speaker">
+              <span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span>
+              <span class="spk-bar"></span><span class="spk-bar"></span>
+            </div>
+          </div>
+
+          <div class="printer-module-face">
+            <span class="wordmark-mini">JAN SAHAYAK</span>
+            <div class="printer-chamfer-bezel" onclick="toggleSlip()" style="cursor:pointer;" title="Click to toggle 80mm OPD slip">
+              <div class="printer-slot-dark"></div>
+              <div id="slip-3d" class="slip-3d">
+                <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
+                <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
+                <div style="font-size:7.5px;color:#52525b;">मज़दूरी दावा · आधार + हाज़िरी पर्ची</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ptt-dish-collar" title="GP167 Sealed Tactile Button">
+            <div class="ptt-dish">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="face-pod-back">
+        <div class="pod-cleat-row">
+          <div class="keyhole"></div>
+          <span style="font-size:8.5px;font-weight:700;color:#4b4741;">FRENCH-CLEAT KEYHOLES</span>
+          <div class="keyhole"></div>
+        </div>
+        <div class="pod-fan-grille"><span>JETSON 25W<br/>FAN INTAKE</span></div>
+        <div class="pod-printer-door">
+          <span>80MM ROLL DOOR &amp; DP→HDMI BAY</span>
+          <div style="display:flex;gap:5px;margin-top:3px;">
+            <span class="io-tag">80mm OPD SLIP</span>
+            <span class="io-tag dp">DP→HDMI</span>
+            <span class="io-tag">19V DC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec-strip">
+    <div class="spec-card"><strong>1. Compute + DP</strong><span>Jetson Orin Nano 8GB<br/>+72mm DP/USB Plenum</span></div>
+    <div class="spec-card"><strong>2. Portrait 7" Screen</strong><span>Waveshare 7" (C) 600×1024<br/>107×164.9×8mm Portrait</span></div>
+    <div class="spec-card"><strong>3. Autofocus Cam</strong><span>8MP IMX179 UVC (~36×34mm)<br/>Cards + A1 Paper OCR</span></div>
+    <div class="spec-card"><strong>4. 80mm Printer</strong><span>OEM 80mm Panel (120×60×58)<br/>72mm wide OPD-grade slip</span></div>
+    <div class="spec-card"><strong>5. Slim Speaker/Mic</strong><span>Flat 14mm 4Ω 5W cavity +<br/>isolated bottom-left 16kHz mic</span></div>
+    <div class="spec-card"><strong>6. Tactile Switch</strong><span>Sealed GP167 tactile dome<br/>Inside terracotta dish</span></div>
+  </div>
+
+  <script>
+    const dev = document.getElementById('device-3d');
+    const stage = document.getElementById('stage-orbit');
+    let rx = -7, ry = -24, drag = false, lx = 0, ly = 0;
+
+    function applyRot(instant) {
+      dev.classList.toggle('dragging', !!instant);
+      dev.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+    function setAngle(preset, btn) {
+      document.querySelectorAll('.btn-pill.cam').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (preset === 'hero') { rx = -7; ry = -24; }
+      else if (preset === 'front') { rx = 0; ry = 0; }
+      else if (preset === 'side') { rx = 0; ry = -84; }
+      else if (preset === 'back') { rx = 8; ry = 180; }
+      applyRot(false);
+    }
+    function toggleXray() {
+      const on = dev.classList.toggle('xray');
+      document.getElementById('btn-xray').classList.toggle('active', on);
+    }
+    function toggleSlip() {
+      const on = document.getElementById('slip-3d').classList.toggle('out');
+      document.getElementById('btn-slip').classList.toggle('active', on);
+    }
+    function toggleMeshyClean() {
+      const on = document.body.classList.toggle('meshy-clean');
+      document.getElementById('btn-meshy').classList.toggle('active', on);
+    }
+    stage.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', e => {
+      if (!drag) return;
+      ry += (e.clientX - lx) * 0.5;
+      rx -= (e.clientY - ly) * 0.45;
+      rx = Math.max(-80, Math.min(80, rx));
+      lx = e.clientX; ly = e.clientY;
+      applyRot(true);
+    });
+    stage.addEventListener('pointerup', () => drag = false);
+    stage.addEventListener('pointercancel', () => drag = false);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('meshy-clean')) toggleMeshyClean();
+    });
+  </script>
+</body>
+</html>

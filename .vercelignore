@@ -1,0 +1,10 @@
+# Do not bundle confidential or local-only PDFs / large root PNGs to Vercel
+*.pdf
+Gemini_Generated_Image_*.png
+.git
+.gitignore
+README.md
+LICENSE
+node_modules
+.DS_Store
+Thumbs.db

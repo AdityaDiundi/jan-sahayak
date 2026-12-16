@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Sahayak — Interactive Voice Chat Kiosk</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-wall-a: #f5f3ee;
+      --bg-wall-b: #ece8de;
+      --ink: #141414;
+      --muted: #6e6960;
+      --accent: #c87a5b;
+      --emerald: #0f766e;
+      --shell: #ebe7df;
+      --screen-bg: #faf9f6;
+    }
+    body {
+      min-height: 100vh;
+      font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 65% 22%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 58%),
+        linear-gradient(165deg, #f6f4ef 0%, #ede9df 100%);
+      display: flex;
+      justify-content: center;
+      padding: 20px 24px 36px;
+    }
+
+    /* ============================================================
+       CLEAN TWO-COLUMN TESTING STUDIO PAGE UI (Stripe / Linear Polish)
+       ============================================================ */
+    .studio-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 288px 1fr;
+      gap: 32px;
+      align-items: start;
+      position: relative;
+      z-index: 10;
+    }
+    .test-rail {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow:
+        0 18px 40px -16px rgba(20, 20, 20, 0.1),
+        0 2px 6px rgba(20, 20, 20, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 18px;
+    }
+    @media (max-width: 960px) {
+      .studio-shell {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .test-rail {
+        position: static;
+        width: 100%;
+        max-width: 520px;
+      }
+    }
+    .rail-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.07);
+    }
+    .rail-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .rail-brand strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .rail-brand span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .dock-step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, monospace;
+      color: var(--emerald);
+      background: rgba(15, 118, 110, 0.09);
+      border: 1px solid rgba(15, 118, 110, 0.18);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .rail-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #847e75;
+    }
+
+    /* Segmented View Tabs (Kiosk | 3D | Journey) */
+    .pill-group.view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(20, 20, 20, 0.05);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-group.flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pill-group.lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #57534e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .view-tabs .pill {
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 11.5px;
+    }
+    .lang-grid .pill {
+      text-align: center;
+      background: rgba(20, 20, 20, 0.035);
+      border-color: rgba(20, 20, 20, 0.06);
+      font-size: 12px;
+    }
+    .flow-list .pill {
+      background: rgba(20, 20, 20, 0.025);
+      border-color: rgba(20, 20, 20, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+    }
+    .pill:hover { color: var(--ink); background: rgba(20, 20, 20, 0.06); }
+    .pill.active-dark {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.16);
+    }
+    .pill.active-accent {
+      background: #141414;
+      color: #ffffff;
+      border-color: #141414;
+      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.14);
+    }
+    .pill.active-accent::after {
+      content: "●";
+      font-size: 8px;
+      color: #e08a69;
+    }
+
+    .rail-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      text-align: center;
+    }
+    .pill-btn:hover { border-color: var(--ink); background: #faf9f6; }
+    .pill-btn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill-btn.primary { background: #15803d; color: #fff; border-color: #15803d; }
+    .pill-btn.primary:hover { background: #166534; }
+    .pill-btn.span2 { grid-column: span 2; }
+
+    .rail-hw-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(20, 20, 20, 0.07);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .rail-hw-foot strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 11px; }
+
+    .studio-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 700px;
+    }
+
+    /* ============================================================
+       PORTRAIT WAVESHARE 7" (C) + 80MM PRINTER + JETSON (DP) UNIT
+       Outer Front: 194 x 272 x 22mm (66mm Rear Stepped Pod · 80mm Slip)
+       ============================================================ */
+    .stage-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 404px;
+      padding-bottom: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Recycled Matte ABS Warm Off-White Enclosure (#EBE7DF) */
+    .chassis-outer {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 9px 11px 12px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.45) 0%, transparent 60%),
+        linear-gradient(165deg, #f0ede6 0%, #ebe7df 55%, #e2ddd3 100%);
+      border: 1px solid rgba(45, 40, 34, 0.1);
+      box-shadow:
+        0 28px 56px -14px rgba(45, 40, 34, 0.22),
+        0 6px 16px -3px rgba(45, 40, 34, 0.1),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+        inset 0 -2px 3px rgba(130, 122, 108, 0.18);
+    }
+
+    .chassis-face {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: visible;
+    }
+
+    /* Top Brow Housing Compact Autofocus Camera Module (IMX179) Above Portrait 7" Frame */
+    .cam-brow-front {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+      position: relative;
+    }
+    .front-cam-module {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #24262b, #141518);
+      box-shadow: 0 2px 5px rgba(20, 20, 20, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: box-shadow 0.25s ease;
+    }
+    .front-cam-lens {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 34%, #38bdf8 0%, #0f172a 55%, #000 100%);
+      border: 1.5px solid #3c3f45;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .front-cam-module.active {
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.45), 0 0 12px rgba(16, 185, 129, 0.65);
+    }
+    .front-cam-module.active .front-cam-lens {
+      border-color: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    }
+    .cam-led {
+      position: absolute;
+      top: 3.5px;
+      right: 3.5px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #2f3136;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .front-cam-module.active .cam-led {
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+    }
+
+    /* Tight Portrait Waveshare 7" (C) Dark Glass Trim Framing 600x1024 Display */
+    .glass-bezel {
+      background: #141414;
+      border-radius: 13px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    /* Active 7" Portrait Touchscreen (~370 x 514px -> Rich Conversational Viewport) */
+    .screen-live {
+      position: relative;
+      height: 514px;
+      background: #faf9f6;
+      border-radius: 7px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .screen-live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 36%);
+    }
+
+    /* Minimal Portrait Legal Aid Home Canvas (Zero Redundancy, Clear Type Hierarchy) */
+    .legal-home {
+      margin: auto 0;
+      padding: 6px 6px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      gap: 16px;
+    }
+
+    .legal-home-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 0 2px;
+    }
+
+    .legal-home-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #141414;
+      letter-spacing: -0.02em;
+    }
+
+    .legal-home-sub {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #64605a;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      width: 100%;
+    }
+
+    .home-tile {
+      appearance: none;
+      font-family: inherit;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(20, 20, 20, 0.09);
+      box-shadow: 0 1px 2px rgba(20, 20, 20, 0.03);
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .home-tile:hover {
+      border-color: rgba(15, 118, 110, 0.42);
+      background: #fdfdfd;
+      box-shadow: 0 3px 10px rgba(20, 20, 20, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .home-tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 118, 110, 0.08);
+      color: #0f766e;
+    }
+
+    .home-tile-icon.urgent {
+      background: rgba(180, 83, 9, 0.09);
+      color: #b45309;
+    }
+
+    .home-tile-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .home-tile-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #141414;
+    }
+
+    .home-tile-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #64605a;
+    }
+
+    .home-tile-arrow {
+      font-size: 16px;
+      line-height: 1;
+      color: #a8a29e;
+      font-weight: 500;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .home-tile:hover .home-tile-arrow {
+      transform: translateX(2px);
+      color: #0f766e;
+    }
+
+    .screen-top {
+      padding: 8px 14px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(17, 18, 20, 0.07);
+      background: rgba(255,255,255,0.55);
+      flex-shrink: 0;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #44403c;
+      font-weight: 600;
+    }
+    .trust-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; }
+    .speaker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.1);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Scrollable Chat Thread */
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 4px; }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 89%;
+      gap: 4px;
+    }
+    .msg-row.msg-enter {
+      animation: msgPop 0.2s ease-out;
+    }
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-row.ai { align-self: flex-start; align-items: flex-start; }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 3px;
+    }
+    .msg-row.ai .msg-meta { color: var(--emerald); }
+    .msg-row.user .msg-meta { color: var(--accent); }
+
+    /* Crisp Clean Conversational Chat Bubbles */
+    .chat-bubble {
+      padding: 10px 13px;
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.08);
+    }
+    .msg-row.ai .chat-bubble {
+      background: #ffffff;
+      color: #111214;
+      border: 1px solid rgba(17, 18, 20, 0.1);
+      border-left: 3.5px solid var(--emerald);
+      border-radius: 4px 16px 16px 16px;
+    }
+    .msg-row.user .chat-bubble {
+      background: #17191d;
+      color: #ffffff;
+      border-radius: 16px 4px 16px 16px;
+    }
+    .msg-row.user .chat-bubble.streaming {
+      border: 1.5px solid var(--accent);
+      background: #1c1917;
+      box-shadow: 0 0 0 3px rgba(217, 83, 30, 0.14);
+      min-width: 160px;
+    }
+    .live-stream-hdr {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fb923c;
+      margin-bottom: 4px;
+      letter-spacing: 0.01em;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+      animation: micPulse 1.1s infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .word-in {
+      animation: wordFade 0.16s ease-out;
+    }
+    @keyframes wordFade {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 14px;
+      background: #fb923c;
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: blink 0.75s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    /* AI Thinking 3-Dot Indicator */
+    .thinking-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1px solid rgba(17, 18, 20, 0.1);
+      border-left: 3.5px solid var(--emerald);
+      border-radius: 4px 16px 16px 16px;
+    }
+    .thinking-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      opacity: 0.35;
+      animation: thinkBounce 1s infinite ease-in-out;
+    }
+    .thinking-dot:nth-child(2) { animation-delay: 0.15s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes thinkBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Pre-Stored Use-Case Square Helper Card Inside Chat (1:1 Aspect Ratio) */
+    .helper-card {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(17, 18, 20, 0.11);
+      background: #f6f4ee;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .helper-card img {
+      width: 104px;
+      height: 104px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: block;
+      border: 1px solid rgba(17, 18, 20, 0.08);
+    }
+    .helper-card-cap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 2px;
+    }
+    .helper-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .helper-card-sub {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #52525b;
+    }
+
+    /* Live Voice Audio Feedback Dock (Bottom of Display) */
+    .voice-live-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-top: 1px solid rgba(17, 18, 20, 0.08);
+      background: rgba(255, 255, 255, 0.85);
+      color: #3f3f46;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .voice-live-bar.hidden-bar { display: none; }
+    .voice-live-bar.listening {
+      background: #fff7ed;
+      color: #9a3412;
+      border-top-color: rgba(217, 83, 30, 0.25);
+    }
+    .voice-live-bar.speaking {
+      background: #f0fdfa;
+      color: #115e59;
+      border-top-color: rgba(15, 118, 110, 0.25);
+    }
+    .eq-waves {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .eq-waves span {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 2px;
+      background: currentColor;
+      animation: eqDance 0.65s infinite ease-in-out alternate;
+    }
+    .eq-waves span:nth-child(2) { animation-delay: 0.12s; }
+    .eq-waves span:nth-child(3) { animation-delay: 0.24s; }
+    .eq-waves span:nth-child(4) { animation-delay: 0.08s; }
+    @keyframes eqDance {
+      from { height: 4px; }
+      to { height: 13px; }
+    }
+    .voice-dock-preview {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; justify-content: flex-end; }
+    .fact-chip {
+      background: #e7e5de;
+      color: #27272a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .replay-btn {
+      border: none;
+      background: transparent;
+      color: var(--emerald);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    .replay-btn:hover { background: rgba(15, 118, 110, 0.1); }
+
+    /* Live Front-Camera Document Alignment Viewfinder Inside Chat */
+    .cam-viewfinder {
+      width: 100%;
+      max-width: 350px;
+      background: #14161a;
+      border-radius: 13px;
+      padding: 11px 13px;
+      color: #f4f4f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+    }
+    .vf-frame {
+      position: relative;
+      width: 230px;
+      height: 104px;
+      background: radial-gradient(circle at center, #262930 0%, #17191e 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .corner { position: absolute; width: 16px; height: 16px; border-color: #f59e0b; border-style: solid; transition: all 0.35s ease; }
+    .vf-frame.locked .corner { border-color: #10b981; }
+    .c-tl { top: 8px; left: 8px; border-width: 2.5px 0 0 2.5px; border-radius: 3px 0 0 0; }
+    .c-tr { top: 8px; right: 8px; border-width: 2.5px 2.5px 0 0; border-radius: 0 3px 0 0; }
+    .c-bl { bottom: 8px; left: 8px; border-width: 0 0 2.5px 2.5px; border-radius: 0 0 0 3px; }
+    .c-br { bottom: 8px; right: 8px; border-width: 0 2.5px 2.5px 0; border-radius: 0 0 3px 0; }
+    .held-doc {
+      width: 154px;
+      height: 74px;
+      background: #fafaf9;
+      color: #18181b;
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transform: rotate(-5deg) scale(0.88) translateX(-10px);
+      transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .vf-frame.locked .held-doc { transform: rotate(0deg) scale(1) translateX(0); }
+    .doc-fields { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+    .doc-bar { height: 4px; border-radius: 2px; background: #cbd5e1; }
+    .doc-mask-num { font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 700; background: #e4e4e7; padding: 1px 4px; border-radius: 3px; margin-top: 2px; }
+    .vf-frame.locked .doc-mask-num { background: #d1fae5; color: #065f46; }
+    .doc-qr { width: 30px; height: 30px; border: 1px solid #94a3b8; background: repeating-linear-gradient(45deg, #1e293b 0 2px, transparent 2px 4px); }
+    .vf-status { font-size: 13px; font-weight: 700; text-align: center; }
+    .vf-status.aligning { color: #fbbf24; }
+    .vf-status.locked { color: #34d399; }
+
+    /* Clean Scheme Results Card */
+    .results-card {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(17, 18, 20, 0.12);
+      border-left: 3.5px solid var(--emerald);
+      border-radius: 4px 16px 16px 16px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 12px -4px rgba(0,0,0,0.07);
+    }
+    .results-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .results-sub { font-size: 12px; color: #52525b; }
+    .scheme-item {
+      padding: 8px 0;
+      border-top: 1px solid rgba(17, 18, 20, 0.09);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .scheme-left { display: flex; gap: 8px; align-items: flex-start; }
+    .scheme-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .scheme-meta { font-size: 12px; color: #4a4c50; margin-top: 2px; }
+    .scheme-amt { font-size: 13.5px; font-weight: 700; font-family: ui-monospace, monospace; white-space: nowrap; color: var(--ink); }
+    .print-cta {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #15803d;
+      color: #fff;
+      border: 1.5px solid #166534;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 5px 14px -4px rgba(21, 128, 61, 0.4);
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+    .print-cta:hover { background: #166534; transform: translateY(-1px); }
+    .print-guide-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 7px 11px;
+      border-radius: 9px;
+    }
+    .end-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .btn-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-done-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #b91c1c;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-done-red:hover { background: #991b1b; }
+
+    .screen-bottom {
+      padding: 6px 14px;
+      border-top: 1px solid rgba(17, 18, 20, 0.06);
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #64605a;
+      background: rgba(255,255,255,0.65);
+      flex-shrink: 0;
+    }
+
+    /* Unified Lower Control Bar (#EBE7DF Portrait Plane) */
+    .control-receipt-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 4px 2px;
+      position: relative;
+    }
+
+    /* Left: Debossed Wordmark (#9E988E) + Slim Cavity Speaker Grille + Isolated 16kHz Mic */
+    .chin-left-audio {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 2px;
+    }
+    .voice-mic-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #44403c;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+    .flat-spk-slots {
+      width: 26px;
+      height: 14px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 2.5px;
+      align-items: center;
+      justify-items: center;
+      flex-shrink: 0;
+    }
+    .flat-spk-slots span {
+      width: 2.5px;
+      height: 2.5px;
+      border-radius: 50%;
+      background: #7c776e;
+      opacity: 0.72;
+    }
+    .debossed-seal {
+      color: #9e988e;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72), 0 -0.5px 0 rgba(40, 36, 30, 0.22);
+      font-size: 7.5px;
+      font-weight: 700;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0.04em;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* Center: Softly Chamfered 80mm Thermal Receipt Slot (#1A1A1A · OEM 80mm Panel) */
+    .printer-bay {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      justify-self: center;
+    }
+    .printer-slot-anchor {
+      position: relative;
+      width: 172px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #dfdad0 0%, #eae5dc 100%);
+      box-shadow:
+        inset 0 1.5px 2.5px rgba(60, 55, 48, 0.16),
+        0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+    .printer-slot {
+      width: 100%;
+      height: 5px;
+      border-radius: 3px;
+      background: #1a1a1a;
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+    }
+    /* True 80mm (72mm Print Width) Scale inside 194mm Portrait Chassis (404px : 168px) */
+    .emerging-paper-mask {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 168px;
+      z-index: 45;
+      pointer-events: auto;
+    }
+    .thermal-slip {
+      background: #ffffff;
+      color: #141414;
+      padding: 11px 12px 12px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      border-radius: 0 0 8px 8px;
+      box-shadow:
+        0 18px 34px -6px rgba(38, 34, 28, 0.28),
+        0 -1px 4px rgba(0, 0, 0, 0.14),
+        0 0 0 1px rgba(20, 20, 20, 0.08);
+      transform-origin: top center;
+    }
+    .thermal-slip.slip-anim {
+      animation: feedOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes feedOut { from { transform: translateY(-12px) scaleY(0.84); opacity: 0; } to { transform: translateY(0) scaleY(1); opacity: 1; } }
+    .slip-hdr { text-align: center; border-bottom: 1px dashed #d6d3d1; padding-bottom: 6px; margin-bottom: 6px; }
+    .slip-item { margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #f5f5f4; }
+    .slip-qr { margin: 8px auto 4px; width: 40px; height: 40px; border: 1px solid #d6d3d1; padding: 3px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5px; }
+    .slip-qr span { background: #141414; }
+    .slip-qr span.w { background: transparent; }
+
+    /* Right: Milled Matte Recess + Single Solid Terracotta Soft-Dome Button + Pinpoint Status LED */
+    .ptt-zone {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      justify-self: end;
+    }
+    .ptt-halo-ring {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dbd5c9;
+      box-shadow:
+        inset 0 1.5px 3px rgba(38, 34, 28, 0.2),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .ptt-halo-ring::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #c0b9ac;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ptt-halo-ring.listening::before {
+      background: #ea580c;
+      box-shadow: 0 0 6px rgba(234, 88, 12, 0.8);
+      animation: pinLed 0.9s infinite ease-in-out;
+    }
+    @keyframes pinLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .ptt-halo-ring.processing::before {
+      background: #0f766e;
+      box-shadow: 0 0 6px rgba(15, 118, 110, 0.65);
+    }
+    .ptt-physical {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(130, 62, 38, 0.35);
+      background: radial-gradient(circle at 42% 35%, #d48667 0%, #c47353 62%, #b06041 100%);
+      box-shadow:
+        0 3px 7px -1px rgba(45, 32, 24, 0.24),
+        inset 0 1.5px 2px rgba(255, 234, 224, 0.34),
+        inset 0 -2px 4px rgba(118, 52, 28, 0.28);
+      color: #faf8f4;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-0.5px);
+      transition: transform 0.1s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      flex-shrink: 0;
+    }
+    .ptt-physical:hover {
+      filter: brightness(1.04);
+    }
+    .ptt-physical:active,
+    .ptt-physical.talking {
+      transform: translateY(1.5px) scale(0.96);
+      background: radial-gradient(circle at 50% 50%, #b56444 0%, #c47353 75%);
+      box-shadow:
+        inset 0 3px 6px rgba(72, 28, 12, 0.42),
+        0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Hidden Bottom-Edge Quick-Release Latch & Speaker Vent Seam Hint */
+    .bottom-edge-seam {
+      position: absolute;
+      bottom: -3px;
+      left: 30px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .latch-recess {
+      width: 14px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: rgba(110, 105, 96, 0.28);
+    }
+    .vent-micro-hint {
+      width: 68px;
+      height: 2px;
+      background-image: radial-gradient(rgba(110, 105, 96, 0.38) 0.9px, transparent 1px);
+      background-size: 4px 2px;
+    }
+
+    /* ============================================================
+       INTERACTIVE 3D HARDWARE SHOWCASE TAB (30MM SLIM WALL-MOUNT)
+       ============================================================ */
+    .showcase-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 24px;
+      padding: 18px 22px 22px;
+      box-shadow: 0 18px 42px -15px rgba(38, 34, 28, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .showcase-top {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .showcase-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .showcase-sub { font-size: 12px; color: var(--muted); }
+    .cam-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cam-btn {
+      border: 1px solid rgba(20, 20, 20, 0.14);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .cam-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .scene-3d-viewport {
+      width: 100%;
+      height: 410px;
+      perspective: 1150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.85) 0%, #f5f3ee 72%),
+        linear-gradient(180deg, #f7f5f0 0%, #ebe6dc 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      cursor: grab;
+      user-select: none;
+      overflow: hidden;
+      position: relative;
+    }
+    .scene-3d-viewport:active { cursor: grabbing; }
+    .scene-drag-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.8);
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .model-3d {
+      position: relative;
+      width: 280px;
+      height: 308px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateX(-8deg) rotateY(-28deg);
+    }
+    .model-3d.dragging { transition: none; }
+    .face-3d {
+      position: absolute;
+      backface-visibility: visible;
+      box-sizing: border-box;
+    }
+    .face-front {
+      width: 280px;
+      height: 308px;
+      transform: translateZ(17px);
+      background: linear-gradient(155deg, #f0ede6, #ebe7df 60%, #e1dcd1);
+      border-radius: 18px;
+      border: 1px solid rgba(45,40,34,0.16);
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.85);
+    }
+    .face-front-glass {
+      flex: 1;
+      background: #141414;
+      border-radius: 11px;
+      padding: 10px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .face-front-cam {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #2f2f2f;
+      border: 0.5px solid #0284c7;
+    }
+    .face-front-screen {
+      flex: 1;
+      background: #faf9f6;
+      border-radius: 7px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 9px;
+    }
+    .face-front-chin {
+      height: 40px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px 0;
+    }
+    .face-back {
+      width: 280px;
+      height: 308px;
+      transform: rotateY(180deg) translateZ(17px);
+      background: linear-gradient(160deg, #eae6dd, #ded9ce);
+      border-radius: 18px;
+      border: 1px solid rgba(45,40,34,0.18);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .back-cleat-pocket {
+      width: 126px;
+      height: 126px;
+      border-radius: 12px;
+      background: #dcd6ca;
+      border: 1px solid rgba(45,40,34,0.14);
+      box-shadow: inset 0 3px 8px rgba(45,40,34,0.18);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-keyhole {
+      width: 82px;
+      height: 68px;
+      border-radius: 8px;
+      border: 2px dashed rgba(90,82,70,0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #6e6960;
+      text-align: center;
+    }
+    .back-cable-channel {
+      width: 14px;
+      height: 54px;
+      background: #cfc8ba;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.22);
+      border-radius: 3px;
+      margin-top: -8px;
+      display: flex;
+      justify-content: center;
+    }
+    .back-cable-wire { width: 5px; height: 100%; background: #262626; border-radius: 3px; }
+    .back-service-hatch {
+      width: 180px;
+      height: 46px;
+      border-radius: 8px;
+      background: #e4dfd4;
+      border: 1px solid rgba(45,40,34,0.18);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 14px;
+    }
+    .back-latch {
+      width: 24px;
+      height: 9px;
+      border-radius: 3px;
+      background: #cfc9bc;
+      border: 1px solid rgba(45,40,34,0.22);
+    }
+    .face-left {
+      width: 34px;
+      height: 308px;
+      left: 123px;
+      transform: rotateY(-90deg) translateZ(140px);
+      background: linear-gradient(90deg, #dcd7cc, #eae6dd);
+      border: 1px solid rgba(45,40,34,0.14);
+      border-radius: 8px;
+    }
+    .face-right {
+      width: 34px;
+      height: 308px;
+      left: 123px;
+      transform: rotateY(90deg) translateZ(140px);
+      background: linear-gradient(90deg, #eae6dd, #dcd7cc);
+      border: 1px solid rgba(45,40,34,0.14);
+      border-radius: 8px;
+    }
+    .face-top {
+      width: 280px;
+      height: 34px;
+      top: 137px;
+      transform: rotateX(90deg) translateZ(154px);
+      background: #efece4;
+      border: 1px solid rgba(45,40,34,0.14);
+      border-radius: 8px;
+    }
+    .face-bottom {
+      width: 280px;
+      height: 34px;
+      top: 137px;
+      transform: rotateX(-90deg) translateZ(154px);
+      background: #d8d2c6;
+      border: 1px solid rgba(45,40,34,0.18);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 26px;
+    }
+    .bottom-perfs {
+      width: 96px;
+      height: 12px;
+      background-image: radial-gradient(#272523 1px, transparent 1.1px);
+      background-size: 4.5px 4.5px;
+      opacity: 0.72;
+    }
+    .bottom-usbc {
+      width: 14px;
+      height: 5px;
+      border-radius: 3px;
+      background: #1a1a1a;
+    }
+    .specs-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .spec-pill {
+      background: #faf9f6;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .spec-pill strong { display: block; font-size: 11.5px; color: var(--ink); }
+    .spec-pill span { font-size: 11px; color: var(--muted); }
+
+    /* Journey Drawer */
+    .drawer-section {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 820px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 18, 20, 0.1);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.14);
+    }
+    .hidden { display: none !important; }
+    .journey-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+    .journey-card { background: #fff; border: 1px solid rgba(17, 18, 20, 0.09); border-radius: 16px; overflow: hidden; }
+    .journey-card img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; }
+    .journey-card-body { padding: 13px; }
+    .journey-card-body h4 { font-size: 13px; font-weight: 700; color: #d9531e; margin-bottom: 4px; }
+    .journey-card-body p { font-size: 12px; color: #52525b; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <div class="studio-shell">
+    <!-- Left Prototype Testing Console (Stripe / Linear Clean Rail) -->
+    <aside class="test-rail">
+      <div class="rail-hdr">
+        <div class="rail-brand">
+          <strong>Jan Sahayak · Prototype Studio</strong>
+          <span>Portrait 7" · Jetson Orin Nano</span>
+        </div>
+        <span id="turn-status" class="dock-step-badge" title="Interaction Turn">0/6</span>
+      </div>
+
+      <div class="rail-sec">
+        <span class="rail-label">Workspace View</span>
+        <div id="view-pills" class="pill-group view-tabs"></div>
+      </div>
+
+      <div class="rail-sec">
+        <span class="rail-label">Citizen Case Flow</span>
+        <div id="flow-pills" class="pill-group flow-list"></div>
+      </div>
+
+      <div class="rail-sec">
+        <span class="rail-label">Voice &amp; Script Dialect</span>
+        <div id="lang-pills" class="pill-group lang-grid"></div>
+      </div>
+
+      <div class="rail-sec">
+        <span class="rail-label">Prototype Controls</span>
+        <div class="rail-actions">
+          <button id="auto-btn" class="pill-btn" onclick="toggleAuto()">▶ Auto</button>
+          <button id="audio-btn" class="pill-btn on" onclick="toggleAudio()">Voice: On</button>
+          <button class="pill-btn primary" onclick="pressTalkButton()">Speak / Next</button>
+          <button class="pill-btn" onclick="triggerPrint()">Print 80mm Slip</button>
+          <button class="pill-btn span2" onclick="restartAll()">Reset Session</button>
+        </div>
+      </div>
+
+      <div class="rail-hw-foot">
+        <strong>Upgraded Hardware Spec</strong>
+        Waveshare 7" Portrait (600×1024) · IMX179 AF · 80mm OEM Printer · Flat 14mm Speaker · GP167 Switch · Jetson DP→HDMI
+      </div>
+    </aside>
+
+    <!-- Right Main Interactive Hardware Canvas -->
+    <main class="studio-stage">
+
+  <!-- ORTHOGRAPHIC PORTRAIT VIEW: WAVESHARE 7" (600x1024) + 80MM PRINTER -->
+  <div id="kiosk-stage" class="stage-wrap">
+    <div class="chassis-outer">
+      <div class="chassis-face">
+        <!-- Top Brow Hosting Compact Autofocus Camera Module (IMX179) -->
+        <div class="cam-brow-front">
+          <div id="front-cam" class="front-cam-module" title="IMX179 8MP Autofocus Document Camera">
+            <span class="front-cam-lens"></span>
+            <span class="cam-led"></span>
+          </div>
+        </div>
+
+        <!-- Tight Portrait Waveshare 7" (C) Black Glass Trim Framing 600x1024 Active Screen -->
+        <div class="glass-bezel">
+          <div class="screen-live">
+            <div class="screen-top">
+              <span class="trust-pill">
+                <span class="trust-dot"></span>
+                <span>बिना इंटरनेट · कुछ सेव नहीं</span>
+              </span>
+              <button class="speaker-pill" onclick="replayLatestAI()" title="Listen again">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>
+                <span>सुनें</span>
+              </button>
+            </div>
+
+            <div id="chat-stream" class="chat-scroll"></div>
+
+            <div id="voice-live-bar" class="voice-live-bar hidden-bar">
+              <div class="eq-waves"><span></span><span></span><span></span><span></span></div>
+              <span id="voice-dock-label"></span>
+              <span id="voice-dock-preview" class="voice-dock-preview"></span>
+            </div>
+
+            <div id="screen-hint" class="screen-bottom"></div>
+          </div>
+        </div>
+
+        <!-- Unified Lower Control Bar: Left JAN SAHAYAK + Flat Speaker/Mic · Center 58mm CSN-A2 Slot · Right GP167 Tactile Button -->
+        <div class="control-receipt-bar">
+          <div class="chin-left-audio">
+            <span class="voice-mic-dot" title="Isolated 16kHz Voice Mic Capsule"></span>
+            <div class="flat-spk-slots" title="Flat 4Ω 5W Cavity Speaker">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="debossed-seal">JAN SAHAYAK</div>
+          </div>
+
+          <div class="printer-bay">
+            <div class="printer-slot-anchor">
+              <div class="printer-slot" onclick="triggerPrint()" title="Print 58mm Sahayata Parchi (CSN-A2)"></div>
+              <div id="slip-slot-output" class="emerging-paper-mask hidden">
+                <div class="thermal-slip" id="slip-content"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ptt-zone">
+            <div id="ptt-halo" class="ptt-halo-ring">
+              <button id="hw-ptt" class="ptt-physical" onclick="pressTalkButton()" title="Sealed GP167 Tactile Button (or Spacebar)" aria-label="Push to talk button">
+                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-edge-seam" aria-hidden="true">
+          <span class="latch-recess"></span>
+          <span class="vent-micro-hint"></span>
+          <span class="latch-recess"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE 3D HARDWARE SHOWCASE (PORTRAIT WAVESHARE 7" + 58MM PRINTER + JETSON DP) -->
+  <section id="showcase-stage" class="showcase-wrap hidden">
+    <div class="showcase-top">
+      <div>
+        <h2 class="showcase-title">3D Hardware Enclosure · Portrait 7" Wall Terminal + 58mm Printer</h2>
+        <div class="showcase-sub">182×268mm front fascia (22mm edge) · Stepped rear Jetson (DP→HDMI) &amp; CSN-A2 roll pod (66mm core)</div>
+      </div>
+      <div class="cam-presets">
+        <button class="cam-btn active" onclick="setCamPreset('iso', this)">3/4 Wall</button>
+        <button class="cam-btn" onclick="setCamPreset('front', this)">Front</button>
+        <button class="cam-btn" onclick="setCamPreset('side', this)">Side (22→66mm)</button>
+        <button class="cam-btn" onclick="setCamPreset('back', this)">Back &amp; Bottom</button>
+      </div>
+    </div>
+
+    <div id="viewport-3d" class="scene-3d-viewport">
+      <div id="model-3d" class="model-3d">
+        <!-- Front Face -->
+        <div class="face-3d face-front">
+          <div class="face-front-glass">
+            <span class="face-front-cam"></span>
+            <div class="face-front-screen">
+              <div style="display:flex; justify-content:space-between; font-weight:700; color:#0f766e; border-bottom:1px solid #ece9e2; padding-bottom:4px;">
+                <span>● बिना इंटरनेट · सुरक्षित</span>
+                <span>600×1024 IPS (7")</span>
+              </div>
+              <div style="background:#fff; border:1px solid #e5e2d8; border-left:2.5px solid #0f766e; border-radius:6px; padding:7px; margin:6px 0;">
+                <div style="font-weight:800; font-size:10px; margin-bottom:4px;">मुफ़्त कानूनी सहायता</div>
+                <div style="font-size:8.5px; color:#52525b;">जनमन न्याय केंद्र / 15100 · ₹0 फ़ीस<br/>मज़दूरी दावा व बेदखली रोक अर्ज़ी</div>
+              </div>
+              <div style="background:#15803d; color:#fff; border-radius:99px; text-align:center; padding:4px 8px; font-weight:700; width:fit-content;">सहायता पर्ची निकालें</div>
+              <div style="text-align:center; color:#52525b; font-size:8px; border-top:1px solid #ece9e2; padding-top:3px;">सहायता पर्ची निकालने के लिए हरा बटन दबाएं</div>
+            </div>
+          </div>
+          <div class="face-front-chin">
+            <span style="font-size:7px; font-weight:700; color:#9e988e; letter-spacing:0.08em;">JAN SAHAYAK</span>
+            <div style="height:4px; background:#1a1a1a; border-radius:2px; width:108px; justify-self:center;"></div>
+            <div style="width:24px; height:24px; border-radius:50%; background:radial-gradient(circle at 42% 35%, #d48667, #b06041); box-shadow:0 0 0 2px #dbd5c9; display:flex; align-items:center; justify-content:center; color:#faf8f4; font-size:9px;">🎙</div>
+          </div>
+        </div>
+        <!-- Back & Bottom Mounting Face -->
+        <div class="face-3d face-back">
+          <div class="back-cleat-pocket">
+            <div class="back-keyhole">25W FAN INTAKE<br/>&amp; WALL CLEATS</div>
+          </div>
+          <div class="back-cable-channel"><div class="back-cable-wire"></div></div>
+          <div class="back-service-hatch">
+            <span class="back-latch"></span>
+            <span style="font-size:7px; color:#78716c; font-weight:700;">80MM ROLL DOOR</span>
+            <span class="back-latch"></span>
+          </div>
+        </div>
+        <!-- Left, Right, Top, Bottom 30mm Edges -->
+        <div class="face-3d face-left"></div>
+        <div class="face-3d face-right"></div>
+        <div class="face-3d face-top"></div>
+        <div class="face-3d face-bottom">
+          <div class="bottom-perfs" title="Flat 4Ω 5W cavity acoustic grille & cooling louvers"></div>
+          <div class="bottom-usbc" title="19V DC / Ethernet / DP Bay"></div>
+        </div>
+      </div>
+      <div class="scene-drag-hint">Drag anywhere to rotate 360° · or select preset elevation above</div>
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-pill"><strong>Portrait Wall Chassis</strong><span>194×272mm (22mm edge / 66mm Jetson+printer core)</span></div>
+      <div class="spec-pill"><strong>Display &amp; IMX179 Brow</strong><span>Waveshare 7" (C) 600×1024 Portrait + AF OCR cam</span></div>
+      <div class="spec-pill"><strong>80mm Thermal Printer</strong><span>OEM 80mm panel (120×60mm) → 72mm wide parchi slip</span></div>
+      <div class="spec-pill"><strong>Jetson (DP→HDMI) &amp; GPIO</strong><span>90° DP cable plenum, 25W louvers, GP167 tactile dome</span></div>
+    </div>
+  </section>
+
+  <!-- FIELD JOURNEY PHOTO STORYBOARD -->
+  <section id="journey-stage" class="drawer-section hidden">
+    <div style="text-align:center;">
+      <h2 style="font-size:18px; font-weight:800;">Legal Aid Field Journey: Wall Hardware to Nyay Kendra Desk</h2>
+      <p style="font-size:13px; color:#52525b; margin-top:4px;">Mounted flush outside the Legal Aid clinic so citizens start free case intake cleanly in voice, scan notices privately, and walk inside with their checklist slip.</p>
+    </div>
+    <div class="journey-grid">
+      <div class="journey-card">
+        <img src="assets/sq_hardware_wall.jpg" alt="Wall-mounted slim Jan Sahayak unit outside Legal Aid clinic" />
+        <div class="journey-card-body">
+          <h4>1. Front of Legal Aid Clinic</h4>
+          <p>Flush matte off-white unit outside the Nyay Kendra wall; citizens press the terracotta voice button to speak in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
+        </div>
+      </div>
+      <div class="journey-card">
+        <img src="assets/sq_doc_cam.jpg" alt="Document scanning and QR/OCR alignment" />
+        <div class="journey-card-body">
+          <h4>2. Notice &amp; Card Scan</h4>
+          <p>Holds eviction notices, contractor slips, or Aadhaar to the top pinhole camera; key details are extracted while photos are wiped immediately in RAM.</p>
+        </div>
+      </div>
+      <div class="journey-card">
+        <img src="assets/sq_safety_181.jpg" alt="Zero-fee Legal Aid desk counseling inside Nyay Kendra" />
+        <div class="journey-card-body">
+          <h4>3. Legal Aid Counsel Desk</h4>
+          <p>Carries the printed 80mm Hindi checklist slip straight inside to the Janman Legal Fellow &amp; 15100 panel advocate for zero-fee filing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    </main>
+  </div>
+
+  <script src="assets/audio/manifest.js"></script>
+  <script>
+    const ICONS = {
+      pension: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M11 8c2 0 3 1 3 2.5S13 13 11 13h-1l4 5"/></svg>`,
+      ration: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 13h-11L5 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>`,
+      maternal: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M4 20v-2a5 5 0 015-5h1a5 5 0 015 5v2"/><circle cx="17.5" cy="10.5" r="2"/></svg>`,
+      house: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
+      help: `<svg width="20" height="20" fill="none" stroke="#d9531e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>`
+    };
+
+    const DIALECTS = {
+      hi: {
+        name: 'हिन्दी',
+        greet: 'नमस्ते दीदी! नीचे वाला गोल बटन दबाकर बोलें — मैं सुनकर आपकी सरकारी मदद बताऊँगी।',
+        tap: 'बोलने के लिए नीचे गोल बटन दबाएं',
+        talking: 'सुन रहे हैं — स्क्रीन पर लिखा जा रहा है...',
+        camHint: 'बटन दबाकर सामने कैमरे के आगे कागज़ पकड़ें',
+        alignMsg: 'कागज़ को चारों कोनों के बीच सीधा पकड़ें...',
+        lockedMsg: 'बिल्कुल सही ✓ · उम्र व पता पढ़ा गया, फ़ोटो हटाई गई',
+        done: 'सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं',
+        printCue: 'सहायता पर्ची निकालने के लिए नीचे हरा बटन दबाएं:',
+        printBtn: 'सहायता पर्ची निकालें',
+        printedHint: 'नीचे स्लॉट से पर्ची ले लें · और पूछने के लिए गोल बटन दबाएं',
+        moreOrDone: 'क्या आपको कुछ और पूछना है या कोई और मदद चाहिए? पूछने के लिए गोल बटन फिर से दबाएं, या काम पूरा होने पर लाल बटन दबाएं।',
+        askMoreBtn: 'और जानकारी पूछें',
+        finishRedBtn: 'काम पूरा हुआ',
+        followUpUser: 'दीदी से कागज़ बनवाने के बाद मेरा काम कितने दिन में शुरू होगा?',
+        followUpAi: 'मोबिलाइज़र दीदी आज ही आपके कागज़ की अर्ज़ी लगवा देंगी — आमतौर पर 10 से 15 दिन में काम आगे बढ़ जाता है।',
+        goodbye: 'धन्यवाद दीदी! आपका यह सत्र पूरा हो गया है और आपकी कोई भी बात मशीन में सेव नहीं रखी गई है।',
+        endedHint: 'सत्र पूरा हुआ · नया शुरू करने के लिए गोल बटन दबाएं'
+      },
+      mai: {
+        name: 'मैथिली',
+        greet: 'प्रणाम दीदी! नीचाँक गोल बटन दबा कऽ बाजू — हम अहाँक सरकारी मदद बतायब।',
+        tap: 'बजबाक लेल नीचाँ गोल बटन दबाउ',
+        talking: 'सुनि रहल छी — स्क्रीन पर लिखल जा रहल अछि...',
+        camHint: 'बटन दबा कऽ ऊपर कैमरा सोझाँ कागज राखू',
+        alignMsg: 'कागज केँ चारू कोनक बीच सीधा राखू...',
+        lockedMsg: 'बिल्कुल सही ✓ · उम्र आ पता पढ़ल गेल, फ़ोटो हटा देल गेल',
+        done: 'सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ',
+        printCue: 'सहायता पर्ची निकालबाक लेल नीचाँ हरियर बटन दबाउ:',
+        printBtn: 'सहायता पर्ची निकालू',
+        printedHint: 'नीचाँ स्लॉट सँ पर्ची लिअ · आर पूछबाक लेल गोल बटन दबाउ',
+        moreOrDone: 'की अहाँ केँ किछु आर पूछबाक अछि वा कोनो आर मदद चाही? पूछबाक लेल गोल बटन फेर दबाउ, वा काम पूरा भेला पर लाल बटन दबाउ।',
+        askMoreBtn: 'आर जानकारी पूछू',
+        finishRedBtn: 'काम पूरा भेल',
+        followUpUser: 'दीदी सँ कागज बनबेला केँ बाद हमर काम कतेक दिन मे शुरू होयत?',
+        followUpAi: 'मोबिलाइज़र दीदी आइये अहाँक कागजक अर्जी लगवा देताह — आम तौर पर 10 सँ 15 दिन मे काम आगू बढ़ि जाइत अछि।',
+        goodbye: 'धन्यवाद दीदी! अहाँक ई सत्र पूरा भऽ गेल अछि आ कोनो बात मशीन मे सेव नहि राखल गेल अछि।',
+        endedHint: 'सत्र पूरा भेल · नव शुरू करबाक लेल गोल बटन दबाउ'
+      },
+      bho: {
+        name: 'भोजपुरी',
+        greet: 'प्रणाम दीदी! नीचे वाला गोल बटन दबा के बोलीं — हम रउआ सरकारी मदद बताइब।',
+        tap: 'बोले खातिर नीचे गोल बटन दबाईं',
+        talking: 'सुनत बानी — स्क्रीन प लिखा रहल बा...',
+        camHint: 'बटन दबा के ऊपर कैमरा के सामने कागज पकड़ीं',
+        alignMsg: 'कागज के चारों कोना के बीच सीधा पकड़ीं...',
+        lockedMsg: 'बिल्कुल ठीक ✓ · उमिर आ पता पढ़ल गइल, फ़ोटो हटा दिहल गइल',
+        done: 'सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं',
+        printCue: 'सहायता पर्ची निकाले खातिर नीचे हरियर बटन दबाईं:',
+        printBtn: 'सहायता पर्ची निकालीं',
+        printedHint: 'नीचे स्लॉट से पर्ची ले लीं · आउर पूछे खातिर गोल बटन दबाईं',
+        moreOrDone: 'का रउआ कुछ अउरी पूछे के बा भा कवनो अउरी मदद चाहीं? पूछे खातिर गोल बटन फिर दबाईं, भा काम पूरा होखे प लाल बटन दबाईं।',
+        askMoreBtn: 'अउरी जानकारी पूछीं',
+        finishRedBtn: 'काम पूरा भइल',
+        followUpUser: 'दीदी से कागज बनवला के बाद हमर काम कतना दिन में शुरू होई?',
+        followUpAi: 'मोबिलाइज़र दीदी आज ही रउआ कागज के अर्जी लगवा दीहें — आम तौर प 10 से 15 दिन में काम आगे बढ़ जाला।',
+        goodbye: 'धन्यवाद दीदी! रउआ ई सत्र पूरा हो गइल बा आ कवनो बात मशीन में सेव नइखे रखल गइल।',
+        endedHint: 'सत्र पूरा भइल · नया शुरू करे खातिर गोल बटन दबाईं'
+      },
+      sur: {
+        name: 'सुरजापुरी',
+        greet: 'प्रणाम दीदी! नीचे वाला गोल बटन टिपि के कहा — मुई तोक सरकारी मदद बतामु।',
+        tap: 'कहिबा तने नीचे गोल बटन टिपा',
+        talking: 'सुनि छु — स्क्रीन ते लिखा हय छे...',
+        camHint: 'बटन टिपि के ऊपर कैमरा आगू कागज धरा',
+        alignMsg: 'कागज के चारू कोना के बीच सीधा धरा...',
+        lockedMsg: 'एकदम ठीक ✓ · उमर आर पता पढ़ा गेल, फ़ोटो हटाय देल गेल',
+        done: 'सहायता पर्ची निकालबा तने स्क्रीन ते सबुज बटन टिपा',
+        printCue: 'सहायता पर्ची निकालबा तने नीचे सबुज बटन टिपा:',
+        printBtn: 'सहायता पर्ची निकाला',
+        printedHint: 'नीचे स्लॉट से पर्ची ला · आर पूछबा तने गोल बटन टिपा',
+        moreOrDone: 'की तोक कुछ आर पूछबा छे या कोनो आर मदद चही? पूछबा तने गोल बटन फेर टिपा, या काम पूरा हले लाल बटन टिपा।',
+        askMoreBtn: 'आर जानकारी पूछा',
+        finishRedBtn: 'काम पूरा हेल',
+        followUpUser: 'दीदी से कागज बनाबा के बाद मोर काम केतना दिन ते शुरू हबे?',
+        followUpAi: 'मोबिलाइज़र दीदी आज ही तोर कागज के अर्जी लगाय देबे — आम तौर ते 10 से 15 दिन ते काम आगू बढ़ि जाछे।',
+        goodbye: 'धन्यवाद दीदी! तोर ई सत्र पूरा हय गेल छे आर कोनो कथा मशीन ते सेव नाय रखल गेल छे।',
+        endedHint: 'सत्र पूरा हेल · नया शुरू करबा तने गोल बटन टिपा'
+      }
+    };
+
+    const FLOWS = {
+      legal: {
+        pill: 'सुनीता · लीगल एड',
+        code: 'NYAY-101',
+        steps: [
+          {
+            speaker: 'user',
+            text: {
+              hi: 'दीदी, ठेकेदार ने तीन महीने की मज़दूरी रोक ली है और मालिक घर खाली करने की धमकी दे रहा है — मेरे पास वकील के पैसे नहीं हैं।',
+              mai: 'दीदी, ठेकेदार तीन मासक मजूरी रोकि लेलक आ मालिक घर खाली करबाक धमकी दैत अछि — हमरा लग वकीलक पैसा नहि अछि।',
+              bho: 'दीदी, ठेकेदार तीन महीना के मजूरी रोक लेले बा आ मालिक घर खाली करावे के धमकी देत बा — हमरा लगे वकील खातिर पइसा नइखे।',
+              sur: 'दीदी, ठेकेदार तीन मास के हाजिरा रोक लिस आर मालिक घर खाली करे के धमकी देय छे — मोर लगे वकील खातिर टाका नाय छे।'
+            },
+            tags: ['मज़दूरी बकाया (3 माह)', 'बेदखली की धमकी', '₹0 वकील खर्च']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'घबराएं नहीं दीदी, यह मशीन जनमन न्याय केंद्र के बाहर ही लगी है। मुफ़्त सरकारी वकील आपका हक़ है — अगर नोटिस या कोई काम की पर्ची है, तो ऊपर कैमरे के सामने सीधा दिखाएं।',
+              mai: 'चिनता नहि करू दीदी, ई मशीन जनमन न्याय केंद्रक बाहर लागल अछि। मुफ़्त वकील अहाँक हक़ अछि — जँ कोनो नोटिस वा मजूरीक कागज अछि तँ ऊपर कैमरा सोझाँ देखाउ।',
+              bho: 'घबराईं मत दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल बा। मुफ़्त वकील रउआ हक ह — अगर कवनो नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने देखाईं।',
+              sur: 'चिंता नाय कर दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल छे। मुफ़्त वकील तोर हक छे — यदि कोनो नोटिस चाहे कागज छे त ऊपर कैमरा आगू देखा।'
+            },
+            helper: {
+              src: 'assets/sq_hardware_wall.jpg',
+              title: {
+                hi: 'न्याय केंद्र के बाहर लगी मशीन · कागज़ ऐसे दिखाएं',
+                mai: 'न्याय केंद्रक बाहर मशीन · कागज एहि तरहेँ देखाउ',
+                bho: 'न्याय केंद्र के बाहर मशीन · कागज एही तरह देखाईं',
+                sur: 'न्याय केंद्र के बाहर मशीन · कागज ऐसे देखा'
+              },
+              sub: {
+                hi: 'नोटिस, बकाया पर्ची या आधार ऊपर कैमरे के आगे सीधा रखें',
+                mai: 'नोटिस, मजूरी पर्ची वा आधार ऊपर कैमरा सोझाँ सीधा राखू',
+                bho: 'नोटिस, मजूरी पर्ची भा आधार ऊपर कैमरा के सामने सीधा राखीं',
+                sur: 'नोटिस, हाजिरा पर्ची या आधार ऊपर कैमरा आगू सीधा धरा'
+              }
+            }
+          },
+          {
+            speaker: 'camera_align',
+            text: {
+              hi: 'नोटिस सामने कैमरे से पढ़ा गया — पूर्णिया वार्ड 14 और तीन महीने का बकाया मिला, फ़ोटो तुरंत हटा दी गई।',
+              mai: 'नोटिस सोझाँ कैमरा सँ पढ़ल गेल — पूर्णिया वार्ड 14 आ तीन मासक बकाया भेटल, फ़ोटो हटा देल गेल।',
+              bho: 'नोटिस सामने कैमरा से पढ़ल गइल — पूर्णिया वार्ड 14 आ तीन महीना के बकाया मिलल, फ़ोटो हटा दिहल गइल।',
+              sur: 'नोटिस आगू कैमरा से पढ़ा गेल — पूर्णिया वार्ड 14 आर तीन मास के बकाया मिलिस, फ़ोटो हटाय देल गेल।'
+            },
+            tags: ['लीगल नोटिस पढ़ा गया', 'पूर्णिया वार्ड 14', 'फ़ोटो हटाई गई']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'सब कुछ साफ मिल गया दीदी। क्या आपने पहले थाने या लेबर ऑफिस में कोई शिकायत लिखवाई है?',
+              mai: 'सभ बात नीक सँ मिल गेल दीदी। की अहाँ पहिने थाना वा लेबर ऑफिस मे कोनो शिकायत लिखौने छी?',
+              bho: 'सब बात साफ मिल गइल दीदी। का रउआ पहिले थाना भा लेबर ऑफिस में कवनो शिकायत लिखवनी ह?',
+              sur: 'सब बात साफ मिलि गेल दीदी। की तुई आगे थाना चाहे लेबर ऑफिस ते कोनो शिकायत लिखाइ छे?'
+            }
+          },
+          {
+            speaker: 'user',
+            text: {
+              hi: 'नहीं, अभी कहीं अर्ज़ी नहीं दी — सीधे यहीं न्याय केंद्र के बाहर आई हूँ।',
+              mai: 'नहि, एखन कतहु अर्जी नहि देल — सीधे एतही न्याय केंद्रक बाहर आयल छी।',
+              bho: 'नाहीं, अभी कहीं अर्जी नइखीं देले — सीधे इहवें न्याय केंद्र के बाहर आइल बानी।',
+              sur: 'नाय, अभी कहीं अर्जी नाय देलु — सीधे इते ही न्याय केंद्र के बाहर आइल छु।'
+            }
+          }
+        ],
+        spokenResult: {
+          hi: 'आपको जनमन न्याय केंद्र और सरकारी लीगल एड से मुफ़्त वकील, बकाया मज़दूरी का दावा और घर खाली कराने से रोकने की अर्ज़ी पक्का मिलेगी। अब कानूनी सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
+          mai: 'अहाँ केँ जनमन न्याय केंद्र आ सरकारी लीगल एड सँ मुफ़्त वकील, बकाया मजूरी आ घर बचेबाक अर्जी पक्का भेटत। आब कानूनी सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
+          bho: 'रउआ जनमन न्याय केंद्र आ सरकारी लीगल एड से मुफ़्त वकील, बकाया मजूरी आ घर बचावे के अर्जी पक्का मिली। अब कानूनी सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
+          sur: 'तोक जनमन न्याय केंद्र आर सरकारी लीगल एड से मुफ़्त वकील, बकाया हाजिरा आर घर बचाबा के अर्जी पक्का मिलि। अब कानूनी सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+        },
+        postPrintGuide: {
+          hi: 'आपकी कानूनी सहायता पर्ची नीचे से निकल आई है, इसे ले लें। अब यह पर्ची और अपना नोटिस लेकर सामने जनमन न्याय केंद्र (लीगल एड) के अंदर जाइए — वहां बैठे वकील और लीगल फ़ेलो आज ही बिना किसी फ़ीस के आपकी अर्ज़ी लिखेंगे।',
+          mai: 'अहाँक कानूनी सहायता पर्ची नीचाँ सँ निकलि आयल अछि, एकरा लऽ लिअ। आब ई पर्ची आ नोटिस लऽ केँ सोझाँ जनमन न्याय केंद्रक भीतर जाउ — ओतऽ बैसल वकील बिना कोनो फ़ीसक आइये अर्जी लिखताह।',
+          bho: 'रउआ कानूनी सहायता पर्ची नीचे से निकल गइल बा, एकरा ले लीं। अब ई पर्ची आ नोटिस ले के सामने जनमन न्याय केंद्र (लीगल एड) के अंदर जाईं — उहाँ बइठल वकील आज ही बिना कवनो फ़ीस के अर्जी लिख दीहें।',
+          sur: 'तोर कानूनी सहायता पर्ची नीचे से बाहर हइ गेल छे, ईटा ले ले। अब ई पर्ची आर नोटिस ले के आगू जनमन न्याय केंद्र (लीगल एड) के अंदर जा — उहाँ वकील आज ही बिना कोनो फ़ीस के अर्जी लिखी देबे।'
+        },
+        postHelper: {
+          src: 'assets/sq_safety_181.jpg',
+          title: {
+            hi: 'कहाँ जाना है: सामने जनमन न्याय केंद्र (लीगल एड डेस्क)',
+            mai: 'कतऽ जायब: सोझाँ जनमन न्याय केंद्र (लीगल एड डेस्क)',
+            bho: 'कहाँ जाईं: सामने जनमन न्याय केंद्र (लीगल एड डेस्क)',
+            sur: 'कहाँ जाबे: आगू जनमन न्याय केंद्र (लीगल एड डेस्क)'
+          },
+          sub: {
+            hi: 'यह पर्ची दिखाएं — पैनल वकील आज ₹0 फ़ीस में अर्ज़ी लिखेंगे',
+            mai: 'ई पर्ची देखाउ — वकील आइये ₹0 फ़ीस मे अर्जी लिखताह',
+            bho: 'ई पर्ची देखाईं — वकील आज ही ₹0 फ़ीस में अर्जी लिख दीहें',
+            sur: 'ई पर्ची देखा — वकील आज ही ₹0 फ़ीस ते अर्जी लिखी देबे'
+          }
+        },
+        followUpUser: {
+          hi: 'क्या वकील साहब या कोर्ट के कागज़ बनवाने में कोई फ़ीस या खर्च लगेगा?',
+          mai: 'की वकील वा कोर्टक कागज बनेबा मे कोनो फ़ीस वा खर्च लागत?',
+          bho: 'का वकील भा कोर्ट के कागज बनवावे में कवनो फ़ीस भा खरचा लागी?',
+          sur: 'की वकील चाहे कोर्ट के कागज बनाबा ते कोनो फ़ीस चाहे खर्चा लागी?'
+        },
+        followUpAi: {
+          hi: 'बिल्कुल नहीं दीदी! जनमन न्याय केंद्र और सरकारी लीगल एड 15100 से वकील, टाइपिंग और कोर्ट अर्ज़ी सब पूरी तरह मुफ़्त है — किसी को एक रुपया नहीं देना है।',
+          mai: 'बिल्कुल नहि दीदी! जनमन न्याय केंद्र आ सरकारी लीगल एड 15100 सँ वकील आ अर्जी सभटा मुफ़्त अछि — किनको एक रुपया नहि देबाक अछि।',
+          bho: 'बिल्कुल ना दीदी! जनमन न्याय केंद्र आ सरकारी लीगल एड 15100 से वकील, टाइपिंग आ अर्जी सब मुफ़्त बा — केहू के एक रुपया नइखे देवे के।',
+          sur: 'एकदम नाय दीदी! जनमन न्याय केंद्र आर सरकारी लीगल एड 15100 से वकील, टाइपिंग आर अर्जी सब मुफ़्त छे — काहू के एक टाका नाय देबा छे।'
+        },
+        results: [
+          { icon: 'help', status: 'मुफ़्त · पक्का अधिकार', ok: true, name: 'जनमन न्याय केंद्र व जिला लीगल एड वकील (DLSA 15100)', amount: '₹0 फ़ीस', meta: 'पूर्णिया लीगल एड फ़ेलो व पैनल वकील · बिना खर्च केस व सलाह' },
+          { icon: 'pension', status: 'अर्ज़ी तैयार होगी', ok: true, name: 'बकाया मज़दूरी दावा व बेदखली रोक (स्टे) अर्ज़ी', amount: 'पूरा बकाया + घर सुरक्षा', meta: 'लेबर ऑफिस व सिविल कोर्ट में मुफ़्त नोटिस और पैरवी' }
+        ],
+        note: 'यह मशीन जनमन न्याय केंद्र के बाहर लगी है — गोपनीय कागज़ स्कैन के बाद तुरंत हटा दिए जाते हैं।',
+        missing: ['ठेकेदार / मालिक का नाम व पता', 'मज़दूरी के लिए बैंक पासबुक']
+      },
+      meena: {
+        pill: 'मीना (62 · पेंशन)',
+        code: 'JPF-104',
+        steps: [
+          {
+            speaker: 'user',
+            text: {
+              hi: 'मेरे पति दो साल पहले गुजर गए, मेरी उम्र 62 साल है और राशन कार्ड भी नहीं बना है।',
+              mai: 'हमर पति दू साल पहिने चल गेलाह, उम्र 62 साल अछि आ राशन कार्ड नहि अछि।',
+              bho: 'हमर मरद दू साल पहिले गुजर गइलें, उमिर 62 बा आ राशन कार्ड नइखे।',
+              sur: 'मोर स्वामी दु साल आगे मरि गेला, उमर 62 आर राशन कार्ड नाय छे।'
+            },
+            tags: ['विधवा', 'उम्र 62 साल', 'राशन कार्ड: नहीं']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'समझ गई दीदी। अगर आधार या बड़ा कागज़ साथ है, तो ऊपर वाले कैमरे के सामने सीधा पकड़ें।',
+              mai: 'बुझि गेलहुँ दीदी। जँ आधार वा पैघ कागज संग अछि, तँ ऊपर कैमराक सोझाँ सीधा राखू।',
+              bho: 'समझ गइनी दीदी। अगर आधार भा बड़ कागज बा, त ऊपर कैमरा के सामने सीधा पकड़ीं।',
+              sur: 'बुझि गेनु दीदी। यदि आधार या बड़का कागज छे, त ऊपर कैमरा के आगू सीधा धरा।'
+            },
+            helper: {
+              src: 'assets/sq_doc_cam.jpg',
+              title: {
+                hi: 'मदद तस्वीर: कागज़ ऊपर कैमरे के आगे सीधा पकड़ें',
+                mai: 'मदद फोटो: कागज ऊपर कैमरा सोझाँ सीधा राखू',
+                bho: 'मदद फोटो: कागज ऊपर कैमरा के सामने सीधा पकड़ीं',
+                sur: 'मदद फोटो: कागज ऊपर कैमरा आगू सीधा धरा'
+              },
+              sub: {
+                hi: 'आधार कार्ड हो या बड़ा मुड़ा कागज़ — दोनों पढ़ लिया जाएगा',
+                mai: 'आधार कार्ड हो वा पैघ कागज — दुनू पढ़ि लेल जायत',
+                bho: 'आधार कार्ड हो भा बड़ कागज — दुनो पढ़ लिहल जाई',
+                sur: 'आधार कार्ड हय या बड़का कागज — दुनो पढ़ा जायबे'
+              }
+            }
+          },
+          {
+            speaker: 'camera_align',
+            text: {
+              hi: 'कागज़ सामने कैमरे से पढ़ा गया — उम्र 62 साल और पूर्णिया मिला, फ़ोटो तुरंत हटा दी गई।',
+              mai: 'कागज सोझाँ कैमरा सँ पढ़ल गेल — उम्र 62 आ पूर्णिया भेटल, फ़ोटो हटा देल गेल।',
+              bho: 'कागज सामने कैमरा से पढ़ल गइल — उमिर 62 आ पूर्णिया मिलल, फ़ोटो हटा दिहल गइल।',
+              sur: 'कागज आगू कैमरा से पढ़ा गेल — उमर 62 आर पूर्णिया मिलिस, फ़ोटो हटाय देल गेल।'
+            },
+            tags: ['XXXX •••• 4821', 'पूर्णिया', 'फ़ोटो हटाई गई']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'बहुत अच्छा। क्या रहने का कागज़ और पति का मृत्यु प्रमाण पत्र बना हुआ है?',
+              mai: 'बहुत नीक। की रहबाक कागज आ मृत्यु प्रमाण पत्र बनल अछि?',
+              bho: 'बहुत बढ़िया। का रहे वाला कागज आ मृत्यु प्रमाण पत्र बनल बा?',
+              sur: 'खूब भला। की रहे वाला कागज आर मृत्यु प्रमाण पत्र बनल आछे?'
+            }
+          },
+          {
+            speaker: 'user',
+            text: {
+              hi: 'नहीं, अभी नहीं बना है — यही तो बनवाना है।',
+              mai: 'नहि, एखन नहि बनल अछि — सेहो बनबायब अछि।',
+              bho: 'नाहीं, अभी नइखे बनल — उहे त बनवावे के बा।',
+              sur: 'नाय, अभी नाय बनल छे — वही त बनाबा के छे।'
+            }
+          }
+        ],
+        spokenResult: {
+          hi: 'आपको विधवा पेंशन और नया राशन कार्ड पक्का मिलेगा। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
+          mai: 'अहाँ केँ विधवा पेंशन आ नया राशन कार्ड पक्का भेटत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
+          bho: 'रउआ विधवा पेंशन आ नया राशन कार्ड पक्का मिली। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
+          sur: 'तोक विधवा पेंशन आर नया राशन कार्ड पक्का मिलि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+        },
+        postPrintGuide: {
+          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे ले लें। यह पर्ची और अपने कागज़ की फ़ोटो कॉपी लेकर जनमन दीदी या पास के प्रखंड कार्यालय (ब्लॉक) जाइए — वहाँ इसी पर्ची से आपका फ़ॉर्म भर दिया जाएगा।',
+          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, एकरा लऽ लिअ। ई पर्ची आ कागज़क फ़ोटो कॉपी लऽ केँ जनमन दीदी वा प्रखंड कार्यालय जाउ — ओतऽ अही पर्ची सँ फ़ॉर्म भरि देल जायत।',
+          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, एकरा ले लीं। ई पर्ची आ कागज़ के कॉपी ले के जनमन दीदी चाहे ब्लॉक ऑफिस जाईं — उहाँ एही पर्ची से फ़ॉर्म भरा जाई।',
+          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, ईटा ले ले। ई पर्ची आर कागज़ के कॉपी ले के जनमन दीदी चाहे ब्लॉक ऑफिस जा — उहाँ यही पर्ची से फ़ॉर्म भरी देबे।'
+        },
+        postHelper: {
+          src: 'assets/sq_rtps_counter.jpg',
+          title: {
+            hi: 'कहाँ जाना है: जनमन दीदी या ब्लॉक (RTPS) काउंटर',
+            mai: 'कतऽ जायब: जनमन दीदी वा ब्लॉक (RTPS) काउंटर',
+            bho: 'कहाँ जाईं: जनमन दीदी चाहे ब्लॉक (RTPS) काउंटर',
+            sur: 'कहाँ जाबे: जनमन दीदी चाहे ब्लॉक (RTPS) काउंटर'
+          },
+          sub: {
+            hi: 'सहायता पर्ची लेकर यहाँ जाएं — आपका फ़ॉर्म यहीं भरा जाएगा',
+            mai: 'सहायता पर्ची लऽ केँ एतऽ जाउ — फ़ॉर्म एतही भरायब',
+            bho: 'सहायता पर्ची ले के इहाँ जाईं — फ़ॉर्म इहवें भराई',
+            sur: 'सहायता पर्ची ले के इते जा — फ़ॉर्म इते ही भरायबे'
+          }
+        },
+        results: [
+          { icon: 'pension', status: 'पक्का मिलेगा', ok: true, name: 'विधवा पेंशन (इंदिरा गांधी / लक्ष्मीबाई)', amount: '₹400–₹1,100/माह', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · मृत्यु कागज़ व पासबुक' },
+          { icon: 'ration', status: 'पक्का मिलेगा', ok: true, name: 'नया राशन कार्ड', amount: '5–35 किग्रा/माह', meta: 'ब्लॉक काउंटर · रहने व आमदनी का कागज़ (दीदी मदद करेंगी)' }
+        ],
+        note: '62 साल की उम्र से माँ-बच्चे वाली योजनाएं अपने-आप हटा दी गईं।',
+        missing: ['रहने का कागज़ (निवास)', 'पति का मृत्यु कागज़']
+      },
+      rita: {
+        pill: 'रीता (24 · मातृत्व)',
+        code: 'JPF-219',
+        steps: [
+          {
+            speaker: 'user',
+            text: {
+              hi: 'मैं छह महीने से गर्भवती हूँ, मज़दूरी करती हूँ, आज कोई कार्ड साथ नहीं लाई हूँ।',
+              mai: 'हम छह मास सँ गर्भवती छी, मजूरी करैत छी, आइ कोनो कार्ड संग नहि अछि।',
+              bho: 'हम छव महीना से पेट से बानी, मजूरी करेनी, आज कार्ड घरे छूट गइल।',
+              sur: 'मुई छह मास के गर्भवती छु, हाजिरा करु छु, आज कार्ड साथे नाय छे।'
+            },
+            tags: ['गर्भवती (6 महीने)', 'मज़दूरी करती हैं']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'कोई बात नहीं दीदी, बिना कागज़ के भी पूरी मदद दिखेगी। क्या आपका मज़दूर कार्ड अभी चालू है?',
+              mai: 'कोनो बात नहि दीदी, बिना कार्ड केँ सेहो मदद देखायब। की अहाँक मजूर कार्ड चालू अछि?',
+              bho: 'कवनो बात नइखे दीदी, बिना कागज़ के भी मदद दिखी। का रउआ मज़दूर कार्ड अभी चालू बा?',
+              sur: 'कोनो बात नाय दीदी, बिना कागज के भी मदद देखाबे। की तोर मज़दूर कार्ड अभी चालू आछे?'
+            },
+            helper: {
+              src: 'assets/sq_anganwadi.jpg',
+              title: {
+                hi: 'मदद तस्वीर: आंगनवाड़ी दीदी और जच्चा-बच्चा कार्ड',
+                mai: 'मदद फोटो: आंगनवाड़ी दीदी आ जच्चा-बच्चा कार्ड',
+                bho: 'मदद फोटो: आंगनवाड़ी दीदी आ जच्चा-बच्चा कार्ड',
+                sur: 'मदद फोटो: आंगनवाड़ी दीदी आर जच्चा-बच्चा कार्ड'
+              },
+              sub: {
+                hi: 'मातृ वंदना ₹5,000 के लिए बस यह गुलाबी कार्ड काम आता है',
+                mai: 'मातृ वंदना ₹5,000 लेल बस इहे कार्ड काम आयत',
+                bho: 'मातृ वंदना ₹5,000 खातिर बस इहे कार्ड काम आई',
+                sur: 'मातृ वंदना ₹5,000 खातिर बस यही कार्ड काम आबे'
+              }
+            }
+          },
+          {
+            speaker: 'user',
+            text: {
+              hi: 'पक्का याद नहीं है कि अभी चालू है या नहीं।',
+              mai: 'पक्का मोन नहि जे एखन चालू अछि वा नहि।',
+              bho: 'पक्का याद नइखे कि अभी चालू बा कि ना।',
+              sur: 'पक्का याद नाय जे अभी चालू छे कि नाय।'
+            }
+          }
+        ],
+        spokenResult: {
+          hi: 'आपको मातृ वंदना योजना में पाँच हज़ार रुपये पक्का मिलेंगे, और मज़दूर कार्ड जांच के बाद पच्चीस हज़ार की मदद मिल सकती है। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
+          mai: 'अहाँ केँ मातृ वंदना मे पाँच हजार रुपया पक्का भेटत, आ मजूर कार्ड जाँचक बाद पच्चीस हजार मिलि सकैत अछि। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
+          bho: 'रउआ मातृ वंदना में पाँच हजार रुपया पक्का मिली, आ मज़दूर कार्ड जांच के बाद पच्चीस हजार मिल सकेला। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
+          sur: 'तोक मातृ वंदना ते पाँच हजार टाका पक्का मिलि, आर मज़दूर कार्ड जांच के बाद पच्चीस हजार मिलि पारि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+        },
+        postPrintGuide: {
+          hi: 'आपकी सहायता पर्ची निकल आई है, नीचे से उठा लें। यह पर्ची और अपना जच्चा-बच्चा कार्ड लेकर आंगनवाड़ी दीदी या जनमन दीदी को दिखाएं — मज़दूर कार्ड की आगे की जांच भी ब्लॉक से करवा दी जाएगी।',
+          mai: 'अहाँक सहायता पर्ची निकलि आयल अछि, नीचाँ सँ लऽ लिअ। ई पर्ची आ जच्चा-बच्चा कार्ड लऽ केँ आंगनवाड़ी वा जनमन दीदी केँ देखाउ — मजूर कार्डक जाँच सेहो ब्लॉक सँ भऽ जायत।',
+          bho: 'रउआ सहायता पर्ची निकल गइल बा, नीचे से उठा लीं। ई पर्ची आ जच्चा-बच्चा कार्ड ले के आंगनवाड़ी भा जनमन दीदी के देखाईं — मज़दूर कार्ड के जांच भी ब्लॉक से हो जाई।',
+          sur: 'तोर सहायता पर्ची निकलि आयल छे, नीचे से उठा ले। ई पर्ची आर जच्चा-बच्चा कार्ड ले के आंगनवाड़ी चाहे जनमन दीदी के देखा — मज़दूर कार्ड के जांच भी ब्लॉक से होय जाबे।'
+        },
+        postHelper: {
+          src: 'assets/sq_rtps_counter.jpg',
+          title: {
+            hi: 'कहाँ जाना है: आंगनवाड़ी केंद्र या जनमन / ब्लॉक दीदी',
+            mai: 'कतऽ जायब: आंगनवाड़ी केंद्र वा जनमन / ब्लॉक दीदी',
+            bho: 'कहाँ जाईं: आंगनवाड़ी केंद्र चाहे जनमन / ब्लॉक दीदी',
+            sur: 'कहाँ जाबे: आंगनवाड़ी केंद्र चाहे जनमन / ब्लॉक दीदी'
+          },
+          sub: {
+            hi: 'पर्ची दिखाकर ₹5,000 मातृ वंदना व मज़दूर कार्ड जांच दोनों पाएं',
+            mai: 'पर्ची देखा ₹5,000 मातृ वंदना आ मजूर कार्ड जाँच दुनू पाउ',
+            bho: 'पर्ची देखा के ₹5,000 मातृ वंदना आ मज़दूर कार्ड जांच दुनो पाईं',
+            sur: 'पर्ची देखा ₹5,000 मातृ वंदना आर मज़दूर कार्ड जांच दुनो पा'
+          }
+        },
+        results: [
+          { icon: 'maternal', status: 'पक्का मिलेगा', ok: true, name: 'प्रधानमंत्री मातृ वंदना योजना', amount: '₹5,000', meta: 'पास का आंगनवाड़ी · जच्चा-बच्चा कार्ड व बैंक पासबुक' },
+          { icon: 'pension', status: 'जांच के बाद संभव', ok: false, name: 'मज़दूर कार्ड वाली बच्चे के जन्म की मदद', amount: '₹25,000', meta: 'मज़दूर कार्ड चालू होने की जांच के बाद मिलेगा' }
+        ],
+        note: 'कोई कागज़ न होने पर भी आपका नाम किसी मदद से काटा नहीं गया।',
+        missing: ['मज़दूर कार्ड चालू है या नहीं, जांचें', 'आंगनवाड़ी जच्चा-बच्चा कार्ड']
+      },
+      noise: {
+        pill: 'भीड़ का शोर',
+        code: 'JPF-308',
+        steps: [
+          {
+            speaker: 'user',
+            text: {
+              hi: 'नहीं, मेरा पक्का घर नहीं है — पिछली बाढ़ में झोपड़ी टूट गई थी।',
+              mai: 'नहि, पक्का घर नहि अछि — बाढ़ि मे झोपड़ी टूटि गेल छल।',
+              bho: 'नाहीं, पक्का घर नइखे — बाढ़ में झोपड़ी टूट गइल रहे।',
+              sur: 'नाय, पक्का घर नाय छे — बान्धा ते झोपड़ी भांगि गेला।'
+            },
+            tags: ['बाढ़ से नुकसान']
+          },
+          {
+            speaker: 'assistant',
+            text: {
+              hi: 'भीड़ के शोर से ठीक सुनाई नहीं दिया दीदी — एक बार फिर बोलें, क्या आपका पक्का घर नहीं है?',
+              mai: 'भीड़ सँ नीक सँ नहि सुनल गेल दीदी — एक बेर फेर बाजू, की अहाँक पक्का घर नहि अछि?',
+              bho: 'भीड़ से ठीक से ना सुनाइल दीदी — एक बेर फिर बोलीं, का रउआ पक्का घर नइखे?',
+              sur: 'हल्ला से ठीक से नाय सुना गेल दीदी — एक बार फेर कहा, की तोर पक्का घर नाय छे?'
+            },
+            helper: {
+              src: 'assets/sq_mic_speak.jpg',
+              title: {
+                hi: 'मदद तस्वीर: माइक के पास आकर बटन दबाकर बोलें',
+                mai: 'मदद फोटो: माइक लग आबि बटन दबा बाजू',
+                bho: 'मदद फोटो: माइक लगे आके बटन दबा के बोलीं',
+                sur: 'मदद फोटो: माइक लगे आसि बटन टिपि कहा'
+              },
+              sub: {
+                hi: 'शोर होने पर मशीन दोबारा सुनकर आपकी बात पक्की करती है',
+                mai: 'भीड़ मे मशीन फेर सुनि केँ बात पक्का करैत अछि',
+                bho: 'शोर में मशीन फेर से सुन के बात पक्का करेले',
+                sur: 'हल्ला ते मशीन फेर से सुनि के बात पक्का करी लेय छे'
+              }
+            }
+          },
+          {
+            speaker: 'user',
+            text: {
+              hi: 'हाँ, मेरा पक्का घर नहीं है।',
+              mai: 'हँ, हमर पक्का घर नहि अछि।',
+              bho: 'हाँ, हमर पक्का घर नइखे।',
+              sur: 'हाँ, मोर पक्का घर नाय छे।'
+            },
+            tags: ['पक्का घर: नहीं (पुष्टि हुई)']
+          }
+        ],
+        spokenResult: {
+          hi: 'आपको आवास योजना में घर बनाने के लिए मदद पक्का मिलेगी, और बाढ़ नुकसान की लिस्ट में जांच होगी। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
+          mai: 'अहाँ केँ आवास योजना मे घर बनेबाक मदद पक्का भेटत, आ बाढ़ि लिस्ट मे जाँच होयत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
+          bho: 'रउआ आवास योजना में घर बनावे के मदद पक्का मिली, आ बाढ़ लिस्ट में जांच होई। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
+          sur: 'तोक आवास योजना ते घर बनाबा के मदद पक्का मिलि, आर बान्धा लिस्ट ते जांच हबे। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+        },
+        postPrintGuide: {
+          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे संभाल कर ले लें। यह पर्ची लेकर जनमन दीदी या अपने वार्ड सदस्य / पंचायत के पास जाइए — घर बनाने और बाढ़ सहायता के लिए इसी से नाम दर्ज होगा।',
+          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, संभारि केँ लऽ लिअ। ई पर्ची लऽ केँ जनमन दीदी वा अपन वार्ड सदस्य / पंचायत लग जाउ — अही सँ नाम दर्ज होयत।',
+          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, संभार के ले लीं। ई पर्ची ले के जनमन दीदी चाहे आपन वार्ड सदस्य / पंचायत में जाईं — एही से नाम चढ़ जाई।',
+          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, संभारि के ले ले। ई पर्ची ले के जनमन दीदी चाहे आपन वार्ड सदस्य / पंचायत ऑफिस जा — यही से नाम चढ़ी जाबे।'
+        },
+        postHelper: {
+          src: 'assets/sq_awas_flood.jpg',
+          title: {
+            hi: 'कहाँ जाना है: जनमन दीदी या वार्ड / पंचायत आवास सर्वे',
+            mai: 'कतऽ जायब: जनमन दीदी वा वार्ड / पंचायत सर्वे',
+            bho: 'कहाँ जाईं: जनमन दीदी चाहे वार्ड / पंचायत सर्वे',
+            sur: 'कहाँ जाबे: जनमन दीदी चाहे वार्ड / पंचायत सर्वे'
+          },
+          sub: {
+            hi: 'आवास और बाढ़ नुकसान की लिस्ट में यही पर्ची से नाम चढ़ेगा',
+            mai: 'आवास आ बाढ़ि लिस्ट मे अही पर्ची सँ नाम चढ़त',
+            bho: 'आवास आ बाढ़ लिस्ट में एही पर्ची से नाम चढ़ी',
+            sur: 'आवास आर बान्धा लिस्ट ते यही पर्ची से नाम चढ़ि जाबे'
+          }
+        },
+        results: [
+          { icon: 'house', status: 'पक्का मिलेगा', ok: true, name: 'प्रधानमंत्री आवास योजना', amount: '₹1.2–₹2 लाख', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · ज़मीन का पर्चा और पासबुक' },
+          { icon: 'ration', status: 'जांच के बाद संभव', ok: false, name: 'बाढ़ नुकसान की सरकारी मदद', amount: 'पंचायत जांच', meta: 'पंचायत की बाढ़ लिस्ट में नाम देखने के बाद' }
+        ],
+        note: 'भीड़ के शोर वाली गलती को बोलकर पहले ही ठीक कर लिया गया।',
+        missing: ['ज़मीन/घर का पर्चा', 'बाढ़ सर्वे रसीद']
+      },
+      safety: {
+        pill: 'सुरक्षा 181',
+        code: 'ZERO-LOG',
+        steps: [
+          {
+            speaker: 'user',
+            text: {
+              hi: 'घर में मारपीट होती है और मुझे तुरंत मदद चाहिए।',
+              mai: 'घर मे मारि-पीट होइत अछि आ हमरा तुरंत मदद चाही।',
+              bho: 'घर में मारपीट होला, हमरा तुरंत मदद चाहीं।',
+              sur: 'घरे मारपीट हय छे, मोक तुरंत मदद चही।'
+            },
+            tags: ['कोई बात सेव नहीं हो रही']
+          }
+        ],
+        spokenResult: {
+          hi: 'आप सुरक्षित हैं दीदी। कोई बात सेव नहीं हो रही है — तुरंत एक सौ इक्यासी पर मदद मिलेगी। बिना नाम वाली सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
+          mai: 'अहाँ सुरक्षित छी दीदी। कोनो बात सेव नहि भऽ रहल अछि — तुरंत एक सौ इक्यासी पर मदद भेटत। बिना नाम वला पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
+          bho: 'रउआ सुरक्षित बानी दीदी। कवनो बात सेव नइखे हो रहल — तुरंत एक सौ इक्यासी प मदद मिली। बिना नाम वाला पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
+          sur: 'तुई सुरक्षित छु दीदी। कोनो कथा सेव नाय हय छे — तुरंत एक सौ इक्यासी ते मदद मिलि। बिना नाम वाला पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+        },
+        postPrintGuide: {
+          hi: 'आपकी बिना नाम वाली मदद पर्ची नीचे से निकल आई है — इस पर आपका नाम या पता नहीं लिखा है। इसमें 181 हेल्पलाइन नंबर और पास के सखी वन स्टॉप केंद्र का पता है। किसी भी फ़ोन से 181 पर कॉल करें या यह पर्ची जनमन दीदी को अकेले में दिखाएं।',
+          mai: 'अहाँक बिना नाम वला मदद पर्ची नीचाँ सँ निकलि आयल अछि — एहि पर अहाँक नाम वा पता नहि लिखल अछि। एहि मे 181 नंबर आ सखी वन स्टॉप केंद्रक पता अछि। कोनो फ़ोन सँ 181 पर कॉल करू वा ई पर्ची जनमन दीदी केँ अकेला मे देखाउ।',
+          bho: 'रउआ बिना नाम वाला मदद पर्ची नीचे से निकल गइल बा — एह प रउआ नाम भा पता नइखे लिखल। एह में 181 नंबर आ सखी वन स्टॉप केंद्र के पता बा। कवनो फ़ोन से 181 प कॉल करीं भा ई पर्ची जनमन दीदी के अकेले में देखाईं।',
+          sur: 'तोर बिना नाम वाला मदद पर्ची नीचे से बाहर हइ गेल छे — इते तोर नाम चाहे पता नाय लिखल छे। इते 181 नंबर आर सखी वन स्टॉप केंद्र के पता छे। कोनो फ़ोन से 181 ते कॉल कर चाहे ई पर्ची जनमन दीदी के अकेला ते देखा।'
+        },
+        resultHelper: {
+          src: 'assets/sq_safety_181.jpg',
+          title: {
+            hi: 'सुरक्षित मदद 181 · सखी वन स्टॉप केंद्र (गोपनीय)',
+            mai: 'सुरक्षित मदद 181 · सखी वन स्टॉप केंद्र (गोपनीय)',
+            bho: 'सुरक्षित मदद 181 · सखी वन स्टॉप केंद्र (गोपनीय)',
+            sur: 'सुरक्षित मदद 181 · सखी वन स्टॉप केंद्र (गोपनीय)'
+          },
+          sub: {
+            hi: 'अकेले में महिला सलाहकार से मुफ़्त बात व सुरक्षित मदद मिलेगी',
+            mai: 'अकेला मे महिला सलाहकार सँ मुफ़्त बात आ मदद भेटत',
+            bho: 'अकेले में महिला सलाहकार से मुफ़्त बात आ मदद मिली',
+            sur: 'अकेला ते महिला सलाहकार से मुफ़्त बात आर मदद मिलि'
+          }
+        },
+        results: [
+          { icon: 'help', status: 'तुरंत मदद', ok: true, name: 'जनमन न्याय केंद्र और महिला हेल्पलाइन', amount: '181 · 15100', meta: 'बिना कागज़ के मुफ़्त वकील, रहने की जगह व सुरक्षित मदद (पूर्णिया)' }
+        ],
+        note: 'आपकी कोई भी बात या आवाज़ इस मशीन में सेव नहीं की गई है।',
+        missing: ['किसी भी कागज़ की ज़रूरत नहीं']
+      }
+    };
+
+    let state = {
+      view: 'kiosk',
+      flowId: 'legal',
+      lang: 'hi',
+      cursor: 0,
+      talking: false,
+      thinking: false,
+      streamWords: '',
+      aiSpeaking: false,
+      camPhase: 'off',    // off | aligning | locked
+      audioOn: true,
+      autoOn: false,
+      slipOut: false,
+      postPrintPhase: 0,  // 0=none, 1=slip guide, 2=ask more or done, 3=follow-up asked, 4=follow-up answered, 5=goodbye/ended
+      followUpAsked: false
+    };
+
+    let wordTimer = null, t1 = null, t2 = null, t3 = null, autoTimer = null, audioCtx = null;
+    let lastSlipSig = '';
+
+    function clearStepTimers() {
+      clearInterval(wordTimer);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    }
+
+    function stopAuto() {
+      clearStepTimers();
+      clearInterval(autoTimer);
+      autoTimer = null;
+      state.autoOn = false;
+    }
+
+    function playChime(freq) {
+      if (!state.audioOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq || 580;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    let activeAudio = null;
+    let speakSeq = 0;
+
+    function stopVoicePlayback() {
+      speakSeq += 1;
+      if (activeAudio) {
+        const old = activeAudio;
+        activeAudio = null;
+        old.onended = null;
+        old.onerror = null;
+        try {
+          old.pause();
+          old.removeAttribute('src');
+          old.load();
+        } catch (e) {}
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      state.aiSpeaking = false;
+    }
+
+    function speakWebFemaleFallback(text, onEnd, seq) {
+      const mySeq = (typeof seq === 'number') ? seq : speakSeq;
+      if (mySeq !== speakSeq || !state.audioOn) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text.replace(/[“”()]/g, ''));
+          const voices = window.speechSynthesis.getVoices();
+          const hiVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('hi'));
+          const femaleRe = /swara|kalpana|lekha|neerja|heera|priya|aditi|raveena|kajal|google.*हिन्दी|google.*hindi|female|woman/i;
+          const maleRe = /david|hemant|madhur|prabhat|rishi|ravi|\bmale\b/i;
+          const picked =
+            hiVoices.find(v => femaleRe.test(v.name)) ||
+            hiVoices.find(v => !maleRe.test(v.name)) ||
+            voices.find(v => v.lang && /en[-_]in/i.test(v.lang) && femaleRe.test(v.name)) ||
+            voices.find(v => femaleRe.test(v.name)) ||
+            hiVoices[0];
+          if (picked) u.voice = picked;
+          u.lang = 'hi-IN';
+          u.rate = 0.94;
+          u.pitch = 1.08;
+          state.aiSpeaking = true;
+          updateVoiceChrome();
+          let ended = false;
+          const finish = () => {
+            if (ended || mySeq !== speakSeq) return;
+            ended = true;
+            state.aiSpeaking = false;
+            updateVoiceChrome();
+            if (onEnd) onEnd();
+          };
+          u.onend = finish;
+          u.onerror = () => {
+            if (ended || mySeq !== speakSeq) return;
+            ended = true;
+            state.aiSpeaking = false;
+            updateVoiceChrome();
+          };
+          window.speechSynthesis.speak(u);
+          setTimeout(() => {
+            if (mySeq === speakSeq && state.aiSpeaking && !ended) {
+              state.aiSpeaking = false;
+              updateVoiceChrome();
+            }
+          }, Math.min(11000, Math.max(4200, text.length * 85)));
+          return;
+        }
+      } catch (e) {}
+      if (mySeq === speakSeq && onEnd) onEnd();
+    }
+
+    function speakReply(text, onEnd) {
+      stopVoicePlayback();
+      const mySeq = speakSeq;
+      if (!state.audioOn) {
+        updateVoiceChrome();
+        if (onEnd) onEnd();
+        return;
+      }
+      const clipUrl = window.VOICE_AUDIO_FILES && window.VOICE_AUDIO_FILES[text];
+      if (clipUrl) {
+        try {
+          const audio = new Audio(clipUrl);
+          activeAudio = audio;
+          state.aiSpeaking = true;
+          updateVoiceChrome();
+          let settled = false;
+          const finish = () => {
+            if (settled || mySeq !== speakSeq) return;
+            settled = true;
+            if (activeAudio === audio) activeAudio = null;
+            state.aiSpeaking = false;
+            updateVoiceChrome();
+            if (onEnd) onEnd();
+          };
+          audio.onended = finish;
+          audio.onerror = () => {
+            if (settled || mySeq !== speakSeq) return;
+            settled = true;
+            if (activeAudio === audio) activeAudio = null;
+            speakWebFemaleFallback(text, onEnd, mySeq);
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              if (settled || mySeq !== speakSeq) return;
+              settled = true;
+              if (activeAudio === audio) activeAudio = null;
+              state.aiSpeaking = false;
+              updateVoiceChrome();
+              // Ignore AbortError caused by explicit stop/interruption; only fallback if browser blocked playback
+              if (err && err.name === 'AbortError') return;
+              speakWebFemaleFallback(text, onEnd, mySeq);
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      speakWebFemaleFallback(text, onEnd, mySeq);
+    }
+
+    function getFollowUpUser() {
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+      return (F.followUpUser && F.followUpUser[state.lang]) || D.followUpUser;
+    }
+
+    function getFollowUpAi() {
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+      return (F.followUpAi && F.followUpAi[state.lang]) || D.followUpAi;
+    }
+
+    function replayPost(kind) {
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+      if (kind === 'result') speakReply(F.spokenResult[state.lang]);
+      else if (kind === 'guide') speakReply(F.postPrintGuide[state.lang]);
+      else if (kind === 'moreOrDone') speakReply(D.moreOrDone);
+      else if (kind === 'followUp') speakReply(getFollowUpAi());
+      else if (kind === 'goodbye') speakReply(D.goodbye);
+    }
+
+    function replayLatestAI() {
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+      if (state.postPrintPhase === 5) { speakReply(D.goodbye); return; }
+      if (state.postPrintPhase === 4) { speakReply(getFollowUpAi()); return; }
+      if (state.postPrintPhase === 2 || state.postPrintPhase === 3) { speakReply(D.moreOrDone); return; }
+      if (state.postPrintPhase === 1) { speakReply(F.postPrintGuide[state.lang]); return; }
+      if (state.cursor > F.steps.length) {
+        speakReply(F.spokenResult[state.lang]);
+        return;
+      }
+      const vis = F.steps.slice(0, state.cursor).reverse();
+      const lastAi = vis.find(s => s.speaker === 'assistant');
+      speakReply(lastAi ? lastAi.text[state.lang] : D.greet);
+    }
+
+    function setView(v) { state.view = v; render(); }
+    function setFlow(id) {
+      stopAuto();
+      stopVoicePlayback();
+      state.flowId = id; state.cursor = 0; state.talking = false; state.thinking = false; state.streamWords = ''; state.aiSpeaking = false; state.camPhase = 'off'; state.slipOut = false; state.postPrintPhase = 0; state.followUpAsked = false;
+      lastSlipSig = '';
+      render();
+    }
+    function setLang(l) {
+      stopVoicePlayback();
+      lastSlipSig = '';
+      state.lang = l;
+      render();
+    }
+    function restartAll() {
+      stopAuto();
+      stopVoicePlayback();
+      state.cursor = 0; state.talking = false; state.thinking = false; state.streamWords = ''; state.aiSpeaking = false; state.camPhase = 'off'; state.slipOut = false; state.postPrintPhase = 0; state.followUpAsked = false;
+      lastSlipSig = '';
+      render();
+      speakReply(DIALECTS[state.lang].greet);
+    }
+
+    function appendLiveWord(word, isFirst) {
+      const box = document.getElementById('live-user-text');
+      const stream = document.getElementById('chat-stream');
+      if (!box) return;
+      if (isFirst) box.textContent = '';
+      const span = document.createElement('span');
+      span.className = 'word-in';
+      span.textContent = (isFirst ? '' : ' ') + word;
+      box.appendChild(span);
+      if (stream) stream.scrollTop = stream.scrollHeight;
+    }
+
+    function askFollowUp() {
+      if (state.talking || state.thinking || state.camPhase !== 'off') return;
+      if (state.postPrintPhase !== 2) return;
+      clearStepTimers();
+      stopVoicePlayback();
+      const D = DIALECTS[state.lang];
+      playChime(520);
+      state.talking = true;
+      state.streamWords = '';
+      const words = getFollowUpUser().split(' ');
+      let wIdx = 0;
+      render();
+
+      wordTimer = setInterval(() => {
+        wIdx += 1;
+        state.streamWords = words.slice(0, wIdx).join(' ');
+        appendLiveWord(words[wIdx - 1], wIdx === 1);
+        updateVoiceChrome();
+
+        if (wIdx >= words.length) {
+          clearInterval(wordTimer);
+          t1 = setTimeout(() => {
+            state.talking = false;
+            state.thinking = true;
+            state.streamWords = '';
+            state.followUpAsked = true;
+            state.postPrintPhase = 3;
+            render();
+
+            t2 = setTimeout(() => {
+              state.thinking = false;
+              state.postPrintPhase = 4;
+              render();
+              speakReply(getFollowUpAi());
+            }, 580);
+          }, 300);
+        }
+      }, 135);
+    }
+
+    function finishSession() {
+      if (state.talking || state.thinking || state.camPhase !== 'off') return;
+      clearStepTimers();
+      stopVoicePlayback();
+      state.thinking = false;
+      state.postPrintPhase = 5;
+      playChime(440);
+      render();
+      speakReply(DIALECTS[state.lang].goodbye);
+    }
+
+    function pressTalkButton() {
+      if (state.talking || state.thinking || state.camPhase !== 'off') return;
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+
+      // Post-print / post-session button behavior
+      if (state.cursor >= F.steps.length + 1) {
+        if (state.postPrintPhase === 0) {
+          speakReply(D.done);
+          return;
+        }
+        if (state.postPrintPhase === 2) {
+          askFollowUp();
+          return;
+        }
+        if (state.postPrintPhase >= 4) {
+          restartAll();
+          return;
+        }
+        return;
+      }
+      clearStepTimers();
+      stopVoicePlayback();
+
+      const upcoming = F.steps[state.cursor];
+
+      // 1. User talks while button is pressed -> glitch-free word-by-word transcription inside dark chat bubble
+      if (upcoming && upcoming.speaker === 'user') {
+        playChime(520);
+        state.talking = true;
+        state.streamWords = '';
+        const words = upcoming.text[state.lang].split(' ');
+        let wIdx = 0;
+        render();
+
+        wordTimer = setInterval(() => {
+          wIdx += 1;
+          state.streamWords = words.slice(0, wIdx).join(' ');
+          appendLiveWord(words[wIdx - 1], wIdx === 1);
+          updateVoiceChrome();
+
+          if (wIdx >= words.length) {
+            clearInterval(wordTimer);
+            t1 = setTimeout(() => {
+              state.talking = false;
+              state.thinking = true;
+              state.streamWords = '';
+              state.cursor += 1;
+              render();
+
+              // Assistant replies cleanly after brief thinking pulse + speaks aloud
+              t2 = setTimeout(() => {
+                state.thinking = false;
+                const after = F.steps[state.cursor];
+                if ((after && after.speaker === 'assistant') || state.cursor === F.steps.length) {
+                  state.cursor += 1;
+                  render();
+                  if (after) speakReply(after.text[state.lang]);
+                  else speakReply(F.spokenResult[state.lang]);
+                } else {
+                  render();
+                }
+              }, 580);
+            }, 300);
+          }
+        }, 135);
+      }
+      // 2. Front Camera Alignment Capture
+      else if (upcoming && upcoming.speaker === 'camera_align') {
+        playChime(660);
+        state.camPhase = 'aligning';
+        render();
+        t1 = setTimeout(() => {
+          state.camPhase = 'locked';
+          playChime(880);
+          render();
+          t2 = setTimeout(() => {
+            state.camPhase = 'off';
+            state.cursor += 1;
+            state.thinking = true;
+            render();
+            t3 = setTimeout(() => {
+              state.thinking = false;
+              const after = F.steps[state.cursor];
+              if ((after && after.speaker === 'assistant') || state.cursor === F.steps.length) {
+                state.cursor += 1;
+                render();
+                if (after) speakReply(after.text[state.lang]);
+              } else {
+                render();
+              }
+            }, 580);
+          }, 1250);
+        }, 1200);
+      } else {
+        state.cursor += 1;
+        render();
+        if (upcoming) speakReply(upcoming.text[state.lang]);
+      }
+    }
+
+    function triggerPrint() {
+      const F = FLOWS[state.flowId];
+      const D = DIALECTS[state.lang];
+      if (state.talking || state.thinking || state.camPhase !== 'off') return;
+      if (state.cursor <= F.steps.length) state.cursor = F.steps.length + 1;
+      clearStepTimers();
+      stopVoicePlayback();
+      state.slipOut = true;
+      state.postPrintPhase = 1;
+      playChime(740);
+      render();
+      const slipEl = document.getElementById('slip-content');
+      if (slipEl) {
+        slipEl.classList.remove('slip-anim');
+        void slipEl.offsetWidth;
+        slipEl.classList.add('slip-anim');
+        slipEl.addEventListener('animationend', () => slipEl.classList.remove('slip-anim'), { once: true });
+      }
+
+      speakReply(F.postPrintGuide[state.lang], () => {
+        if (state.postPrintPhase === 2 && !state.talking && !state.thinking && state.audioOn) {
+          speakReply(D.moreOrDone);
+        }
+      });
+
+      t1 = setTimeout(() => {
+        if (state.postPrintPhase === 1) {
+          state.postPrintPhase = 2;
+          render();
+        }
+      }, 1500);
+    }
+
+    function toggleAudio() {
+      state.audioOn = !state.audioOn;
+      if (!state.audioOn) {
+        stopVoicePlayback();
+      }
+      renderDock();
+      updateVoiceChrome();
+    }
+
+    function toggleAuto() {
+      if (state.autoOn) { stopAuto(); renderDock(); return; }
+      state.autoOn = true;
+      if (state.cursor === 0 && !state.aiSpeaking) pressTalkButton();
+      autoTimer = setInterval(() => {
+        const F = FLOWS[state.flowId];
+        if (state.postPrintPhase >= 2) { stopAuto(); renderDock(); }
+        else if (state.cursor >= F.steps.length + 1 && state.postPrintPhase === 0 && !state.thinking && !state.aiSpeaking) { triggerPrint(); }
+        else if (!state.talking && !state.thinking && !state.aiSpeaking && state.camPhase === 'off' && state.cursor < F.steps.length + 1) pressTalkButton();
+      }, 2200);
+      renderDock();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view === 'kiosk' && e.code === 'Space' && !['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        pressTalkButton();
+      }
+    });
+
+    let rotX = -8, rotY = -28, dragging3d = false, lastPx = 0, lastPy = 0;
+
+    function apply3dTransform(instant) {
+      const m = document.getElementById('model-3d');
+      if (!m) return;
+      m.classList.toggle('dragging', !!instant);
+      m.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    }
+
+    function setCamPreset(preset, btn) {
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (preset === 'iso') { rotX = -8; rotY = -28; }
+      else if (preset === 'front') { rotX = 0; rotY = 0; }
+      else if (preset === 'side') { rotX = 0; rotY = -88; }
+      else if (preset === 'back') { rotX = 22; rotY = 152; }
+      apply3dTransform(false);
+    }
+
+    (function init3dOrbit() {
+      const vp = document.getElementById('viewport-3d');
+      if (!vp) return;
+      vp.addEventListener('pointerdown', (e) => {
+        dragging3d = true; lastPx = e.clientX; lastPy = e.clientY;
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', (e) => {
+        if (!dragging3d) return;
+        rotY += (e.clientX - lastPx) * 0.55;
+        rotX -= (e.clientY - lastPy) * 0.45;
+        rotX = Math.max(-75, Math.min(75, rotX));
+        lastPx = e.clientX; lastPy = e.clientY;
+        apply3dTransform(true);
+      });
+      vp.addEventListener('pointerup', () => { dragging3d = false; });
+      vp.addEventListener('pointercancel', () => { dragging3d = false; });
+    })();
+
+    function renderDock() {
+      document.getElementById('view-pills').innerHTML = [
+        ['kiosk', 'Kiosk'],
+        ['3d', '3D'],
+        ['journey', 'Journey']
+      ].map(([id, lbl]) => `<button class="pill ${state.view === id ? 'active-dark' : ''}" onclick="setView('${id}')">${lbl}</button>`).join('');
+
+      document.getElementById('flow-pills').innerHTML = Object.entries(FLOWS).map(([id, f]) =>
+        `<button class="pill ${state.flowId === id ? 'active-accent' : ''}" onclick="setFlow('${id}')">${f.pill}</button>`
+      ).join('');
+
+      document.getElementById('lang-pills').innerHTML = Object.entries(DIALECTS).map(([id, d]) =>
+        `<button class="pill ${state.lang === id ? 'active-dark' : ''}" onclick="setLang('${id}')">${d.name}</button>`
+      ).join('');
+
+      document.getElementById('audio-btn').textContent = state.audioOn ? 'Voice: On' : 'Voice: Off';
+      document.getElementById('audio-btn').classList.toggle('on', state.audioOn);
+      document.getElementById('auto-btn').textContent = state.autoOn ? '⏸ Pause' : '▶ Auto';
+
+      document.getElementById('kiosk-stage').classList.toggle('hidden', state.view !== 'kiosk');
+      document.getElementById('showcase-stage').classList.toggle('hidden', state.view !== '3d');
+      document.getElementById('journey-stage').classList.toggle('hidden', state.view !== 'journey');
+    }
+
+    function updateVoiceChrome() {
+      const D = DIALECTS[state.lang];
+      const F = FLOWS[state.flowId];
+      const hint = document.getElementById('screen-hint');
+      const ptt = document.getElementById('hw-ptt');
+      const camMod = document.getElementById('front-cam');
+      const printerLed = document.getElementById('printer-led');
+      const pttHalo = document.getElementById('ptt-halo');
+      const turnStatus = document.getElementById('turn-status');
+      const liveBar = document.getElementById('voice-live-bar');
+      const liveDockLbl = document.getElementById('voice-dock-label');
+      const liveDockPreview = document.getElementById('voice-dock-preview');
+
+      const camOn = state.camPhase !== 'off';
+      const nextStep = F.steps[state.cursor];
+      const needCamNext = nextStep && nextStep.speaker === 'camera_align';
+      const showResults = state.cursor > F.steps.length;
+
+      if (camMod) camMod.classList.toggle('active', camOn);
+      if (ptt) ptt.classList.toggle('talking', state.talking);
+      if (pttHalo) {
+        pttHalo.className = 'ptt-halo-ring' + (state.talking ? ' listening' : ((state.thinking || state.aiSpeaking) ? ' processing' : ''));
+      }
+      if (printerLed) printerLed.classList.toggle('active', state.slipOut);
+
+      if (state.talking) {
+        liveBar.className = 'voice-live-bar listening';
+        liveDockLbl.textContent = 'सुन रहा है:';
+        liveDockPreview.textContent = state.streamWords || 'आप बोलें, स्क्रीन पर लिख रहा है...';
+      } else if (state.aiSpeaking) {
+        liveBar.className = 'voice-live-bar speaking';
+        liveDockLbl.textContent = 'जन सहायक बोल रही है...';
+        liveDockPreview.textContent = '';
+      } else {
+        liveBar.className = 'voice-live-bar hidden-bar';
+      }
+
+      if (turnStatus) {
+        turnStatus.textContent = state.postPrintPhase === 5
+          ? 'Done'
+          : (state.postPrintPhase >= 1
+              ? 'Slip'
+              : `${state.cursor}/${F.steps.length + 1}`);
+      }
+
+      hint.textContent = camOn
+        ? (state.camPhase === 'locked' ? D.lockedMsg : D.alignMsg)
+        : (state.talking
+            ? D.talking
+            : (state.thinking
+                ? 'जन सहायक जवाब सोच रही है...'
+                : (state.postPrintPhase === 5
+                    ? D.endedHint
+                    : (state.postPrintPhase >= 1
+                        ? D.printedHint
+                        : (showResults
+                            ? D.done
+                            : (needCamNext ? D.camHint : D.tap))))));
+    }
+
+    function renderHelperCard(h, lang) {
+      if (!h) return '';
+      return `
+        <div class="helper-card">
+          <img src="${h.src}" alt="${h.title[lang]}" loading="eager" />
+          <div class="helper-card-cap">
+            <div class="helper-card-title">${h.title[lang]}</div>
+            <div class="helper-card-sub">${h.sub[lang]}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const HOME_COPY = {
+      hi: {
+        title: 'अपनी बात बोलकर कहें',
+        sub: 'मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस',
+        tiles: [
+          { id: 'legal', title: 'मज़दूरी, नोटिस या वकील', sub: 'मुफ़्त कानूनी मदद · 15100', kind: 'scales' },
+          { id: 'safety', title: 'मारपीट या तुरंत सुरक्षा', sub: 'महिला हेल्पलाइन · 181', kind: 'shield', urgent: true },
+          { id: 'meena', title: 'पेंशन, राशन या कागज़', sub: 'कैमरे से कागज़ जांचें', kind: 'doc' },
+          { id: 'rita', title: 'मातृत्व व मज़दूर कार्ड', sub: '₹5,000 से ₹25,000 मदद', kind: 'maternal' }
+        ]
+      },
+      mai: {
+        title: 'अपन बात बाजिके कहू',
+        sub: 'मुफ़्त कानूनी मदद आ योजना जानकारी · ₹0 फ़ीस',
+        tiles: [
+          { id: 'legal', title: 'मज़ूरी, नोटिस वा वकील', sub: 'मुफ़्त कानूनी मदद · 15100', kind: 'scales' },
+          { id: 'safety', title: 'मारि-पीट वा तुरंत सुरक्षा', sub: 'महिला हेल्पलाइन · 181', kind: 'shield', urgent: true },
+          { id: 'meena', title: 'पेंशन, राशन वा कागज़', sub: 'कैमरा सँ कागज़ जांचू', kind: 'doc' },
+          { id: 'rita', title: 'मातृत्व आ मज़दूर कार्ड', sub: '₹5,000 सँ ₹25,000 मदद', kind: 'maternal' }
+        ]
+      },
+      bho: {
+        title: 'आपन बात बोलके कहीं',
+        sub: 'मुफ़्त कानूनी मदद अउर योजना जानकारी · ₹0 फ़ीस',
+        tiles: [
+          { id: 'legal', title: 'मज़ूरी, नोटिस भा वकील', sub: 'मुफ़्त कानूनी मदद · 15100', kind: 'scales' },
+          { id: 'safety', title: 'मारपीट भा तुरंत सुरक्षा', sub: 'महिला हेल्पलाइन · 181', kind: 'shield', urgent: true },
+          { id: 'meena', title: 'पेंशन, राशन भा कागज़', sub: 'कैमरा से कागज़ जांचीं', kind: 'doc' },
+          { id: 'rita', title: 'मातृत्व अउर मज़दूर कार्ड', sub: '₹5,000 से ₹25,000 मदद', kind: 'maternal' }
+        ]
+      },
+      sur: {
+        title: 'अपन बात बोलिक सुनाओ',
+        sub: 'मुफ़्त कानूनी मदद आर योजना जानकारी · ₹0 फ़ीस',
+        tiles: [
+          { id: 'legal', title: 'मज़दूरी, नोटिस या वकील', sub: 'मुफ़्त कानूनी मदद · 15100', kind: 'scales' },
+          { id: 'safety', title: 'मारपीट या तुरंत सुरक्षा', sub: 'महिला हेल्पलाइन · 181', kind: 'shield', urgent: true },
+          { id: 'meena', title: 'पेंशन, राशन या कागज़', sub: 'कैमरा ले कागज़ जांचो', kind: 'doc' },
+          { id: 'rita', title: 'मातृत्व आर मज़दूर कार्ड', sub: '₹5,000 ले ₹25,000 मदद', kind: 'maternal' }
+        ]
+      }
+    };
+
+    const HOME_TILE_ICONS = {
+      scales: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 005 0L5 7zm14 0l-2.5 6a3 3 0 005 0L19 7zM8 21h8"/></svg>`,
+      shield: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>`,
+      doc: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>`,
+      maternal: `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M4 20v-2a5 5 0 015-5h1a5 5 0 015 5v2"/><circle cx="17.5" cy="10.5" r="2"/></svg>`
+    };
+
+    function renderLegalHome(lang) {
+      const H = HOME_COPY[lang] || HOME_COPY.hi;
+      return `
+        <div class="legal-home">
+          <div class="legal-home-head">
+            <h2 class="legal-home-title">${H.title}</h2>
+            <p class="legal-home-sub">${H.sub}</p>
+          </div>
+          <div class="home-grid">
+            ${H.tiles.map(t => `
+              <button type="button" class="home-tile" data-home-flow="${t.id}" onclick="startHomeTopic('${t.id}')">
+                <span class="home-tile-icon ${t.urgent ? 'urgent' : ''}">${HOME_TILE_ICONS[t.kind]}</span>
+                <span class="home-tile-body">
+                  <span class="home-tile-title">${t.title}</span>
+                  <span class="home-tile-sub">${t.sub}</span>
+                </span>
+                <span class="home-tile-arrow" aria-hidden="true">›</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function startHomeTopic(id) {
+      setFlow(id);
+      pressTalkButton();
+    }
+
+    function syncChatStream(stream, items) {
+      const existing = Array.from(stream.children);
+      let keep = 0;
+      while (
+        keep < existing.length &&
+        keep < items.length &&
+        existing[keep].dataset.key === items[keep].key &&
+        existing[keep].dataset.sig === items[keep].sig
+      ) {
+        keep += 1;
+      }
+      if (keep === existing.length && keep === items.length) {
+        return;
+      }
+      while (stream.children.length > keep) {
+        stream.removeChild(stream.lastElementChild);
+      }
+      for (let i = keep; i < items.length; i++) {
+        const tpl = document.createElement('div');
+        tpl.innerHTML = items[i].html.trim();
+        const el = tpl.firstElementChild;
+        el.dataset.key = items[i].key;
+        el.dataset.sig = items[i].sig;
+        el.classList.add('msg-enter');
+        el.addEventListener('animationend', () => el.classList.remove('msg-enter'), { once: true });
+        stream.appendChild(el);
+      }
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function renderKiosk() {
+      const D = DIALECTS[state.lang];
+      const F = FLOWS[state.flowId];
+      const stream = document.getElementById('chat-stream');
+      const camOn = state.camPhase !== 'off';
+      const showResults = state.cursor > F.steps.length;
+      const baseSig = `${state.flowId}:${state.lang}`;
+
+      updateVoiceChrome();
+
+      const items = [];
+      const isIdleHome = state.cursor === 0 && !state.talking && !state.thinking && !camOn;
+
+      if (isIdleHome) {
+        items.push({
+          key: 'legal-home',
+          sig: `${baseSig}:${state.flowId}`,
+          html: renderLegalHome(state.lang)
+        });
+      } else {
+        // Opening greeting
+        items.push({
+          key: 'greet',
+          sig: baseSig,
+          html: `
+            <div class="msg-row ai">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="speakReply(DIALECTS[state.lang].greet)">🔊 सुनें</button>
+              </div>
+              <div class="chat-bubble">${D.greet}</div>
+            </div>
+          `
+        });
+      }
+
+      const visible = F.steps.slice(0, state.cursor);
+      visible.forEach((st, idx) => {
+        if (st.speaker === 'user' || st.speaker === 'camera_align') {
+          items.push({
+            key: `step-${idx}`,
+            sig: baseSig,
+            html: `
+              <div class="msg-row user">
+                <div class="msg-meta">${st.speaker === 'camera_align' ? 'सामने कैमरे से पढ़ा' : 'आपने बोला'}</div>
+                <div class="chat-bubble">${st.text[state.lang]}</div>
+                ${st.tags ? `<div class="tag-row">${st.tags.map(t => `<span class="fact-chip">${t}</span>`).join('')}</div>` : ''}
+              </div>
+            `
+          });
+        } else {
+          items.push({
+            key: `step-${idx}`,
+            sig: baseSig,
+            html: `
+              <div class="msg-row ai">
+                <div class="msg-meta">
+                  <span>जन सहायक</span>
+                  <button class="replay-btn" onclick="speakReply(FLOWS[state.flowId].steps[${idx}].text[state.lang])">🔊 सुनें</button>
+                </div>
+                <div class="chat-bubble">
+                  <div>${st.text[state.lang]}</div>
+                  ${renderHelperCard(st.helper, state.lang)}
+                </div>
+              </div>
+            `
+          });
+        }
+      });
+
+      // Live streaming transcription chat box while PTT button is pressed (pre-results)
+      if (state.talking && !showResults) {
+        items.push({
+          key: 'live-user',
+          sig: baseSig,
+          html: `
+            <div class="msg-row user">
+              <div class="msg-meta">आप बोल रहे हैं</div>
+              <div class="chat-bubble streaming">
+                <div class="live-stream-hdr"><span class="live-dot"></span><span>सुनकर स्क्रीन पर लिख रहा है</span></div>
+                <span id="live-user-text">${state.streamWords || '...'}</span><span class="cursor-blink"></span>
+              </div>
+            </div>
+          `
+        });
+      }
+
+      // Live Front Camera Alignment Viewfinder inside chat
+      if (camOn) {
+        items.push({
+          key: 'cam-vf',
+          sig: baseSig,
+          html: `
+            <div class="msg-row ai" style="max-width:100%;">
+              <div class="msg-meta">सामने का कैमरा</div>
+              <div class="cam-viewfinder">
+                <div id="vf-frame-live" class="vf-frame">
+                  <span class="corner c-tl"></span>
+                  <span class="corner c-tr"></span>
+                  <span class="corner c-bl"></span>
+                  <span class="corner c-br"></span>
+                  <div class="held-doc">
+                    <div class="doc-fields">
+                      <span class="doc-bar" style="width:68px"></span>
+                      <span class="doc-bar" style="width:48px"></span>
+                      <span id="doc-mask-live" class="doc-mask-num">1964 • पूर्णिया</span>
+                    </div>
+                    <div class="doc-qr"></div>
+                  </div>
+                </div>
+                <div id="vf-status-live" class="vf-status aligning">${D.alignMsg}</div>
+              </div>
+            </div>
+          `
+        });
+      }
+
+      // Final Outcome Card with Green Print CTA (and safety helper image when relevant)
+      if (showResults) {
+        items.push({
+          key: 'results',
+          sig: `${baseSig}:${state.slipOut}`,
+          html: `
+            <div class="msg-row ai" style="max-width:96%;">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="replayPost('result')">🔊 सुनें</button>
+              </div>
+              <div class="results-card">
+                <div>
+                  <div class="results-title">${state.flowId === 'safety' ? 'तुरंत मुफ़्त मदद उपलब्ध है' : 'आपके लिए सरकारी मदद'}</div>
+                  <div class="results-sub">${F.note}</div>
+                </div>
+                <div>
+                  ${F.results.map(r => `
+                    <div class="scheme-item">
+                      <div class="scheme-left">
+                        <div style="margin-top:2px;">${ICONS[r.icon]}</div>
+                        <div>
+                          <div class="scheme-name">${r.name} · <span style="color:${r.ok ? '#0f766e' : '#b45309'}">${r.status}</span></div>
+                          <div class="scheme-meta">${r.meta}</div>
+                        </div>
+                      </div>
+                      <div class="scheme-amt">${r.amount}</div>
+                    </div>
+                  `).join('')}
+                </div>
+                ${renderHelperCard(F.resultHelper, state.lang)}
+                ${!state.slipOut ? `
+                  <button class="print-cta" onclick="triggerPrint()">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+                    <span>${D.printBtn}</span>
+                  </button>
+                ` : `
+                  <div class="print-guide-note">✓ पर्ची नीचे स्लॉट से निकाल लें</div>
+                `}
+              </div>
+            </div>
+          `
+        });
+      }
+
+      // Post-Print Guidance & Pre-Stored Where-to-Go Photo Card
+      if (state.postPrintPhase >= 1) {
+        items.push({
+          key: 'post-guide',
+          sig: baseSig,
+          html: `
+            <div class="msg-row ai">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="replayPost('guide')">🔊 सुनें</button>
+              </div>
+              <div class="chat-bubble">
+                <div>${F.postPrintGuide[state.lang]}</div>
+                ${renderHelperCard(F.postHelper, state.lang)}
+              </div>
+            </div>
+          `
+        });
+      }
+
+      if (state.postPrintPhase >= 2) {
+        const showBtns = state.postPrintPhase === 2 && !state.talking;
+        items.push({
+          key: 'post-more',
+          sig: `${baseSig}:${showBtns}`,
+          html: `
+            <div class="msg-row ai" style="max-width:96%;">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="replayPost('moreOrDone')">🔊 सुनें</button>
+              </div>
+              <div class="chat-bubble">${D.moreOrDone}</div>
+              ${showBtns ? `
+                <div class="end-actions">
+                  <button class="btn-more" onclick="askFollowUp()">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg>
+                    <span>${D.askMoreBtn}</span>
+                  </button>
+                  <button class="btn-done-red" onclick="finishSession()">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>${D.finishRedBtn}</span>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `
+        });
+      }
+
+      if (showResults && state.talking) {
+        items.push({
+          key: 'live-followup',
+          sig: baseSig,
+          html: `
+            <div class="msg-row user">
+              <div class="msg-meta">आप बोल रहे हैं</div>
+              <div class="chat-bubble streaming">
+                <div class="live-stream-hdr"><span class="live-dot"></span><span>सुनकर स्क्रीन पर लिख रहा है</span></div>
+                <span id="live-user-text">${state.streamWords || '...'}</span><span class="cursor-blink"></span>
+              </div>
+            </div>
+          `
+        });
+      }
+
+      if (state.followUpAsked && state.postPrintPhase >= 3) {
+        items.push({
+          key: 'followup-user',
+          sig: baseSig,
+          html: `
+            <div class="msg-row user">
+              <div class="msg-meta">आपने पूछा</div>
+              <div class="chat-bubble">${getFollowUpUser()}</div>
+            </div>
+          `
+        });
+      }
+
+      if (state.followUpAsked && state.postPrintPhase >= 4) {
+        const showEndRow = state.postPrintPhase === 4;
+        items.push({
+          key: 'followup-ai',
+          sig: `${baseSig}:${showEndRow}`,
+          html: `
+            <div class="msg-row ai" style="max-width:96%;">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="replayPost('followUp')">🔊 सुनें</button>
+              </div>
+              <div class="chat-bubble">${getFollowUpAi()}</div>
+              ${showEndRow ? `
+                <div class="end-actions">
+                  <button class="btn-done-red" onclick="finishSession()">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>${D.finishRedBtn}</span>
+                  </button>
+                  <button class="btn-more" onclick="restartAll()">नया सवाल पूछें</button>
+                </div>
+              ` : ''}
+            </div>
+          `
+        });
+      }
+
+      if (state.postPrintPhase === 5) {
+        items.push({
+          key: 'goodbye',
+          sig: baseSig,
+          html: `
+            <div class="msg-row ai" style="max-width:96%;">
+              <div class="msg-meta">
+                <span>जन सहायक</span>
+                <button class="replay-btn" onclick="replayPost('goodbye')">🔊 सुनें</button>
+              </div>
+              <div class="chat-bubble" style="border-color:#bbf7d0; background:#f0fdf4;">${D.goodbye}</div>
+              <div class="end-actions">
+                <button class="btn-more" onclick="restartAll()">फिर से नया शुरू करें</button>
+              </div>
+            </div>
+          `
+        });
+      }
+
+      // Smooth AI 3-dot typing pill before Jan Sahayak responds
+      if (state.thinking) {
+        items.push({
+          key: 'ai-thinking',
+          sig: `${baseSig}:${state.cursor}:${state.postPrintPhase}`,
+          html: `
+            <div class="msg-row ai">
+              <div class="msg-meta">जन सहायक</div>
+              <div class="thinking-bubble" aria-label="जवाब तैयार हो रहा है">
+                <span class="thinking-dot"></span>
+                <span class="thinking-dot"></span>
+                <span class="thinking-dot"></span>
+              </div>
+            </div>
+          `
+        });
+      }
+
+      syncChatStream(stream, items);
+
+      // Update live viewfinder CSS state smoothly in place (preserves align->lock transform animation)
+      if (camOn) {
+        const isLocked = state.camPhase === 'locked';
+        const vfFrame = document.getElementById('vf-frame-live');
+        const vfStatus = document.getElementById('vf-status-live');
+        const docMask = document.getElementById('doc-mask-live');
+        if (vfFrame) vfFrame.classList.toggle('locked', isLocked);
+        if (vfStatus) {
+          vfStatus.className = `vf-status ${isLocked ? 'locked' : 'aligning'}`;
+          vfStatus.textContent = isLocked ? D.lockedMsg : D.alignMsg;
+        }
+        if (docMask) {
+          docMask.textContent = state.flowId === 'legal'
+            ? (isLocked ? 'नोटिस ✓ · पूर्णिया 14' : 'बकाया 3 माह · नोटिस')
+            : (isLocked ? 'XXXX •••• 4821' : '1964 • पूर्णिया');
+        }
+      }
+
+      // Slip output (render only once per flow/lang/print transition)
+      const slipWrap = document.getElementById('slip-slot-output');
+      slipWrap.classList.toggle('hidden', !state.slipOut);
+      const slipSig = `${baseSig}:${state.slipOut}`;
+      if (state.slipOut && slipSig !== lastSlipSig) {
+        lastSlipSig = slipSig;
+        document.getElementById('slip-content').innerHTML = `
+          <div class="slip-hdr">
+            <div style="font-weight:800; font-size:12.5px;">जन सहायक · सहायता पर्ची</div>
+            <div style="font-size:10.5px; color:#71717a;">${F.code} · ${D.name} · जनमन</div>
+          </div>
+          ${F.results.map(r => `
+            <div class="slip-item">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 6px; align-items:baseline;">
+                <span style="font-weight:700; font-size:11.5px;">${r.name}</span>
+                <span style="font-family:monospace; font-weight:700; font-size:10.5px; color:#0f766e;">${r.amount}</span>
+              </div>
+              <div style="font-size:10.5px; color:#52525b; margin-top:2px;">${r.meta}</div>
+            </div>
+          `).join('')}
+          <div style="font-size:10.5px; color:#3f3f46; margin-top:4px; line-height:1.4;">
+            <strong>ज़रूरी कागज़:</strong> ${F.missing.map(m => `☐ ${m}`).join(' &nbsp; ')}
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:6px; border-top:1px dashed #e4e4e7;">
+            <div class="slip-qr" style="margin:0; flex-shrink:0;">
+              <span></span><span></span><span></span><span class="w"></span><span></span>
+              <span></span><span class="w"></span><span></span><span></span><span class="w"></span>
+              <span class="w"></span><span></span><span></span><span class="w"></span><span></span>
+              <span></span><span class="w"></span><span></span><span></span><span></span>
+              <span></span><span></span><span class="w"></span><span></span><span class="w"></span>
+            </div>
+            <div style="font-size:9.5px; line-height:1.3; color:#71717a;">
+              मुफ़्त सेवा (₹0)<br/>यह जानकारी पर्ची है, सरकारी मंज़ूरी नहीं।
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function render() {
+      renderDock();
+      renderKiosk();
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    render();
+  </script>
+</body>
+</html>
