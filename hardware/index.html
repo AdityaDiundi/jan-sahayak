@@ -187,6 +187,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+    }
+    .cam-pin-led {
+      position: absolute;
+      top: 3.5px;
+      right: 3.5px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #2f3136;
     }
     .m12-lens {
       width: 16px;
@@ -235,8 +245,10 @@
     .meshy-clean-emblem { display: none; }
     body.meshy-clean .meshy-clean-emblem { display: flex; align-items: center; justify-content: center; color: rgba(235, 231, 223, 0.5); }
 
-    .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #64605a; }
-    .lcd-listen-pill { background: rgba(15, 118, 110, 0.09); color: #0f766e; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
+    .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #52504c; }
+    .lcd-trust { display: inline-flex; align-items: center; gap: 4px; background: rgba(20, 20, 20, 0.045); padding: 2px 6px; border-radius: 99px; }
+    .lcd-trust-dot { width: 5px; height: 5px; border-radius: 50%; background: #16a34a; }
+    .lcd-listen-pill { display: inline-flex; align-items: center; gap: 3px; background: rgba(15, 118, 110, 0.1); color: #0f766e; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
     .lcd-headline h1 { font-size: 14.5px; font-weight: 800; color: #141414; line-height: 1.22; letter-spacing: -0.02em; }
     .lcd-headline p { font-size: 9px; color: #64605a; margin-top: 2px; }
     .lcd-list { display: flex; flex-direction: column; gap: 6px; }
@@ -292,12 +304,20 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       position: relative;
+      padding-top: 2px;
     }
-    .wordmark-mini { font-size: 7.5px; font-weight: 700; letter-spacing: 0.09em; color: #9e988e; text-shadow: 0 1px 0 rgba(255,255,255,0.7); }
+    .wordmark-mini {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      color: #7f786c;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(30, 26, 20, 0.25);
+    }
     .printer-chamfer-bezel {
-      width: 158px;
+      width: 162px;
       padding: 3.5px 7px;
       border-radius: 999px;
       background: linear-gradient(180deg, #dad4c9, #eae5dc);
@@ -690,14 +710,14 @@
       <!-- Portrait Front Face -->
       <div class="face-front">
         <div class="cam-brow">
-          <div class="arducam-bezel" title="IMX179 8MP Autofocus Camera"><div class="m12-lens"></div></div>
+          <div class="arducam-bezel" title="IMX179 8MP Autofocus Camera"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
         </div>
 
         <div class="lcd-bezel-tight">
           <div class="lcd-active">
             <div class="lcd-ui">
               <div class="lcd-top">
-                <span>● बिना इंटरनेट · कुछ सेव नहीं</span>
+                <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · कुछ सेव नहीं</span>
                 <span class="lcd-listen-pill">सुनें</span>
               </div>
               <div class="lcd-headline">
