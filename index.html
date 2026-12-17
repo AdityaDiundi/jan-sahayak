@@ -221,7 +221,8 @@
       text-align: center;
       font-size: clamp(40px, 6.8vw, 94px);
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
       line-height: 0.78;
       color: rgba(74, 74, 79, 0.90);
       -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.36) 100%);
@@ -260,7 +261,10 @@
       font-size: clamp(42px, 4.7vw, 60px);
       font-weight: 400;
       line-height: 0.98;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.005em;
+      word-spacing: 0.04em;
+      text-indent: 0.10em;
+      font-kerning: normal;
       color: #ffffff;
       text-shadow: 0 4px 28px rgba(18, 18, 20, 0.85);
       margin: 0;
@@ -268,6 +272,7 @@
     .hero-h1 em {
       font-style: italic;
       color: #efe9dc;
+      padding-left: 0.03em;
     }
 
     .hero-triad {
@@ -283,15 +288,17 @@
     }
 
     .hero-wing {
-      max-width: 300px;
+      width: 280px;
+      max-width: 100%;
       text-align: left;
     }
-    .hero-wing.left { justify-self: end; padding-right: 10px; }
-    .hero-wing.right { justify-self: start; padding-left: 10px; }
+    .hero-wing.left { justify-self: end; padding-right: 12px; text-align: left; }
+    .hero-wing.right { justify-self: start; padding-left: 12px; text-align: right; }
     .hero-wing h2 {
       font-size: clamp(22px, 2.3vw, 32px);
       font-weight: 600;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
+      font-kerning: normal;
       line-height: 1.12;
       color: #ffffff;
       margin-bottom: 5px;
