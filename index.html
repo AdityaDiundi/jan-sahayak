@@ -1085,6 +1085,122 @@
     .art-card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
 
     /* ============================================================
+       AUDIT TRANSPARENCY: WHY IT EXISTS, PRIVACY ARCHITECTURE, SAFETY & SIMULATOR BOUNDARY
+       ============================================================ */
+    .cards-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .cards-3col { grid-template-columns: 1fr; }
+    }
+    .editorial-box {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .editorial-box.dark-edge {
+      background: #161618;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .editorial-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .editorial-box h3 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .editorial-box p, .editorial-box li {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .editorial-box.dark-edge p, .editorial-box.dark-edge li {
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .editorial-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .editorial-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .editorial-list li::before {
+      content: "•";
+      color: var(--terracotta);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .helpline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .helpline-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      background: var(--stone-bg);
+      color: var(--ink);
+    }
+    .helpline-chip.urgent {
+      background: rgba(200, 122, 91, 0.14);
+      border-color: rgba(200, 122, 91, 0.45);
+      color: #9a4020;
+    }
+    .sim-notice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--stone-bg);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      margin-bottom: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .sim-notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border: 1px solid rgba(20, 20, 20, 0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .sim-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    /* ============================================================
        SECTION 7: BOLD SHIELD-NAVY ROUNDED FOOTER SLAB
        ============================================================ */
     .footer-slab {
@@ -1273,9 +1389,9 @@
                         <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
                       </div>
                       <div class="lcd-list">
-                        <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त कानूनी मदद · 15100</span></div><span style="color:#a8a29e;">›</span></div>
-                        <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत सुरक्षा</span><span class="r-sub">महिला हेल्पलाइन · 181</span></div><span style="color:#a8a29e;">›</span></div>
-                        <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">मज़दूरी या कानूनी नोटिस</span><span class="r-sub">मुफ़्त वकील · 15100</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत खतरा</span><span class="r-sub">आपातकाल 112 · महिला मदद 181</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">वैकल्पिक कागज़ जांच</span></div><span style="color:#a8a29e;">›</span></div>
                         <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span style="color:#a8a29e;">›</span></div>
                       </div>
                       <div class="lcd-foot" id="hero-lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
@@ -1400,7 +1516,7 @@
         <div></div>
         <div>
           <p class="two-tone-lead">Jan Sahayak replaces cloud LLM wrappers and gatekeeping paperwork with a deterministic rule engine locked inside edge hardware.</p>
-          <p class="two-tone-sub">Instead of asking overstretched paralegals to spend ten minutes on routine scheme filtering, each terminal runs IndicConformer ASR, matches against 149 lawyer-audited laws, and outputs a bilingual thermal slip inside 1–2 seconds per turn.</p>
+          <p class="two-tone-sub">Instead of asking overstretched paralegals to spend ten minutes on routine scheme filtering, each terminal runs IndicConformer ASR, matches against 149 entitlements mapped across 1,213 eligibility rules (67 entries reviewed twice by lawyers), and outputs a bilingual checklist inside 1–2 seconds per turn.</p>
         </div>
       </div>
     </section>
@@ -1559,8 +1675,8 @@
       <div class="kpi-split">
         <div class="kpi-grid-1plus2">
           <div class="kpi-box full">
-            <div class="kpi-val">149 / 1,213</div>
-            <div class="kpi-lbl">Claimable central &amp; Bihar entitlements normalized across 49 chapters</div>
+            <div class="kpi-val">149 | 1,213 | 67</div>
+            <div class="kpi-lbl">149 entitlements mapped · 1,213 eligibility rules · 67 entries reviewed twice by lawyers</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val">549</div>
@@ -1604,11 +1720,90 @@
       </div>
     </section>
 
+    <!-- SECTION 5B: WHY JAN SAHAYAK EXISTS (HUMAN IMPACT & GRASSROOTS BRIDGE) -->
+    <section class="white-band" id="why-jan-sahayak">
+      <div class="asym-header">
+        <div class="asym-side-note">Why Jan Sahayak Exists</div>
+        <h2 class="asym-h2">Turning a citizen’s legal consultation from raw distress into informed agency.</h2>
+      </div>
+
+      <div class="cards-3col">
+        <article class="editorial-box">
+          <span class="editorial-kicker">Without Jan Sahayak</span>
+          <h3>Lost wages &amp; broker dependence</h3>
+          <p>A daily-wage worker arrives at a Purnia block legal-aid centre with a wage dispute, unsure which authority to approach, what documents matter, or whether free counsel applies. They lose workdays across repeated visits or rely on informal middlemen.</p>
+        </article>
+
+        <article class="editorial-box">
+          <span class="editorial-kicker">With Jan Sahayak</span>
+          <h3>Plain-speech clarity &amp; 80mm slip</h3>
+          <p>They speak in Hindi, Maithili, Bhojpuri, or Surjapuri without reading or writing. Within seconds, they hear relevant rights and walk away with a preliminary 80mm bilingual checklist of documents and free helpline pathways.</p>
+        </article>
+
+        <article class="editorial-box dark-edge">
+          <span class="editorial-kicker">Intended Change</span>
+          <h3>Grassroots infrastructure + edge AI</h3>
+          <p>Citizens enter consultations informed rather than empty-handed. Janman People’s Foundation paralegals (6 mobilisers, 186 trained paralegals, 549 household baselines) shift time from intake triage to substantive legal filing.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5C: PRIVACY ARCHITECTURE, SAFETY & SCOPE BOUNDARIES -->
+    <section class="gray-slab" id="safeguards">
+      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 28px;">
+        <div class="asym-header" style="margin-bottom: 4px;">
+          <div class="asym-side-note">Trust &amp; Legal Safeguards</div>
+          <h2 class="asym-h2">Technical privacy pipeline, emergency escalation, and clear scope limits.</h2>
+        </div>
+
+        <div class="cards-3col">
+          <article class="editorial-box">
+            <span class="editorial-kicker">Privacy Architecture</span>
+            <h3>Volatile RAM-only lifecycle</h3>
+            <ul class="editorial-list">
+              <li><span><strong>Enters:</strong> Local microphone audio and optional document frame (user may decline scanning anytime).</span></li>
+              <li><span><strong>Stays in RAM:</strong> Processed on Jetson CPU/GPU only; Aadhaar digits masked before rule matching.</span></li>
+              <li><span><strong>Printed &amp; wiped:</strong> Only the anonymous 80mm checklist prints; audio/frames delete immediately with zero persistent logs.</span></li>
+              <li><span><strong>Scope note:</strong> Technical privacy controls by design; separate from formal DPDP legal audit certification.</span></li>
+            </ul>
+          </article>
+
+          <article class="editorial-box">
+            <span class="editorial-kicker">Emergency &amp; Legal Boundaries</span>
+            <h3>Immediate help &amp; human referral</h3>
+            <div class="helpline-row">
+              <span class="helpline-chip urgent">112 · Immediate Emergency</span>
+              <span class="helpline-chip">181 · Women Helpline</span>
+              <span class="helpline-chip">15100 · NALSA Legal Aid</span>
+            </div>
+            <p style="margin-top:4px;">Anyone facing active violence or immediate physical danger is routed first to <strong>112</strong> emergency response, <strong>181</strong> Women Helpline, and a human Legal Aid Fellow.</p>
+            <p><strong>Disclaimer:</strong> Spoken replies and printed slips are <strong>preliminary information only</strong>—not legal advice or a binding determination of scheme eligibility.</p>
+          </article>
+
+          <article class="editorial-box">
+            <span class="editorial-kicker">What Jan Sahayak Cannot Do</span>
+            <h3>Strict deterministic limits</h3>
+            <ul class="editorial-list">
+              <li><span>Does not file court petitions, FIRs, or official government applications.</span></li>
+              <li><span>Does not approve benefits, verify legal identity, or override human legal judgment.</span></li>
+              <li><span>Does not replace emergency responders (112) in criminal or domestic-violence crises.</span></li>
+              <li><span>Does not invent rupee figures or cover rules outside the 149 mapped entitlements (67 entries reviewed twice by lawyers).</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 6: 2-COLUMN SHOWCASE MODULES -->
     <section class="white-band">
       <div class="asym-header">
-        <div class="asym-side-note">Live Interactive Demos</div>
-        <h2 class="asym-h2">Explore the citizen software interface and the stepped 3D hardware studio directly.</h2>
+        <div class="asym-side-note">Online Product Demonstration</div>
+        <h2 class="asym-h2">Explore the browser simulator and 3D hardware studio before field validation.</h2>
+      </div>
+
+      <div class="sim-notice-bar">
+        <span class="sim-notice-pill"><span class="sim-dot"></span>Interactive simulation — not connected to the physical kiosk</span>
+        <span><strong>Website:</strong> Online demo · <strong>Kiosk Simulator:</strong> Simulated flow · <strong>Physical Prototype:</strong> Offline Jetson Orin Nano · <strong>January Pilot:</strong> Planned Purnia validation</span>
       </div>
 
       <div class="cards-2col">
@@ -1618,13 +1813,13 @@
               <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Voice simulator demo" />
             </div>
             <div class="art-meta" style="margin-top:12px;">
-              <span class="art-badge">Live Prototype</span>
+              <span class="art-badge">Browser Simulator</span>
               <span>600×1024 · 4 Dialects</span>
             </div>
             <h3>Portrait Legal-Aid Kiosk Simulator</h3>
-            <p>Interactive voice-chat flow, DPDP document masking preview, and readable 80mm thermal slip printout.</p>
+            <p>Simulated voice-chat flow, optional RAM-only OCR masking preview, 112/181/15100 escalation, and 80mm slip simulation.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;">Open Kiosk Demo →</span>
+          <span style="font-size:13px;font-weight:600;color:#141414;">Open Kiosk Simulator →</span>
         </a>
 
         <a class="art-card" href="./hardware/">
@@ -1898,7 +2093,7 @@
 
         drawDashLine(518);
         drawCheckRow(564, 'विधवा व वृद्धावस्था पेंशन', '₹400–₹1,100', 'ब्लॉक ऑफिस · मृत्यु प्रमाण व खाता');
-        drawCheckRow(642, 'राष्ट्रीय महिला हेल्पलाइन', '181 · 24×7', 'तुरंत पुलिस, आश्रय व सुरक्षा मदद');
+        drawCheckRow(642, 'आपातकाल व महिला सुरक्षा', '112 · 181', 'तुरंत पुलिस (112), महिला मदद (181)');
         drawCheckRow(720, 'मातृत्व व श्रमिक लाभ कार्ड', '₹5,000+', 'मज़दूर कार्ड व अस्पताल पर्चा');
         drawCheckRow(798, 'नया राशन कार्ड आवेदन', '5–35 किग्रा', 'परिवार सूची व निवास प्रमाण पत्र');
 
@@ -2316,23 +2511,23 @@
           <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · सुरक्षित</span><span class="lcd-listen-pill">सुन रहा है</span></div>
           <div class="lcd-hl"><h2>अपनी बात बोलकर कहें</h2><p>हिन्दी · मैथिली · भोजपुरी · सुरजापुरी</p></div>
           <div class="lcd-list">
-            <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त लीगल एड · 15100</span></div><span>›</span></div>
-            <div class="lcd-row"><div><span class="r-main">महिला सुरक्षा व मदद</span><span class="r-sub">181 हेल्पलाइन · ₹0</span></div><span>›</span></div>
+            <div class="lcd-row"><div><span class="r-main">मज़दूरी या कानूनी नोटिस</span><span class="r-sub">मुफ़्त वकील · 15100</span></div><span>›</span></div>
+            <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत खतरा</span><span class="r-sub">आपातकाल 112 · मदद 181</span></div><span>›</span></div>
           </div>
           <div class="lcd-foot">बोलने के लिए नीचे बटन दबाएं</div>`
       },
       {
-        title: '02 · DPDP RAM-Only OCR & Rule Lock',
-        sub: 'Deterministic law matching with zero LLM hallucinated rupee figures.',
+        title: '02 · RAM-Only OCR & Rule Lock',
+        sub: 'Technical privacy controls in volatile RAM with zero LLM-fabricated rupee figures.',
         bullets: [
-          'IMX179 autofocus top brow captures Aadhaar cards and wide A1 documents',
-          'Masks Aadhaar digits in volatile RAM and discards raw photos instantly',
-          'Deterministic rule engine verified across 1,213 rules & 57 automated tests'
+          'IMX179 autofocus top brow captures Aadhaar cards and wide A1 documents (optional scan)',
+          'Masks Aadhaar digits in volatile RAM and discards raw photos immediately with 0 saved logs',
+          '149 entitlements mapped across 1,213 rules; 67 entries reviewed twice by lawyers (57 tests passing)'
         ],
         specs: [
-          { k: 'Legal Rules Locked', v: '1,213', wide: false },
+          { k: 'Eligibility Rules', v: '1,213', wide: false },
           { k: 'Engine Test Suite', v: '57 / 57', wide: false },
-          { k: 'Central & Bihar Entitlements', v: '149 Schemes', wide: true }
+          { k: 'Mapped / 2× Lawyer Reviewed', v: '149 / 67', wide: true }
         ],
         xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
         screen: `

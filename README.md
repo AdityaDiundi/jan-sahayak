@@ -8,25 +8,35 @@ Jan Sahayak is an offline-first civic AI prototype and open hardware blueprint b
 
 ## Live Interactive Prototypes
 
-| Surface | Path | Description |
+| Surface | Path | Environment &amp; Scope |
 | --- | --- | --- |
-| **Showcase Portal** | `/` (`index.html`) | Project overview, privacy architecture, and launcher |
-| **Legal Aid Kiosk UI & Voice Simulator** | `/kiosk-web/` | Full `7"` portrait hardware UI, 4-dialect scripts, voice playback, camera alignment OCR preview, and `80mm` thermal slip simulation |
-| **3D Hardware & X-Ray BOM Studio** | `/hardware/` | Interactive stepped enclosure explorer (`194 × 272 × 22 mm` front bezel + `66 mm` rear pod) |
+| **Showcase Portal** | `/` (`index.html`) | Online product demonstration, human impact story, privacy &amp; safety boundaries |
+| **Legal Aid Kiosk Simulator** | `/kiosk-web/` | **Interactive browser simulation — not connected to physical Jetson hardware** |
+| **3D Hardware &amp; X-Ray BOM Studio** | `/hardware/` | Interactive stepped enclosure explorer (`194 × 272 × 22 mm` front bezel + `66 mm` rear pod) |
 | **Parametric Enclosure CAD** | `/hardware/jan_sahayak_7inch_enclosure.scad` | 2-part OpenSCAD 3D-printable shell (`CERN-OHL-P-2.0`) |
 
 ---
 
-## Verified Edge Architecture & Benchmarks
+## Verified Edge Benchmarks, Validation &amp; Safeguards
 
-- **Zero-Internet Edge Compute:** Verified 100% offline on **Jetson Orin Nano 8GB** (`25 W`, `73%` of `7.4 GB` RAM, **`0` network bytes**), improving turn latency from `>10 min` to `1–2s`.
-- **Open Speech & Deterministic Law Lock:** Hindi **IndicConformer (MIT)** ASR measured at **`10.9%` WER** paired with deterministic rule matching across **149 central and Bihar entitlements** (`49` handbook chapters, `1,213` normalized eligibility rules; `67` doubly reviewed by lawyers; `57` automated engine tests passing with zero LLM-fabricated rupee figures).
-- **Ephemeral Privacy (DPDP Act 2023):** Optional autofocus document OCR (`IMX179 AF` / verified `3264×2448` test capture) parses name and age in volatile RAM, masks Aadhaar digits, and discards raw images immediately.
+- **Edge vs. Simulator Boundary:** Online Vercel pages host the product showcase and simulated interaction; offline execution (`0` outbound network bytes, `1–2s` per turn) runs on the **Jetson Orin Nano 8GB** prototype (`25 W`, `73%` of `7.4 GB` RAM). Field validation in Purnia is planned for the January pilot.
+- **Deterministic Entitlement Mapping:** **149 entitlements mapped** across `49` handbook chapters, **1,213 normalized eligibility rules**, and **67 entries reviewed twice by lawyers** (`57` automated engine tests passing with zero LLM-fabricated rupee figures).
+- **Technical Privacy Pipeline (Volatile RAM):** Audio and optional document scanning (`IMX179 AF`, user may decline scanning anytime) are processed in volatile RAM, Aadhaar digits are masked, and raw frames are wiped immediately with zero persistent logs. *(Technical privacy controls by architecture; separate from formal DPDP legal compliance certification.)*
+- **Emergency &amp; Legal Disclaimer:** Printed checklists are **preliminary information, not legal advice or a formal eligibility determination**. Active danger or violence routes immediately to **112** (Emergency), **181** (Women Helpline), and **15100** (NALSA Free Legal Aid) alongside a human Legal Aid Fellow.
 - **Upgraded Portrait Industrial Spec (`v2`):**
   - Display: **Waveshare 7" HDMI IPS** in portrait (`600×1024`, `164.9 × 107 × 8 mm`) via Jetson `DP → HDMI`
   - Optics: Top-brow **IMX179 8MP Autofocus** pinhole camera
   - Output: Flush **80mm OEM Thermal Receipt Printer** (`114 × 58 mm` aperture) for readable checklist slips
   - Control: Milled concave terracotta push-to-talk dome (**GP167**) + down-firing acoustic reveal
+
+---
+
+## Technical Documentation Roadmap (For Reviewers &amp; Civic Reproducers)
+
+- System architecture &amp; edge runtime diagram (Jetson Orin Nano + IndicConformer + deterministic matcher)
+- Hardware BOM with approximate unit costs &amp; enclosure assembly notes
+- Jetson installation steps, ASR evaluation methodology/datasets (`10.9%` Hindi WER), and legal rule schema review status (`149 / 1,213 / 67`)
+- Threat model, privacy boundary verification, and January Purnia pilot evaluation protocol
 
 ---
 
