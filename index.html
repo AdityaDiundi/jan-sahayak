@@ -169,34 +169,62 @@
       position: relative;
       min-height: calc(100vh - 28px);
       border-radius: var(--radius-macro);
-      background:
-        radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.025) 28%, rgba(18, 18, 20, 0) 56%),
-        #121214;
+      background: #121214;
       overflow: clip;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 86px 44px 72px;
+      padding: 78px 44px 58px;
       color: #ffffff;
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; padding: 84px 20px 64px; }
+      .hero-slab { min-height: auto; padding: 80px 20px 58px; }
     }
 
-    /* Restrained Architectural Wordmark Tucked Cleanly Under the Ribbon Stage */
+    /* Animated Subtle Terracotta, Amber & Pine-Teal Studio Halo Glow Behind Kiosk */
+    .hero-aura {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 680px;
+      height: 520px;
+      transform: translate(-50%, -44%);
+      pointer-events: none;
+      z-index: 2;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 48%, rgba(200, 122, 91, 0.36) 0%, rgba(200, 122, 91, 0.14) 36%, rgba(0, 0, 0, 0) 68%),
+        radial-gradient(circle at 60% 54%, rgba(15, 118, 110, 0.28) 0%, rgba(15, 118, 110, 0.08) 40%, rgba(0, 0, 0, 0) 70%),
+        radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.16) 0%, rgba(255, 245, 226, 0.08) 38%, rgba(0, 0, 0, 0) 62%);
+      filter: blur(30px);
+      animation: heroAuraDrift 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroAuraDrift {
+      0% { transform: translate(-50%, -44%) scale(0.95); opacity: 0.88; filter: blur(30px) hue-rotate(-6deg); }
+      50% { transform: translate(-48%, -46%) scale(1.07); opacity: 1.0; filter: blur(34px) hue-rotate(8deg); }
+      100% { transform: translate(-52%, -42%) scale(0.98); opacity: 0.92; filter: blur(28px) hue-rotate(-4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-aura { animation: none !important; }
+    }
+
+    /* Sculpted Metallic Wordmark Flush Against Bottom Hero Border */
     .hero-watermark {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 14px;
+      bottom: -3px;
       text-align: center;
-      font-size: clamp(30px, 5vw, 68px);
+      font-size: clamp(40px, 6.8vw, 94px);
       font-weight: 800;
-      letter-spacing: 0.16em;
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.09);
+      letter-spacing: 0.06em;
+      line-height: 0.78;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       user-select: none;
       pointer-events: none;
       z-index: 4;
@@ -220,7 +248,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 30px;
     }
 
     .hero-h1 {
@@ -277,7 +305,7 @@
       .hero-stage { grid-column: 1 / -1; grid-row: 1; }
       .hero-wing.left { justify-self: center; text-align: center; padding-right: 0; }
       .hero-wing.right { justify-self: center; text-align: center; padding-left: 0; }
-      .hero-watermark { font-size: 30px; bottom: 12px; letter-spacing: 0.14em; }
+      .hero-watermark { font-size: 38px; bottom: -2px; letter-spacing: 0.05em; }
     }
 
     /* Centered 3D Kiosk Stage (Locked to Slight Smooth Left/Right Pan Only) */
@@ -290,8 +318,8 @@
     }
 
     .hero-orbit-vp {
-      width: 310px;
-      height: 416px;
+      width: 304px;
+      height: 404px;
       perspective: 1500px;
       display: flex;
       align-items: center;
@@ -303,10 +331,10 @@
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    .scale-hero { transform: scale(0.82); transform-style: preserve-3d; }
+    .scale-hero { transform: scale(0.80); transform-style: preserve-3d; }
     @media (max-width: 620px) {
-      .hero-orbit-vp { width: 276px; height: 378px; }
-      .scale-hero { transform: scale(0.74); }
+      .hero-orbit-vp { width: 270px; height: 368px; }
+      .scale-hero { transform: scale(0.72); }
     }
 
     .hero-bottom-dock {
@@ -315,7 +343,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 24px;
     }
 
     .hero-cta-primary {
@@ -1149,6 +1177,7 @@
   <div class="outer-frame">
     <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + FLOWING WAVE -->
     <section class="hero-slab" id="hero-slab">
+      <div class="hero-aura" aria-hidden="true"></div>
       <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
       <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
 
@@ -1893,17 +1922,17 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 10, 5000);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.56));
-      const keyLight = new THREE.DirectionalLight(0xfffaf0, 0.92);
-      keyLight.position.set(-200, 440, 540);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.34));
+      const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.12);
+      keyLight.position.set(-220, 460, 520);
       scene.add(keyLight);
 
-      const spotFill = new THREE.PointLight(0xffffff, 0.44, 1500);
-      spotFill.position.set(0, 120, 420);
+      const spotFill = new THREE.PointLight(0xf3d4c4, 0.52, 1500);
+      spotFill.position.set(0, 130, 380);
       scene.add(spotFill);
 
-      const rimLight = new THREE.DirectionalLight(0xd8e6ff, 0.36);
-      rimLight.position.set(220, -160, -340);
+      const rimLight = new THREE.DirectionalLight(0xa7f3d0, 0.36);
+      rimLight.position.set(240, -170, -340);
       scene.add(rimLight);
 
       geo = new THREE.PlaneGeometry(1, 1, SEG_U, SEG_V);
@@ -1945,7 +1974,7 @@
       function getSlotAnchor() {
         const slabRect = heroSlab.getBoundingClientRect();
         const cRect = slotCenterEl.getBoundingClientRect();
-        const kScale = viewW <= 620 ? 0.74 : 0.82;
+        const kScale = viewW <= 620 ? 0.72 : 0.80;
         const radY = hry * Math.PI / 180;
         const cosY = Math.cos(radY);
         const sinY = Math.sin(radY);
@@ -1964,39 +1993,43 @@
         return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, slabRect };
       }
 
-      // Sculptural Motion-Graphics S-Wave Curve Positioned Strictly Above Bottom JAN SAHAYAK Wordmark
+      // Sculptural Motion-Graphics S-Wave Curve Positioned Above Flush-Bottom JAN SAHAYAK Wordmark
       const tmpP = new THREE.Vector3();
       const qStep = new THREE.Quaternion();
       function sampleWavePoint(d, slotPos, floorCeilingY, outVec) {
-        const leftX = -Math.min(490, viewW * 0.40);
-        const rightX = Math.min(495, viewW * 0.40);
+        const leftX = -Math.min(518, viewW * 0.42);
+        const rightX = Math.min(502, viewW * 0.41);
         let x;
-        if (d <= 0.43) {
-          const tx = smoothstep(0.05, 1.0, d / 0.43);
-          x = slotPos.x + leftX * Math.pow(tx, 0.90);
-        } else if (d <= 0.52) {
-          const t = (d - 0.43) / 0.09;
-          x = slotPos.x + leftX - 18 * Math.sin(t * Math.PI);
+        if (d <= 0.44) {
+          const tx = smoothstep(0.05, 1.0, d / 0.44);
+          x = slotPos.x + leftX * Math.pow(tx, 0.88);
+        } else if (d <= 0.53) {
+          const t = (d - 0.44) / 0.09;
+          x = slotPos.x + leftX - 16 * Math.sin(t * Math.PI);
         } else {
-          const t = (d - 0.52) / 0.48;
+          const t = (d - 0.53) / 0.47;
           x = slotPos.x + leftX + (rightX - leftX) * smoothstep(0.0, 1.0, t);
         }
 
+        // Smooth waterfall drop out of slot past CTA into sculpted left swirls & asymmetric right arch-trough-taper
         const exitT = Math.min(1, d / 0.14);
-        const yFloor = Math.max(floorCeilingY, -viewH * 0.34);
+        const yFloor = Math.max(floorCeilingY, -viewH * 0.35);
         const dropAmp = slotPos.y - yFloor;
-        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.2));
-        const archLeft = (viewH < 640 ? 38 : 50) * Math.exp(-Math.pow((d - 0.29) / 0.09, 2));
-        const dipBack = -10 * Math.exp(-Math.pow((d - 0.61) / 0.12, 2));
-        const archRight = (viewH < 640 ? 36 : 46) * Math.exp(-Math.pow((d - 0.87) / 0.09, 2));
-        const y = yDrop + archLeft + dipBack + archRight;
+        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.1));
+        const swellL1 = (viewH < 640 ? 34 : 44) * Math.exp(-Math.pow((d - 0.28) / 0.08, 2));
+        const swellL2 = -20 * Math.exp(-Math.pow((d - 0.42) / 0.07, 2));
+        const dipBack = -10 * Math.exp(-Math.pow((d - 0.62) / 0.11, 2));
+        const swellR1 = (viewH < 640 ? 40 : 52) * Math.exp(-Math.pow((d - 0.84) / 0.08, 2));
+        const dipR2   = -14 * Math.exp(-Math.pow((d - 0.94) / 0.05, 2));
+        const swellR3 = 20 * Math.exp(-Math.pow((d - 0.99) / 0.04, 2));
+        const y = yDrop + swellL1 + swellL2 + dipBack + swellR1 + dipR2 + swellR3;
 
-        const zBase = slotPos.z + 28 * Math.exp(-Math.pow((d - 0.09) / 0.08, 2));
+        const zBase = slotPos.z + 26 * Math.exp(-Math.pow((d - 0.09) / 0.08, 2));
         const zWave =
-          90 * Math.exp(-Math.pow((d - 0.27) / 0.09, 2))
-          - 105 * Math.exp(-Math.pow((d - 0.61) / 0.14, 2))
-          + 108 * Math.exp(-Math.pow((d - 0.86) / 0.09, 2))
-          -  30 * Math.exp(-Math.pow((d - 0.99) / 0.06, 2));
+          94 * Math.exp(-Math.pow((d - 0.28) / 0.08, 2))
+          - 132 * Math.exp(-Math.pow((d - 0.61) / 0.14, 2))
+          + 118 * Math.exp(-Math.pow((d - 0.85) / 0.08, 2))
+          -  42 * Math.exp(-Math.pow((d - 0.98) / 0.05, 2));
         const wT = smoothstep(0.05, 0.20, d);
         const z = (1 - wT) * zBase + wT * zWave;
 
@@ -2069,8 +2102,8 @@
         const anchor = getSlotAnchor();
         const wmRect = watermarkEl.getBoundingClientRect();
         const slabRect = anchor.slabRect;
-        // Ceiling kept cleanly above JAN SAHAYAK top border (+56px headroom)
-        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 56;
+        // Ceiling kept cleanly above flush-bottom JAN SAHAYAK (+32px headroom)
+        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 32;
         const tFlow = nowMs * 0.0014;
 
         for (let j = 0; j <= SEG_V; j++) {
@@ -2131,19 +2164,20 @@
           if (waveMorph < 0.001) {
             wDir.copy(anchor.rightDir);
           } else {
-            const roll = (+0.95 * smoothstep(0.08, 0.28, d) + 2.15 * smoothstep(0.45, 0.74, d)) * waveMorph;
+            const roll = (+0.95 * smoothstep(0.08, 0.28, d) + 2.15 * smoothstep(0.45, 0.74, d) + 0.48 * Math.sin(d * 8.5) * smoothstep(0.16, 0.36, d)) * waveMorph;
             wDir.copy(frameW[j]).applyAxisAngle(T, roll).normalize();
           }
 
           nDir.crossVectors(T, wDir).normalize();
 
-          const localHalfW = anchor.halfW * lerp(1.0, 1.04 + 0.08 * Math.sin(d * Math.PI), waveMorph);
+          const tailTaper = lerp(1.0, 0.78, smoothstep(0.84, 1.0, d));
+          const localHalfW = anchor.halfW * lerp(1.0, (1.04 + 0.08 * Math.sin(d * Math.PI)) * tailTaper, waveMorph);
           const slotShade = smoothstep(0.0, 0.04, s);
           const depthZ = centerPts[j].z;
-          const depthShade = lerp(0.32, 1.0, smoothstep(-105, 65, depthZ));
+          const depthShade = lerp(0.16, 1.0, smoothstep(-115, 65, depthZ));
           // Organic vignette fade along outer right tip so tail melts cleanly into dark matte backdrop
-          const tailVignette = waveMorph > 0.1 ? lerp(1.0, 0.16, smoothstep(0.88, 1.0, d)) : 1.0;
-          const shade = lerp(0.84, 1.0, slotShade) * depthShade * tailVignette;
+          const tailVignette = waveMorph > 0.1 ? lerp(1.0, 0.12, smoothstep(0.86, 1.0, d)) : 1.0;
+          const shade = lerp(0.82, 1.0, slotShade) * depthShade * tailVignette;
 
           const effLen = waveMorph <= 0.001
             ? arcLens[j]
