@@ -3,85 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jan Sahayak — Offline Sovereign Legal-Aid Terminal Prototype</title>
-  <meta name="description" content="Zero-internet voice kiosk prototype and open parametric 3D hardware studio equipping rural citizens with lawyer-verified statutory rights before legal consultations." />
+  <title>Jan Sahayak — Sovereign Offline Legal-Aid Terminal</title>
+  <meta name="description" content="Zero-internet voice terminal, deterministic 149-scheme legal rule engine, and open 3D printable hardware built for rural legal-aid clinics in Bihar." />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f3ee;
-      --surface: #ffffff;
-      --surface-warm: #ebe7df;
-      --border: rgba(20, 20, 20, 0.09);
-      --ink: #141414;
-      --muted: #5a554e;
-      --terracotta: #c87a5b;
-      --terracotta-dark: #a95e41;
-      --pine: #166534;
+      --canvas: #ffffff;
+      --charcoal: #1c1d1f;
+      --charcoal-deep: #131416;
+      --navy: #102338;
+      --navy-mid: #163352;
+      --pine: #0f443e;
+      --stone-bg: #f4f3ef;
       --shell: #ebe7df;
       --shell-edge: #dad4c8;
       --pod-edge: #cbc5b8;
+      --ink: #141414;
+      --muted: #71717a;
+      --terracotta: #c87a5b;
+      --amber: #d97706;
+      --border-light: rgba(20, 20, 20, 0.1);
+      --border-dark: rgba(255, 255, 255, 0.16);
+      --radius-macro: 26px;
+      --radius-card: 18px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background:
-        radial-gradient(circle at 74% 38%, rgba(255, 255, 255, 0.92) 0%, rgba(245, 243, 238, 0) 48%),
-        radial-gradient(circle at 84% 16%, rgba(200, 122, 91, 0.07), transparent 44%),
-        radial-gradient(circle at 12% 76%, rgba(22, 101, 52, 0.05), transparent 46%),
-        var(--bg);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--canvas);
       color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
-    .page-shell {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 18px 24px 64px;
+    .outer-frame {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
     }
 
-    /* Unified Floating Pill Navigation Bar */
+    @media (max-width: 720px) {
+      .outer-frame { padding: 8px; }
+    }
+
+    /* ============================================================
+       FLOATING / INSET NAVIGATION (TRANSPARENT OVER HERO -> DARK PILL ON SCROLL)
+       ============================================================ */
     nav.site-nav {
-      position: sticky;
-      top: 14px;
-      z-index: 120;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(20, 20, 20, 0.08);
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 64px);
+      max-width: 1180px;
+      z-index: 200;
+      padding: 10px 18px;
       border-radius: 16px;
-      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 10px 28px -16px rgba(20, 20, 20, 0.14);
-      flex-wrap: wrap;
+      gap: 14px;
+      background: transparent;
+      border: 1px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, top 0.25s ease;
+    }
+
+    nav.site-nav.scrolled {
+      top: 14px;
+      background: rgba(24, 25, 28, 0.9);
+      backdrop-filter: blur(18px);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.38);
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: #ffffff;
       flex-shrink: 0;
     }
 
-    .nav-logo {
+    .nav-logo-badge {
       width: 34px;
       height: 34px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
-    .nav-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
-    .nav-sub { font-size: 11.5px; color: var(--muted); line-height: 1.2; }
+    .nav-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .nav-brand-text { display: flex; flex-direction: column; }
+    .nav-brand-text strong { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+    .nav-brand-text span { font-size: 10.5px; color: rgba(255, 255, 255, 0.65); line-height: 1.2; }
 
     .nav-links {
       display: flex;
@@ -93,161 +123,168 @@
     .nav-link {
       text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
       padding: 6px 12px;
       border-radius: 999px;
-      transition: color 0.14s ease, background 0.14s ease;
+      transition: all 0.14s ease;
     }
-    .nav-link:hover { color: var(--ink); background: rgba(20, 20, 20, 0.045); }
-    .nav-link.active { color: var(--ink); background: rgba(20, 20, 20, 0.075); }
+    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
+    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.16); font-weight: 600; }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .nav-pill {
+    .nav-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 5px 11px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
       border-radius: 999px;
-      background: #f9f8f5;
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      color: var(--ink);
-      white-space: nowrap;
     }
-    .nav-pill-dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--terracotta); }
+    .nav-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
 
     .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 600;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
       padding: 7px 14px;
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid rgba(20, 20, 20, 0.16);
-      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.05);
+      border-radius: 999px;
       transition: all 0.14s ease;
+      white-space: nowrap;
     }
-    .nav-cta:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .nav-cta:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
 
-    @media (max-width: 1020px) {
-      .nav-pill.hide-sm { display: none; }
+    @media (max-width: 960px) {
+      nav.site-nav { width: calc(100% - 28px); padding: 9px 14px; }
+      .nav-status, .nav-brand-text span { display: none; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
     }
 
-    /* Full-Viewport Borderless Hero Section */
-    .hero {
-      min-height: calc(100vh - 102px);
-      padding: 28px 0 36px;
+    /* ============================================================
+       SECTION 1: INSET ROUNDED CHARCOAL HERO + GIANT BACKDROP TYPE + LIVE 3D KIOSK
+       ============================================================ */
+    .hero-slab {
+      position: relative;
+      min-height: calc(100vh - 28px);
+      border-radius: var(--radius-macro);
+      background:
+        radial-gradient(circle at 74% 48%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(155deg, #242629 0%, #191a1c 58%, #131416 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 108px 52px 36px;
+      color: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .hero-slab { min-height: auto; padding: 96px 24px 36px; }
+    }
+
+    /* Monumental Watermark Behind Overlapping 3D Kiosk */
+    .hero-watermark {
+      position: absolute;
+      left: 36px;
+      right: 24px;
+      bottom: -14px;
+      font-size: clamp(64px, 12vw, 174px);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.84;
+      color: rgba(255, 255, 255, 0.94);
+      user-select: none;
+      pointer-events: none;
+      z-index: 4;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 20;
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 500px);
-      gap: 28px;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 470px);
+      gap: 24px;
       align-items: center;
     }
 
     @media (max-width: 960px) {
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        padding: 34px 0 28px;
-        gap: 28px;
-      }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-watermark { font-size: 62px; opacity: 0.14; bottom: 8px; }
     }
 
-    .hero-copy { max-width: 550px; }
+    .hero-copy { max-width: 560px; padding-bottom: 64px; }
 
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--terracotta-dark);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(200, 122, 91, 0.25);
-      border-radius: 999px;
-      padding: 5px 12px;
-      margin-bottom: 18px;
-    }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); }
-
-    h1 {
-      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(42px, 5.2vw, 62px);
-      line-height: 1.03;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 18px;
+    @media (max-width: 960px) {
+      .hero-copy { padding-bottom: 0; }
     }
 
-    .lead {
-      font-size: 16.5px;
-      color: #4f4a44;
-      max-width: 48ch;
-      line-height: 1.55;
-      margin-bottom: 26px;
+    .hero-h1 {
+      font-size: clamp(36px, 4.4vw, 56px);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 24px;
     }
 
-    .cta-row {
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
+      gap: 14px;
     }
 
-    .btn-primary {
+    .pill-outline-hero {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 13px 22px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: #fff;
-      box-shadow: 0 12px 26px -8px rgba(20, 20, 20, 0.34);
-      transition: transform 0.14s ease, background 0.14s ease;
-    }
-    .btn-primary:hover { transform: translateY(-1px); background: #262626; }
-
-    .btn-quiet {
-      text-decoration: none;
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 10px;
-      transition: color 0.14s ease, background 0.14s ease;
+      font-weight: 500;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      padding: 12px 22px;
+      transition: all 0.16s ease;
     }
-    .btn-quiet:hover { color: var(--ink); background: rgba(20, 20, 20, 0.04); }
+    .pill-outline-hero:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
 
-    /* Free-Floating Borderless 3D Stage (Right Side Hero) */
-    .hero-hardware-float {
+    .hero-text-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 8px 10px;
+      transition: color 0.14s ease;
+    }
+    .hero-text-link:hover { color: #ffffff; }
+
+    /* Free-Floating Borderless 3D Kiosk in Hero Foreground (Overlaps Giant Wordmark) */
+    .hero-stage {
+      position: relative;
+      z-index: 30;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      padding-bottom: 4px;
     }
 
     .hero-orbit-vp {
       width: 100%;
-      height: 468px;
+      height: 465px;
       perspective: 1450px;
       display: flex;
       align-items: center;
@@ -259,44 +296,27 @@
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    /* Soft ambient studio floor shadow under floating device */
-    .hero-floor-shadow {
-      width: 265px;
-      height: 22px;
-      margin-top: -16px;
-      margin-bottom: 10px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(35, 30, 24, 0.22) 0%, rgba(35, 30, 24, 0.07) 52%, transparent 74%);
-      pointer-events: none;
-    }
+    .scale-hero { transform: scale(0.84); transform-style: preserve-3d; }
 
-    .hero-3d-scale {
-      transform: scale(0.84);
-      transform-style: preserve-3d;
-    }
-
-    /* Floating Minimal Preset Pill Dock (matches reference below device) */
-    .float-dock {
+    .hero-float-controls {
+      margin-top: -6px;
       display: inline-flex;
-      align-items: center;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       padding: 5px 6px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      box-shadow: 0 12px 28px -12px rgba(20, 20, 20, 0.22);
-      position: relative;
-      z-index: 30;
+      background: rgba(24, 25, 28, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.48);
     }
 
-    .h-btn {
+    .hc-btn {
       border: 1px solid transparent;
       background: transparent;
-      color: #5c5750;
-      font-size: 12px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 11.5px;
       font-weight: 600;
       padding: 5px 11px;
       border-radius: 999px;
@@ -304,23 +324,14 @@
       font-family: inherit;
       transition: all 0.14s ease;
     }
-    .h-btn:hover { color: var(--ink); background: rgba(20, 20, 20, 0.05); }
-    .h-btn.active { background: var(--surface-warm); color: var(--ink); border-color: rgba(20, 20, 20, 0.12); box-shadow: 0 1px 2px rgba(20, 20, 20, 0.06); }
-    .h-btn.xray.active { background: #0f766e; color: #fff; border-color: #0f766e; }
-    .h-btn.slip.active { background: var(--terracotta); color: #fff; border-color: var(--terracotta); }
+    .hc-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+    .hc-btn.active { background: #ffffff; color: #141414; }
+    .hc-btn.xray.active { background: #0d9488; color: #fff; }
+    .hc-btn.slip.active { background: var(--terracotta); color: #fff; }
 
-    .hero-orbit-caption {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .hero-orbit-caption a { color: var(--ink); text-decoration: none; font-weight: 600; }
-    .hero-orbit-caption a:hover { text-decoration: underline; }
-
-    /* Unified 3D Device Geometry (194 x 272 x 22mm Front + 66mm Stepped Pod) */
+    /* ============================================================
+       SHARED 3D STEPPED KIOSK GEOMETRY (USED IN HERO + STICKY SHOWCASE)
+       ============================================================ */
     .device-3d {
       width: 359px;
       height: 503px;
@@ -330,29 +341,24 @@
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .device-3d.dragging { transition: none; }
-    .front-slice {
-      position: absolute; inset: 0; border-radius: 26px; background: var(--shell-edge);
-      pointer-events: none; transition: opacity 0.25s ease;
-    }
+    .front-slice { position: absolute; inset: 0; border-radius: 26px; background: var(--shell-edge); pointer-events: none; transition: opacity 0.25s ease; }
     .pod-slice {
       position: absolute; width: 303px; height: 448px; left: 50%; top: 50%;
       margin-left: -151.5px; margin-top: -224px; border-radius: 22px; background: var(--pod-edge);
       pointer-events: none; transition: opacity 0.25s ease;
     }
     .device-3d.xray .front-slice,
-    .device-3d.xray .pod-slice { opacity: 0.12; }
+    .device-3d.xray .pod-slice { opacity: 0.14; }
 
     .face-front {
       position: absolute; inset: 0; border-radius: 26px;
       background: linear-gradient(172deg, #efece5 0%, var(--shell) 58%, #e2ddd3 100%);
-      transform: translateZ(61px);
-      transform-style: preserve-3d;
-      box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -3px 6px rgba(20,20,20,0.08), 0 0 0 1px rgba(20,20,20,0.09);
-      padding: 10px 14px 12px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      transform: translateZ(61px); transform-style: preserve-3d;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -3px 6px rgba(20,20,20,0.08), 0 0 0 1px rgba(20,20,20,0.12);
+      padding: 10px 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       backface-visibility: hidden; transition: background 0.25s ease;
     }
-    .device-3d.xray .face-front { background: rgba(235,231,223,0.14); box-shadow: inset 0 0 0 2px rgba(20,20,20,0.22); }
+    .device-3d.xray .face-front { background: rgba(235,231,223,0.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.28); }
     .face-front-rear-rim {
       position: absolute; inset: 0; border-radius: 26px; background: #d9d3c7;
       transform: rotateY(180deg) translateZ(-20px); backface-visibility: hidden;
@@ -366,7 +372,9 @@
       box-shadow: 0 2px 5px rgba(20,20,20,0.22), inset 0 1px 1px rgba(255,255,255,0.15);
       display: flex; align-items: center; justify-content: center;
     }
-    .cam-pin-led { position: absolute; top: 3.5px; right: 3.5px; width: 3px; height: 3px; border-radius: 50%; background: #2f3136; }
+    .cam-pin-led { position: absolute; top: 3.5px; right: 3.5px; width: 3px; height: 3px; border-radius: 50%; background: #2f3136; transition: all 0.2s ease; }
+    .arducam-bezel.cam-active { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55), 0 0 10px rgba(16, 185, 129, 0.7); }
+    .arducam-bezel.cam-active .cam-pin-led { background: #10b981; box-shadow: 0 0 6px #10b981; }
     .m12-lens {
       width: 16px; height: 16px; border-radius: 50%; position: relative;
       background: radial-gradient(circle at 38% 35%, #2b3544 0%, #0d1014 60%, #030304 100%);
@@ -382,17 +390,17 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.08), 0 2px 6px rgba(20,20,20,0.16);
     }
-    .device-3d.xray .lcd-bezel-tight { background: rgba(20,20,20,0.14); }
+    .device-3d.xray .lcd-bezel-tight { background: rgba(20,20,20,0.18); }
     .lcd-active {
       width: 100%; height: 100%; border-radius: 6px; background: #faf9f6; overflow: hidden; padding: 10px 12px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: space-between; color: #141414;
     }
-    .device-3d.xray .lcd-active { opacity: 0.15; }
+    .device-3d.xray .lcd-active { opacity: 0.14; }
     .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #52504c; }
     .lcd-trust { display: inline-flex; align-items: center; gap: 4px; background: rgba(20,20,20,0.045); padding: 2px 6px; border-radius: 99px; }
     .lcd-trust-dot { width: 5px; height: 5px; border-radius: 50%; background: #16a34a; }
     .lcd-listen-pill { background: rgba(15,118,110,0.1); color: #0f766e; padding: 2px 7px; border-radius: 99px; font-weight: 700; }
-    .lcd-hl h2 { font-size: 14.5px; font-weight: 800; color: #141414; line-height: 1.22; letter-spacing: -0.02em; }
+    .lcd-hl h2, .lcd-hl h3 { font-size: 14.5px; font-weight: 800; color: #141414; line-height: 1.22; letter-spacing: -0.02em; }
     .lcd-hl p { font-size: 9px; color: #64605a; margin-top: 2px; }
     .lcd-list { display: flex; flex-direction: column; gap: 6px; }
     .lcd-row {
@@ -408,24 +416,12 @@
       position: relative; transform-style: preserve-3d;
     }
     .chin-left-unit { display: flex; align-items: center; gap: 6px; }
-    .mic-chin-dot {
-      width: 4.5px; height: 4.5px; border-radius: 50%; background: #2f2d2a;
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.65);
-    }
-    .flat-spk-grille {
-      width: 22px; height: 46px; display: flex; flex-direction: column; justify-content: center;
-      gap: 3px; padding: 3px; border-radius: 6px; background: rgba(20,20,20,0.03);
-    }
+    .mic-chin-dot { width: 4.5px; height: 4.5px; border-radius: 50%; background: #2f2d2a; box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.65); }
+    .flat-spk-grille { width: 22px; height: 46px; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 3px; border-radius: 6px; background: rgba(20,20,20,0.03); }
     .spk-bar { height: 2px; width: 100%; border-radius: 2px; background: #6e6961; opacity: 0.72; }
 
-    .printer-module-face {
-      justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 2px;
-      position: relative; transform-style: preserve-3d;
-    }
-    .wordmark-mini {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.14em; line-height: 1;
-      color: #7f786c; text-shadow: 0 1px 0 rgba(255,255,255,0.85), 0 -0.5px 0 rgba(30,26,20,0.25);
-    }
+    .printer-module-face { justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 2px; position: relative; transform-style: preserve-3d; }
+    .wordmark-mini { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; line-height: 1; color: #7f786c; text-shadow: 0 1px 0 rgba(255,255,255,0.85), 0 -0.5px 0 rgba(30,26,20,0.25); }
     .printer-chamfer-bezel {
       width: 162px; padding: 3.5px 7px; border-radius: 999px; cursor: pointer; position: relative;
       background: linear-gradient(180deg, #dad4c9, #eae5dc);
@@ -434,56 +430,22 @@
     }
     .printer-slot-dark { width: 100%; height: 4.5px; border-radius: 3px; background: #141414; }
 
-    /* Genuine 3D Forward-Curled 80mm Parchi Emerging From Slot */
     .slip-3d {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      width: 146px;
-      padding: 8px 10px 10px;
-      border-radius: 0 0 8px 8px;
-      color: #141414;
-      font-size: 8.2px;
-      line-height: 1.36;
+      position: absolute; top: 7px; left: 50%; width: 146px; padding: 8px 10px 10px; border-radius: 0 0 8px 8px;
+      color: #141414; font-size: 8.2px; line-height: 1.36;
       background: linear-gradient(180deg, #dcd9d0 0%, #f7f6f2 16%, #ffffff 48%, #f6f4ee 84%, #ebe8e0 100%);
-      transform-origin: top center;
-      transform: translateX(-50%) translateZ(2px) rotateX(24deg);
-      box-shadow:
-        0 20px 26px -6px rgba(24, 20, 16, 0.34),
-        0 6px 12px -2px rgba(24, 20, 16, 0.14),
-        inset 0 -1px 0 rgba(20, 20, 20, 0.08);
-      z-index: 60;
-      display: none;
-      pointer-events: auto;
+      transform-origin: top center; transform: translateX(-50%) translateZ(2px) rotateX(24deg);
+      box-shadow: 0 22px 30px -6px rgba(0,0,0,0.44), 0 6px 12px -2px rgba(0,0,0,0.2), inset 0 -1px 0 rgba(20,20,20,0.08);
+      z-index: 60; display: none; pointer-events: auto;
     }
-    .slip-3d::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: linear-gradient(180deg, rgba(20, 20, 20, 0.2), transparent);
-      pointer-events: none;
-    }
-    .slip-3d.out {
-      display: block;
-      animation: curlOut 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .slip-3d.out { display: block; animation: curlOut 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes curlOut {
       from { opacity: 0; transform: translateX(-50%) translateZ(0px) rotateX(4deg) translateY(-10px); }
       to { opacity: 1; transform: translateX(-50%) translateZ(2px) rotateX(24deg) translateY(0); }
     }
 
-    .ptt-dish-collar {
-      position: relative; width: 52px; height: 52px; border-radius: 50%; padding: 3px;
-      background: #dbd5c9; box-shadow: inset 0 1.5px 3px rgba(38,34,28,0.2), 0 1px 0 rgba(255,255,255,0.85);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .ptt-dish-collar::before {
-      content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
-      width: 4px; height: 4px; border-radius: 50%; background: #0f766e; box-shadow: 0 0 4px rgba(15,118,110,0.55);
-    }
+    .ptt-dish-collar { position: relative; width: 52px; height: 52px; border-radius: 50%; padding: 3px; background: #dbd5c9; box-shadow: inset 0 1.5px 3px rgba(38,34,28,0.2), 0 1px 0 rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; }
+    .ptt-dish-collar::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #0f766e; box-shadow: 0 0 4px rgba(15,118,110,0.55); }
     .ptt-dish {
       width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(130,62,38,0.35);
       background: radial-gradient(circle at 42% 35%, #d48667 0%, #c47353 62%, #b06041 100%);
@@ -492,527 +454,1150 @@
     }
 
     .face-pod-back {
-      position: absolute; width: 303px; height: 448px; left: 50%; top: 50%;
-      margin-left: -151.5px; margin-top: -224px; border-radius: 22px;
-      background: linear-gradient(165deg, #dcd7cc 0%, #cec8bb 100%);
-      transform: rotateY(180deg) translateZ(61px); backface-visibility: hidden; padding: 18px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      box-shadow: inset 0 0 0 1px rgba(20,20,20,0.14);
+      position: absolute; width: 303px; height: 448px; left: 50%; top: 50%; margin-left: -151.5px; margin-top: -224px; border-radius: 22px;
+      background: linear-gradient(165deg, #dcd7cc 0%, #cec8bb 100%); transform: rotateY(180deg) translateZ(61px); backface-visibility: hidden; padding: 18px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; box-shadow: inset 0 0 0 1px rgba(20,20,20,0.14);
     }
     .pod-cleat-row { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 14px; }
     .keyhole { width: 20px; height: 32px; border-radius: 10px; background: rgba(20,20,20,0.25); }
-    .pod-fan-grille {
-      width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid rgba(20,20,20,0.16);
-      background: repeating-radial-gradient(circle, rgba(20,20,20,0.18) 0 3px, transparent 3px 10px);
-      display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 700; color: #2f2d2a; text-align: center;
-    }
+    .pod-fan-grille { width: 112px; height: 112px; border-radius: 50%; border: 1.5px solid rgba(20,20,20,0.16); background: repeating-radial-gradient(circle, rgba(20,20,20,0.18) 0 3px, transparent 3px 10px); display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 700; color: #2f2d2a; text-align: center; }
     .pod-fan-grille span { background: #d5cfc3; padding: 2px 6px; border-radius: 6px; }
-    .pod-printer-door {
-      width: 246px; height: 116px; border-radius: 12px; border: 1.5px dashed rgba(20,20,20,0.24);
-      background: rgba(20,20,20,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; font-size: 8.5px; font-weight: 700; color: #3f3d39;
-    }
+    .pod-printer-door { width: 246px; height: 116px; border-radius: 12px; border: 1.5px dashed rgba(20,20,20,0.24); background: rgba(20,20,20,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 8.5px; font-weight: 700; color: #3f3d39; }
     .io-tag { padding: 2px 5px; border-radius: 4px; background: #232528; color: #fff; font-size: 7.5px; font-weight: 700; }
     .io-tag.dp { background: #0f766e; }
 
-    .pod-side-right {
-      position: absolute; width: 81px; height: 400px; left: 50%; top: 50%; margin-left: -40.5px; margin-top: -200px;
-      transform: translateZ(-20px) translateX(151.5px) rotateY(90deg);
-      background: #cbc5b8; border: 1px solid rgba(20,20,20,0.12);
-      display: flex; flex-direction: column; align-items: center; padding-top: 44px; gap: 7px;
-    }
-    .pod-side-left {
-      position: absolute; width: 81px; height: 400px; left: 50%; top: 50%; margin-left: -40.5px; margin-top: -200px;
-      transform: translateZ(-20px) translateX(-151.5px) rotateY(-90deg);
-      background: #cbc5b8; border: 1px solid rgba(20,20,20,0.12);
-      display: flex; flex-direction: column; align-items: center; padding-top: 44px; gap: 7px;
-    }
-    .device-3d.xray .pod-side-right,
-    .device-3d.xray .pod-side-left { opacity: 0.25; }
+    .pod-side-right { position: absolute; width: 81px; height: 400px; left: 50%; top: 50%; margin-left: -40.5px; margin-top: -200px; transform: translateZ(-20px) translateX(151.5px) rotateY(90deg); background: #cbc5b8; border: 1px solid rgba(20,20,20,0.12); display: flex; flex-direction: column; align-items: center; padding-top: 44px; gap: 7px; }
+    .pod-side-left { position: absolute; width: 81px; height: 400px; left: 50%; top: 50%; margin-left: -40.5px; margin-top: -200px; transform: translateZ(-20px) translateX(-151.5px) rotateY(-90deg); background: #cbc5b8; border: 1px solid rgba(20,20,20,0.12); display: flex; flex-direction: column; align-items: center; padding-top: 44px; gap: 7px; }
+    .device-3d.xray .pod-side-right, .device-3d.xray .pod-side-left { opacity: 0.25; }
     .louver { width: 44px; height: 5px; border-radius: 3px; background: rgba(20,20,20,0.3); }
 
     .xray-internals { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; }
     .device-3d.xray .xray-internals { opacity: 1; }
-    .real-jetson {
-      position: absolute; width: 190px; height: 167px; left: 50%; top: 29%; transform: translate(-50%,-50%) translateZ(-22px);
-      background: rgba(26,32,36,0.9); border: 2px solid #059669; border-radius: 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px; color: #ecfdf5;
-    }
-    .jetson-fan {
-      width: 96px; height: 96px; border-radius: 50%; border: 2px solid #34d399;
-      background: radial-gradient(circle, #111827 28%, #1f2937 70%);
-      display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; text-align: center; color: #a7f3d0;
-    }
+    .real-jetson { position: absolute; width: 190px; height: 167px; left: 50%; top: 29%; transform: translate(-50%,-50%) translateZ(-22px); background: rgba(26,32,36,0.92); border: 2px solid #059669; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px; color: #ecfdf5; }
+    .jetson-fan { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #34d399; background: radial-gradient(circle, #111827 28%, #1f2937 70%); display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; text-align: center; color: #a7f3d0; }
     .plenum-svg { position: absolute; inset: 0; width: 359px; height: 503px; transform: translateZ(16px); }
-    .real-lcd-pcb {
-      position: absolute; width: 199px; height: 306px; left: 50%; top: 44%; transform: translate(-50%,-50%) translateZ(46px);
-      background: rgba(37,99,235,0.16); border: 2px dashed #2563eb; border-radius: 6px;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px; font-size: 8px; font-weight: 700; color: #1e40af;
-    }
-    .real-arducam {
-      position: absolute; width: 66px; height: 62px; left: 50%; top: 7%; transform: translate(-50%,-50%) translateZ(42px);
-      background: rgba(17,24,39,0.88); border: 2px solid #8b5cf6; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center; font-size: 7.5px; font-weight: 700; color: #ddd6fe; text-align: center;
-    }
-    .real-printer {
-      position: absolute; width: 222px; height: 111px; left: 49%; bottom: 10px; transform: translate(-50%,0) translateZ(-4px);
-      background: rgba(15,118,110,0.24); border: 2px solid #0f766e; border-radius: 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 8.5px; font-weight: 800; color: #064e3b;
-    }
-    .real-flat-spk {
-      position: absolute; width: 44px; height: 104px; left: 14px; bottom: 12px; transform: translateZ(44px);
-      background: rgba(245,158,11,0.28); border: 2px solid #d97706; border-radius: 6px;
-      display: flex; align-items: center; justify-content: center; text-align: center; font-size: 7px; font-weight: 800; color: #92400e;
-    }
-    .real-gpio-btn {
-      position: absolute; width: 48px; height: 48px; right: 16px; bottom: 34px; transform: translateZ(52px);
-      background: rgba(200,122,91,0.36); border: 2px solid #c87a5b; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 800; color: #7c2d12;
+    .real-lcd-pcb { position: absolute; width: 199px; height: 306px; left: 50%; top: 44%; transform: translate(-50%,-50%) translateZ(46px); background: rgba(59,130,246,0.22); border: 2px dashed #60a5fa; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px; font-size: 8px; font-weight: 700; color: #dbeafe; }
+    .real-arducam { position: absolute; width: 66px; height: 62px; left: 50%; top: 7%; transform: translate(-50%,-50%) translateZ(42px); background: rgba(17,24,39,0.9); border: 2px solid #a78bfa; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 7.5px; font-weight: 700; color: #ede9fe; text-align: center; }
+    .real-printer { position: absolute; width: 222px; height: 111px; left: 49%; bottom: 10px; transform: translate(-50%,0) translateZ(-4px); background: rgba(16,185,129,0.26); border: 2px solid #34d399; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 8.5px; font-weight: 800; color: #ecfdf5; }
+    .real-flat-spk { position: absolute; width: 44px; height: 104px; left: 14px; bottom: 12px; transform: translateZ(44px); background: rgba(245,158,11,0.3); border: 2px solid #fbbf24; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 7px; font-weight: 800; color: #fef3c7; }
+    .real-gpio-btn { position: absolute; width: 48px; height: 48px; right: 16px; bottom: 34px; transform: translateZ(52px); background: rgba(200,122,91,0.42); border: 2px solid #e09172; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 800; color: #fff7ed; }
+
+    /* ============================================================
+       WHITE EDITORIAL CONTAINER HELPERS (IntecDrives Rhythm)
+       ============================================================ */
+    .white-band {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 84px 20px;
     }
 
-    /* Scroll-Below Editorial Cards With Embedded Visual Previews */
-    .below-fold {
-      padding-top: 20px;
-      border-top: 1px solid rgba(20, 20, 20, 0.08);
+    @media (max-width: 720px) {
+      .white-band { padding: 52px 12px; }
     }
 
-    .grid-2 {
+    .asym-header {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 860px) {
+      .asym-header { grid-template-columns: 1fr; gap: 18px; margin-bottom: 28px; }
+    }
+
+    .asym-side-note {
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .asym-h2 {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .slider-controls {
+      display: flex;
+      gap: 10px;
       margin-top: 22px;
     }
 
-    @media (max-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    .circle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 20, 20, 0.22);
+      background: #ffffff;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.14s ease;
     }
+    .circle-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
 
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
+    /* ============================================================
+       SECTION 2: NUMBERED PHOTO SLIDER (01-04) + TWO-TONE OFFSET COPY
+       ============================================================ */
+    .journey-track {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(175px, 0.85fr);
-      gap: 18px;
-      box-shadow: 0 10px 30px -16px rgba(20, 20, 20, 0.09);
-      align-items: stretch;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(33.333% - 16px);
+      gap: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .journey-track::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 960px) {
+      .journey-track { grid-auto-columns: calc(52% - 12px); }
+    }
+    @media (max-width: 620px) {
+      .journey-track { grid-auto-columns: 84%; }
     }
 
-    @media (max-width: 600px) {
-      .feature-card { grid-template-columns: 1fr; }
+    .j-card {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      background: #232426;
+    }
+    .j-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .j-card:hover img { transform: scale(1.04); }
+
+    .j-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 17, 19, 0.28) 0%, rgba(16, 17, 19, 0.05) 45%, rgba(16, 17, 19, 0.88) 100%);
+      pointer-events: none;
     }
 
-    .fc-body {
+    .j-num {
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      z-index: 2;
+      font-size: clamp(32px, 3.2vw, 44px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1;
+    }
+
+    .j-copy {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2;
+      color: #ffffff;
+    }
+    .j-copy h3 { font-size: 18px; font-weight: 600; margin-bottom: 5px; letter-spacing: -0.015em; }
+    .j-copy p { font-size: 13px; color: rgba(255, 255, 255, 0.78); line-height: 1.45; }
+
+    /* Two-Tone Asymmetric Narrative Block */
+    .two-tone-offset {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      margin-top: 52px;
+    }
+    @media (max-width: 860px) {
+      .two-tone-offset { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+    }
+    .two-tone-lead { font-size: clamp(19px, 2vw, 25px); font-weight: 500; line-height: 1.38; color: var(--ink); letter-spacing: -0.02em; }
+    .two-tone-sub { font-size: 15.5px; color: var(--muted); line-height: 1.6; margin-top: 16px; max-width: 66ch; }
+
+    /* ============================================================
+       SECTION 3: STICKY SCROLL-DRIVEN 3-STATE PRODUCT SHOWCASE
+       ============================================================ */
+    .sticky-track {
+      position: relative;
+      height: 2400px;
+    }
+
+    .sticky-viewport {
+      position: sticky;
+      top: 14px;
+      height: calc(100vh - 28px);
+      min-height: 640px;
+      border-radius: var(--radius-macro);
+      background: #1c1d1f;
+      color: #ffffff;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      padding: 84px 48px 26px;
+      transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sticky-viewport.mode-0 { background: linear-gradient(155deg, #212225 0%, #151618 100%); }
+    .sticky-viewport.mode-1 { background: linear-gradient(155deg, #0f4740 0%, #09302c 100%); }
+    .sticky-viewport.mode-2 { background: linear-gradient(155deg, #132942 0%, #0c1b2d 100%); }
+
+    /* Far-left vertical progress bar */
+    .sticky-progress-rail {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 30;
+    }
+    .sticky-progress-fill {
+      width: 100%;
+      height: 33%;
+      background: linear-gradient(180deg, #e09172, #ffffff);
+      transition: height 0.25s ease;
     }
 
-    .card-tag {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--terracotta-dark);
-      margin-bottom: 5px;
-    }
-
-    .feature-card h2 { font-size: 20px; letter-spacing: -0.015em; margin-bottom: 8px; line-height: 1.2; }
-    .feature-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-
-    .spec-list {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #f0ece4;
-      font-size: 12.5px;
-    }
-    .spec-list li { display: flex; justify-content: space-between; gap: 10px; }
-    .spec-list span:first-child { color: var(--muted); }
-    .spec-list span:last-child { font-weight: 600; text-align: right; color: var(--ink); }
-
-    .fc-link {
-      display: inline-flex;
+    .sticky-top-bar {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 4px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      z-index: 15;
     }
-    .fc-link:hover { color: var(--terracotta-dark); }
 
-    /* Visual Inset Boxes inside Feature Cards (Matches Reference Shot) */
-    .fc-visual {
-      background: #f6f4ef;
-      border: 1px solid rgba(20, 20, 20, 0.07);
-      border-radius: 14px;
-      padding: 12px;
+    .sticky-heading h2 {
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .sticky-heading p { font-size: 14px; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
+
+    .stage-switcher {
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .st-pill {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .st-pill.active { background: #ffffff; color: #141414; }
+
+    .sticky-body {
+      max-width: 1140px;
+      width: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 270px 1fr 290px;
+      gap: 24px;
+      align-items: center;
+      z-index: 15;
+    }
+
+    .sticky-bullets {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 14px;
+    }
+    .sticky-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.45;
+    }
+    .chk-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sticky-center-device {
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1300px;
+    }
+    .scale-sticky { transform: scale(0.64); transform-style: preserve-3d; }
+
+    /* Right 3-Card Hairline Spec Bento Grid */
+    .spec-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .spec-bento-card {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 92px;
+    }
+    .spec-bento-card.wide { grid-column: span 2; }
+    .spec-bento-k { font-size: 11.5px; color: rgba(255, 255, 255, 0.68); font-weight: 500; }
+    .spec-bento-v { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.02em; color: #ffffff; margin-top: 6px; }
+
+    .sticky-bottom-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 15;
+    }
+    .btn-white-pill {
+      text-decoration: none; font-size: 13px; font-weight: 600; color: #141414; background: #ffffff;
+      padding: 10px 20px; border-radius: 999px; transition: transform 0.14s ease;
+    }
+    .btn-white-pill:hover { transform: translateY(-1px); }
+    .btn-ghost-pill {
+      text-decoration: none; font-size: 13px; font-weight: 500; color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34); padding: 10px 20px; border-radius: 999px;
+      transition: all 0.14s ease;
+    }
+    .btn-ghost-pill:hover { background: rgba(255, 255, 255, 0.1); }
+
+    @media (max-width: 1020px) {
+      .sticky-track { height: auto; }
+      .sticky-viewport { position: static; height: auto; min-height: auto; padding: 32px 20px; gap: 24px; }
+      .sticky-body { grid-template-columns: 1fr; }
+      .sticky-center-device { height: 330px; }
+    }
+
+    /* ============================================================
+       SECTION 4: VECTOR NODE MAP + 1+2 HAIRLINE KPI BENTO
+       ============================================================ */
+    .map-canvas-box {
+      width: 100%;
+      margin: 12px 0 44px;
+      border-radius: 20px;
+      background: #fafafa;
+      border: 1px solid rgba(20, 20, 20, 0.06);
+      padding: 20px 24px;
       overflow: hidden;
     }
 
-    .mini-ui-mock {
-      width: 100%;
-      background: #fff;
-      border: 1px solid rgba(20, 20, 20, 0.1);
-      border-radius: 11px;
-      padding: 10px;
-      box-shadow: 0 8px 18px -8px rgba(20, 20, 20, 0.14);
+    .kpi-split {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .kpi-split { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    .kpi-grid-1plus2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .kpi-box {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 20px;
+      background: #ffffff;
+    }
+    .kpi-box.full { grid-column: span 2; }
+    .kpi-val { font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
+    .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+
+    /* ============================================================
+       SECTION 5: ROUNDED NEUTRAL TABBED PILLARS (NASZE CELE PATTERN)
+       ============================================================ */
+    .gray-slab {
+      border-radius: var(--radius-macro);
+      background: var(--stone-bg);
+      padding: 64px 48px;
+    }
+    @media (max-width: 820px) {
+      .gray-slab { padding: 36px 18px; }
+    }
+
+    .tabs-layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .tabs-layout { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    .tabs-left h2 {
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+
+    .tablist-vert {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
-    .mini-wave {
+    .v-tab {
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 10px 4px;
+      font-size: 16.5px;
+      font-weight: 500;
+      color: #82807a;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.06);
+      transition: color 0.14s ease;
+    }
+    .v-tab:hover { color: var(--ink); }
+    .v-tab.active { color: var(--ink); font-weight: 600; }
+    .v-tab .arr { opacity: 0; transform: translateX(-4px); transition: all 0.14s ease; color: var(--terracotta); }
+    .v-tab.active .arr { opacity: 1; transform: translateX(0); }
+
+    .tab-panel-card {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(20, 20, 20, 0.07);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 24px;
+      align-items: center;
+      min-height: 290px;
+    }
+    @media (max-width: 720px) {
+      .tab-panel-card { grid-template-columns: 1fr; padding: 20px; }
+    }
+    .tp-lead { font-size: 18px; font-weight: 600; line-height: 1.4; color: var(--ink); margin-bottom: 12px; letter-spacing: -0.015em; }
+    .tp-body { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .tp-img-wrap { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: #edeae3; }
+    .tp-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ============================================================
+       SECTION 6: 3-COL HAIRLINE OPEN DELIVERABLES CARDS
+       ============================================================ */
+    .cards-3col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 900px) {
+      .cards-3col { grid-template-columns: 1fr; }
+    }
+
+    .art-card {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .art-card:hover { transform: translateY(-2px); border-color: rgba(20, 20, 20, 0.28); }
+    .art-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f4f3ef;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      height: 30px;
-      padding: 4px 0;
     }
-    .mini-wave span {
-      width: 3px;
-      border-radius: 2px;
-      background: var(--terracotta);
+    .art-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .art-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f4f3ef;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .art-card h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; margin-top: 6px; }
+    .art-card p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 6px; }
+
+    /* ============================================================
+       SECTION 7: BOLD SHIELD-NAVY ROUNDED FOOTER SLAB
+       ============================================================ */
+    .footer-slab {
+      border-radius: var(--radius-macro);
+      background: linear-gradient(155deg, var(--navy-mid) 0%, var(--navy) 100%);
+      color: #ffffff;
+      padding: 56px 52px 32px;
+    }
+    @media (max-width: 720px) {
+      .footer-slab { padding: 36px 20px 24px; }
     }
 
-    .metrics-strip {
-      margin-top: 24px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 44px;
+    }
+    @media (max-width: 820px) {
+      .footer-top { grid-template-columns: 1fr; gap: 24px; }
     }
 
-    @media (max-width: 780px) {
-      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-top h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .footer-top p { font-size: 14.5px; color: rgba(255, 255, 255, 0.72); max-width: 44ch; line-height: 1.55; }
+
+    .footer-big-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .footer-big-links a {
+      text-decoration: none;
+      font-size: clamp(20px, 2.3vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      transition: opacity 0.14s ease;
+      word-break: break-all;
+    }
+    .footer-big-links a:hover { opacity: 0.78; }
+
+    .footer-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 720px) {
+      .footer-rows { grid-template-columns: 1fr; }
     }
 
-    .metric-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
-    .metric-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .f-action-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      transition: opacity 0.14s ease;
+    }
+    .f-action-row:hover { opacity: 0.8; }
 
-    footer {
-      margin-top: 32px;
+    .footer-bottom {
+      margin-top: 28px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 12.5px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.65);
     }
-    footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    .footer-bottom a { color: #ffffff; text-decoration: none; font-weight: 500; }
+    .footer-bottom a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <nav class="site-nav" aria-label="Primary Navigation">
-      <a class="nav-brand" href="./">
-        <img class="nav-logo" src="./assets/logo.png" alt="Jan Sahayak shield logo" />
-        <div>
-          <div class="nav-title">Jan Sahayak</div>
-          <div class="nav-sub">Sovereign Offline Civic Legal-Aid</div>
+  <nav class="site-nav" id="main-nav" aria-label="Primary Navigation">
+    <a class="nav-brand" href="./">
+      <div class="nav-logo-badge"><img src="./assets/logo.png" alt="Jan Sahayak shield logo" /></div>
+      <div class="nav-brand-text">
+        <strong>Jan Sahayak</strong>
+        <span>Sovereign Offline Legal-Aid</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link active" href="./">Overview</a>
+      <a class="nav-link" href="./kiosk-web/">Kiosk Demo</a>
+      <a class="nav-link" href="./hardware/">3D Hardware</a>
+      <a class="nav-link" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>CAD (.scad)</a>
+    </div>
+
+    <div class="nav-actions">
+      <span class="nav-status"><span class="nav-status-dot"></span>0 Bytes Cloud</span>
+      <a class="nav-cta" href="./kiosk-web/">Launch Kiosk →</a>
+    </div>
+  </nav>
+
+  <div class="outer-frame">
+    <!-- SECTION 1: ROUNDED CHARCOAL HERO + GIANT WATERMARK + FLOATING 3D KIOSK -->
+    <section class="hero-slab">
+      <div class="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-h1">Informed legal aid.<br/>Zero internet, zero cloud.</h1>
+          <div class="hero-cta-row">
+            <a class="pill-outline-hero" href="#architecture">
+              <span>Explore architecture</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="hero-text-link" href="./kiosk-web/">Try Interactive Kiosk →</a>
+          </div>
         </div>
-      </a>
 
-      <div class="nav-links">
-        <a class="nav-link active" href="./">Overview</a>
-        <a class="nav-link" href="./kiosk-web/">Kiosk Demo</a>
-        <a class="nav-link" href="./hardware/">3D Hardware</a>
-        <a class="nav-link" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>CAD (.scad)</a>
-      </div>
+        <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
+          <div class="hero-orbit-vp" id="hero-orbit">
+            <div class="scale-hero">
+              <div class="device-3d" id="hero-device-3d">
+                <div class="front-slice" style="transform: translateZ(56px);"></div>
+                <div class="front-slice" style="transform: translateZ(48px);"></div>
+                <div class="front-slice" style="transform: translateZ(40px);"></div>
+                <div class="front-slice" style="transform: translateZ(32px);"></div>
+                <div class="front-slice" style="transform: translateZ(24px);"></div>
 
-      <div class="nav-right">
-        <span class="nav-pill hide-sm"><span class="nav-pill-dot"></span>0 Network Bytes</span>
-        <span class="nav-pill hide-sm">BHASHINI VYOMA 2026</span>
-        <a class="nav-cta" href="./kiosk-web/">Launch Kiosk →</a>
-      </div>
-    </nav>
+                <div class="pod-slice" style="transform: translateZ(14px);"></div>
+                <div class="pod-slice" style="transform: translateZ(4px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-6px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-16px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-26px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-36px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-46px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-56px);"></div>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow-pill"><span class="eyebrow-dot"></span>OPEN PROTOTYPE SHOWCASE · OFFLINE EDGE AI</div>
-        <h1>Informed legal aid.<br/>Zero internet, zero cloud.</h1>
-        <p class="lead">
-          A rugged, voice-activated kiosk built for rural block offices in Bihar. Accurate legal guidance in Hindi, Maithili, Bhojpuri, and Surjapuri with instant 80mm printed checklists before seeing a Legal Fellow.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="./kiosk-web/">
-            <span>Launch Interactive Kiosk</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a class="btn-quiet" href="./hardware/">Full 3D &amp; BOM Studio</a>
-          <a class="btn-quiet" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>Download .SCAD</a>
-        </div>
-      </div>
+                <div class="face-front-rear-rim"></div>
+                <div class="pod-side-right"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
+                <div class="pod-side-left"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
 
-      <div class="hero-hardware-float" aria-label="Interactive 3D Hardware Preview">
-        <div class="hero-orbit-vp" id="hero-orbit">
-          <div class="hero-3d-scale">
-            <div class="device-3d" id="hero-device-3d">
-              <div class="front-slice" style="transform: translateZ(56px);"></div>
-              <div class="front-slice" style="transform: translateZ(48px);"></div>
-              <div class="front-slice" style="transform: translateZ(40px);"></div>
-              <div class="front-slice" style="transform: translateZ(32px);"></div>
-              <div class="front-slice" style="transform: translateZ(24px);"></div>
-
-              <div class="pod-slice" style="transform: translateZ(14px);"></div>
-              <div class="pod-slice" style="transform: translateZ(4px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-6px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-16px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-26px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-36px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-46px);"></div>
-              <div class="pod-slice" style="transform: translateZ(-56px);"></div>
-
-              <div class="face-front-rear-rim"></div>
-              <div class="pod-side-right"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
-              <div class="pod-side-left"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
-
-              <div class="xray-internals">
-                <div class="real-jetson">
-                  <div class="jetson-fan">Jetson Orin Nano 8GB<br/>103 × 90.5 × 35 mm<br/>25W Blower</div>
-                  <div style="width:100%;display:flex;justify-content:space-between;gap:3px;padding-top:4px;border-top:1px dashed rgba(52,211,153,0.45);">
-                    <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">19V</span>
-                    <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#0d9488;color:#fff;">DP→HDMI</span>
-                    <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">USB×4</span>
-                    <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">RJ45</span>
-                  </div>
-                </div>
-                <svg class="plenum-svg" viewBox="0 0 359 503" fill="none">
-                  <path d="M144 232 L144 300 Q144 318 162 318 L194 318" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 3"/>
-                  <rect x="86" y="306" width="114" height="16" rx="4" fill="#0f766e"/>
-                  <text x="143" y="317" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">90° Active DP → FPC HDMI</text>
-                  <path d="M184 232 L184 374" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4 3"/>
-                  <path d="M204 232 L258 232 L258 35 L208 35" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4 3"/>
-                </svg>
-                <div class="real-lcd-pcb">
-                  <span>Waveshare 7" (C) Portrait<br/>107 × 164.9 × 8 mm</span>
-                  <span style="background:#2563eb;color:#fff;font-size:7px;font-weight:800;padding:2px 5px;border-radius:3px;">HDMI + USB BOTTOM EDGE</span>
-                </div>
-                <div class="real-arducam">IMX179 AF<br/>36×34×14</div>
-                <div class="real-flat-spk">Flat 14mm<br/>4Ω 5W</div>
-                <div class="real-printer">80mm OEM Thermal Printer<br/>120 × 60 × 58 mm (72mm Print)</div>
-                <div class="real-gpio-btn">GP167</div>
-              </div>
-
-              <div class="face-front">
-                <div class="cam-brow">
-                  <div class="arducam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
-                </div>
-                <div class="lcd-bezel-tight">
-                  <div class="lcd-active">
-                    <div class="lcd-top">
-                      <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · कुछ सेव नहीं</span>
-                      <span class="lcd-listen-pill">सुनें</span>
-                    </div>
-                    <div class="lcd-hl">
-                      <h2>अपनी बात बोलकर कहें</h2>
-                      <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
-                    </div>
-                    <div class="lcd-list">
-                      <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त कानूनी मदद · 15100</span></div><span style="color:#a8a29e;">›</span></div>
-                      <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत सुरक्षा</span><span class="r-sub">महिला हेल्पलाइन · 181</span></div><span style="color:#a8a29e;">›</span></div>
-                      <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span style="color:#a8a29e;">›</span></div>
-                      <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span style="color:#a8a29e;">›</span></div>
-                    </div>
-                    <div class="lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
-                  </div>
-                </div>
-                <div class="lower-chin">
-                  <div class="chin-left-unit">
-                    <span class="mic-chin-dot"></span>
-                    <div class="flat-spk-grille">
-                      <span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span>
-                      <span class="spk-bar"></span><span class="spk-bar"></span>
+                <div class="xray-internals">
+                  <div class="real-jetson">
+                    <div class="jetson-fan">Jetson Orin Nano 8GB<br/>103 × 90.5 × 35 mm<br/>25W Blower</div>
+                    <div style="width:100%;display:flex;justify-content:space-between;gap:3px;padding-top:4px;border-top:1px dashed rgba(52,211,153,0.45);">
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">19V</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#0d9488;color:#fff;">DP→HDMI</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">USB×4</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">RJ45</span>
                     </div>
                   </div>
-                  <div class="printer-module-face">
-                    <span class="wordmark-mini">JAN SAHAYAK</span>
-                    <div class="printer-chamfer-bezel" onclick="toggleHeroSlip()" title="Toggle 80mm thermal slip">
-                      <div class="printer-slot-dark"></div>
-                      <div id="hero-slip-3d" class="slip-3d out">
-                        <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
-                        <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
-                        <div style="font-size:7.3px;color:#52525b;">मज़दूरी दावा · आधार + हाज़िरी पर्ची</div>
+                  <svg class="plenum-svg" viewBox="0 0 359 503" fill="none">
+                    <path d="M144 232 L144 300 Q144 318 162 318 L194 318" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 3"/>
+                    <rect x="86" y="306" width="114" height="16" rx="4" fill="#0f766e"/>
+                    <text x="143" y="317" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">90° Active DP → FPC HDMI</text>
+                    <path d="M184 232 L184 374" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <path d="M204 232 L258 232 L258 35 L208 35" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  </svg>
+                  <div class="real-lcd-pcb">
+                    <span>Waveshare 7" (C) Portrait<br/>107 × 164.9 × 8 mm</span>
+                    <span style="background:#2563eb;color:#fff;font-size:7px;font-weight:800;padding:2px 5px;border-radius:3px;">HDMI + USB BOTTOM EDGE</span>
+                  </div>
+                  <div class="real-arducam">IMX179 AF<br/>36×34×14</div>
+                  <div class="real-flat-spk">Flat 14mm<br/>4Ω 5W</div>
+                  <div class="real-printer">80mm OEM Thermal Printer<br/>120 × 60 × 58 mm (72mm Print)</div>
+                  <div class="real-gpio-btn">GP167</div>
+                </div>
+
+                <div class="face-front">
+                  <div class="cam-brow">
+                    <div class="arducam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
+                  </div>
+                  <div class="lcd-bezel-tight">
+                    <div class="lcd-active">
+                      <div class="lcd-top">
+                        <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · कुछ सेव नहीं</span>
+                        <span class="lcd-listen-pill">सुनें</span>
+                      </div>
+                      <div class="lcd-hl">
+                        <h2>अपनी बात बोलकर कहें</h2>
+                        <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
+                      </div>
+                      <div class="lcd-list">
+                        <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त कानूनी मदद · 15100</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत सुरक्षा</span><span class="r-sub">महिला हेल्पलाइन · 181</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span style="color:#a8a29e;">›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span style="color:#a8a29e;">›</span></div>
+                      </div>
+                      <div class="lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
+                    </div>
+                  </div>
+                  <div class="lower-chin">
+                    <div class="chin-left-unit">
+                      <span class="mic-chin-dot"></span>
+                      <div class="flat-spk-grille">
+                        <span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span>
+                        <span class="spk-bar"></span><span class="spk-bar"></span>
+                      </div>
+                    </div>
+                    <div class="printer-module-face">
+                      <span class="wordmark-mini">JAN SAHAYAK</span>
+                      <div class="printer-chamfer-bezel" onclick="toggleHeroSlip()" title="Toggle 80mm thermal slip">
+                        <div class="printer-slot-dark"></div>
+                        <div id="hero-slip-3d" class="slip-3d out">
+                          <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
+                          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
+                          <div style="font-size:7.3px;color:#52525b;">मज़दूरी दावा · आधार + हाज़िरी पर्ची</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ptt-dish-collar">
+                      <div class="ptt-dish">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>
+                        </svg>
                       </div>
                     </div>
                   </div>
-                  <div class="ptt-dish-collar">
-                    <div class="ptt-dish">
-                      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>
-                      </svg>
+                </div>
+
+                <div class="face-pod-back">
+                  <div class="pod-cleat-row">
+                    <div class="keyhole"></div>
+                    <span style="font-size:8.5px;font-weight:700;color:#4b4741;">FRENCH-CLEAT KEYHOLES</span>
+                    <div class="keyhole"></div>
+                  </div>
+                  <div class="pod-fan-grille"><span>JETSON 25W<br/>FAN INTAKE</span></div>
+                  <div class="pod-printer-door">
+                    <span>80MM ROLL DOOR &amp; DP→HDMI BAY</span>
+                    <div style="display:flex;gap:5px;margin-top:3px;">
+                      <span class="io-tag">80mm OPD SLIP</span>
+                      <span class="io-tag dp">DP→HDMI</span>
+                      <span class="io-tag">19V DC</span>
                     </div>
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <div class="face-pod-back">
-                <div class="pod-cleat-row">
-                  <div class="keyhole"></div>
-                  <span style="font-size:8.5px;font-weight:700;color:#4b4741;">FRENCH-CLEAT KEYHOLES</span>
-                  <div class="keyhole"></div>
+          <div class="hero-float-controls">
+            <button class="hc-btn active" onclick="heroPreset('hero', this)">3/4</button>
+            <button class="hc-btn" onclick="heroPreset('front', this)">Front</button>
+            <button class="hc-btn" onclick="heroPreset('side', this)">Side</button>
+            <button class="hc-btn" onclick="heroPreset('back', this)">Back</button>
+            <button class="hc-btn xray" id="hero-xray-btn" onclick="toggleHeroXray()">X-Ray</button>
+            <button class="hc-btn slip active" id="hero-slip-btn" onclick="toggleHeroSlip()">80mm Slip</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WHITE GALLERY BAND + 01-04 PHOTO SLIDER + TWO-TONE EDITORIAL -->
+    <section class="white-band">
+      <div class="asym-header">
+        <div>
+          <p class="asym-side-note">Designed for citizens arriving before legal consultation—without smartphone literacy or broker fees.</p>
+          <div class="slider-controls">
+            <button class="circle-btn" onclick="slideJourney(-1)" aria-label="Previous step">←</button>
+            <button class="circle-btn" onclick="slideJourney(1)" aria-label="Next step">→</button>
+          </div>
+        </div>
+        <h2 class="asym-h2">Voice screening across four rural dialects paired with an instant printed 80mm statutory checklist.</h2>
+      </div>
+
+      <div class="journey-track" id="journey-track">
+        <article class="j-card">
+          <span class="j-num">01</span>
+          <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="Wall-mounted Jan Sahayak terminal outside rural clinic" />
+          <div class="j-copy">
+            <h3>Flush Wall Installation</h3>
+            <p>Mounted cleanly outside Panchayat and legal aid desks at zero citizen fee.</p>
+          </div>
+        </article>
+        <article class="j-card">
+          <span class="j-num">02</span>
+          <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Citizen speaking into tactile voice button" />
+          <div class="j-copy">
+            <h3>Single-Button Local Speech</h3>
+            <p>Hindi, Maithili, Bhojpuri, and Surjapuri voice capture processed completely offline.</p>
+          </div>
+        </article>
+        <article class="j-card">
+          <span class="j-num">03</span>
+          <img src="./kiosk-web/assets/sq_doc_cam.jpg" alt="Autofocus top brow scanning documents in RAM" />
+          <div class="j-copy">
+            <h3>RAM-Only Notice &amp; ID Scan</h3>
+            <p>Extracts key age and notice fields in memory, masks Aadhaar digits, and wipes frames.</p>
+          </div>
+        </article>
+        <article class="j-card">
+          <span class="j-num">04</span>
+          <img src="./kiosk-web/assets/sq_safety_181.jpg" alt="Citizen prepared at Legal Aid clinic desk" />
+          <div class="j-copy">
+            <h3>Informed Legal Consultation</h3>
+            <p>Walks into the Legal Fellow consultation holding scheme names, ₹ figures, and 15100 rights.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="two-tone-offset">
+        <div></div>
+        <div>
+          <p class="two-tone-lead">Jan Sahayak replaces cloud LLM wrappers and gatekeeping paperwork with a deterministic rule engine locked inside edge hardware.</p>
+          <p class="two-tone-sub">Instead of asking overstretched paralegals to spend ten minutes on routine scheme filtering, each terminal runs IndicConformer ASR, matches against 149 lawyer-audited laws, and outputs a bilingual thermal slip inside 1–2 seconds per turn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STICKY 3-STAGE SCROLL SHOWCASE (#architecture) -->
+    <section class="sticky-track" id="architecture">
+      <div class="sticky-viewport mode-0" id="sticky-viewport">
+        <div class="sticky-progress-rail" aria-hidden="true">
+          <div class="sticky-progress-fill" id="sticky-progress-fill"></div>
+        </div>
+
+        <div class="sticky-top-bar">
+          <div class="sticky-heading">
+            <h2 id="st-title">01 · Offline Dialect Voice Stack</h2>
+            <p id="st-sub">Built for flood-prone block offices with zero outbound internet dependency.</p>
+          </div>
+          <div class="stage-switcher" role="tablist" aria-label="Architecture Layers">
+            <button class="st-pill active" onclick="setStickyStage(0, true)">01 Voice AI</button>
+            <button class="st-pill" onclick="setStickyStage(1, true)">02 RAM OCR</button>
+            <button class="st-pill" onclick="setStickyStage(2, true)">03 Hardware X-Ray</button>
+          </div>
+        </div>
+
+        <div class="sticky-body">
+          <ul class="sticky-bullets" id="st-bullets"></ul>
+
+          <div class="sticky-center-device">
+            <div class="scale-sticky">
+              <div class="device-3d" id="sticky-device-3d">
+                <div class="front-slice" style="transform: translateZ(56px);"></div>
+                <div class="front-slice" style="transform: translateZ(48px);"></div>
+                <div class="front-slice" style="transform: translateZ(40px);"></div>
+                <div class="front-slice" style="transform: translateZ(32px);"></div>
+                <div class="front-slice" style="transform: translateZ(24px);"></div>
+                <div class="pod-slice" style="transform: translateZ(14px);"></div>
+                <div class="pod-slice" style="transform: translateZ(4px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-6px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-16px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-26px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-36px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-46px);"></div>
+                <div class="pod-slice" style="transform: translateZ(-56px);"></div>
+                <div class="face-front-rear-rim"></div>
+                <div class="pod-side-right"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
+                <div class="pod-side-left"><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div><div class="louver"></div></div>
+
+                <div class="xray-internals">
+                  <div class="real-jetson">
+                    <div class="jetson-fan">Jetson Orin Nano 8GB<br/>103 × 90.5 × 35 mm<br/>25W Blower</div>
+                    <div style="width:100%;display:flex;justify-content:space-between;gap:3px;padding-top:4px;border-top:1px dashed rgba(52,211,153,0.45);">
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">19V</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#0d9488;color:#fff;">DP→HDMI</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">USB×4</span>
+                      <span style="font-size:6.5px;font-weight:800;padding:2px 3.5px;border-radius:3px;background:#374151;color:#fff;">RJ45</span>
+                    </div>
+                  </div>
+                  <svg class="plenum-svg" viewBox="0 0 359 503" fill="none">
+                    <path d="M144 232 L144 300 Q144 318 162 318 L194 318" stroke="#0d9488" stroke-width="4" stroke-dasharray="6 3"/>
+                    <rect x="86" y="306" width="114" height="16" rx="4" fill="#0f766e"/>
+                    <text x="143" y="317" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">90° Active DP → FPC HDMI</text>
+                    <path d="M184 232 L184 374" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <path d="M204 232 L258 232 L258 35 L208 35" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  </svg>
+                  <div class="real-lcd-pcb">
+                    <span>Waveshare 7" (C) Portrait<br/>107 × 164.9 × 8 mm</span>
+                    <span style="background:#2563eb;color:#fff;font-size:7px;font-weight:800;padding:2px 5px;border-radius:3px;">HDMI + USB BOTTOM EDGE</span>
+                  </div>
+                  <div class="real-arducam">IMX179 AF<br/>36×34×14</div>
+                  <div class="real-flat-spk">Flat 14mm<br/>4Ω 5W</div>
+                  <div class="real-printer">80mm OEM Printer<br/>120 × 60 × 58 mm</div>
+                  <div class="real-gpio-btn">GP167</div>
                 </div>
-                <div class="pod-fan-grille"><span>JETSON 25W<br/>FAN INTAKE</span></div>
-                <div class="pod-printer-door">
-                  <span>80MM ROLL DOOR &amp; DP→HDMI BAY</span>
-                  <div style="display:flex;gap:5px;margin-top:3px;">
-                    <span class="io-tag">80mm OPD SLIP</span>
-                    <span class="io-tag dp">DP→HDMI</span>
-                    <span class="io-tag">19V DC</span>
+
+                <div class="face-front">
+                  <div class="cam-brow">
+                    <div class="arducam-bezel" id="st-cam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
+                  </div>
+                  <div class="lcd-bezel-tight">
+                    <div class="lcd-active" id="st-screen-content">
+                      <div class="lcd-top">
+                        <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · सुरक्षित</span>
+                        <span class="lcd-listen-pill">सुनें</span>
+                      </div>
+                      <div class="lcd-hl">
+                        <h2>अपनी बात बोलकर कहें</h2>
+                        <p>हिन्दी · मैथिली · भोजपुरी · सुरजापुरी</p>
+                      </div>
+                      <div class="lcd-list">
+                        <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त लीगल एड · 15100</span></div><span>›</span></div>
+                        <div class="lcd-row"><div><span class="r-main">महिला सुरक्षा व मदद</span><span class="r-sub">181 हेल्पलाइन · ₹0</span></div><span>›</span></div>
+                      </div>
+                      <div class="lcd-foot">बोलने के लिए नीचे बटन दबाएं</div>
+                    </div>
+                  </div>
+                  <div class="lower-chin">
+                    <div class="chin-left-unit">
+                      <span class="mic-chin-dot"></span>
+                      <div class="flat-spk-grille"><span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span><span class="spk-bar"></span></div>
+                    </div>
+                    <div class="printer-module-face">
+                      <span class="wordmark-mini">JAN SAHAYAK</span>
+                      <div class="printer-chamfer-bezel">
+                        <div class="printer-slot-dark"></div>
+                        <div id="st-slip" class="slip-3d">
+                          <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
+                          <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ptt-dish-collar">
+                      <div class="ptt-dish"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/></svg></div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <div class="spec-bento" id="st-specs"></div>
         </div>
 
-        <div class="hero-floor-shadow" aria-hidden="true"></div>
-
-        <div class="float-dock">
-          <button class="h-btn active" onclick="heroPreset('hero', this)">3/4</button>
-          <button class="h-btn" onclick="heroPreset('front', this)">Front</button>
-          <button class="h-btn" onclick="heroPreset('side', this)">Side</button>
-          <button class="h-btn" onclick="heroPreset('back', this)">Back</button>
-          <button class="h-btn xray" id="hero-xray-btn" onclick="toggleHeroXray()">X-Ray</button>
-          <button class="h-btn slip active" id="hero-slip-btn" onclick="toggleHeroSlip()">80mm Slip</button>
-        </div>
-
-        <div class="hero-orbit-caption">
-          <span>Drag anywhere to rotate 360°</span>
-          <a href="./hardware/">Open BOM Breakdown →</a>
+        <div class="sticky-bottom-ctas">
+          <a class="btn-white-pill" href="./kiosk-web/">Open Interactive Kiosk Demo</a>
+          <a class="btn-ghost-pill" href="./hardware/">Inspect 3D Hardware &amp; BOM →</a>
         </div>
       </div>
     </section>
 
-    <section class="below-fold" aria-label="Interactive Deliverables & Benchmarks">
-      <div class="grid-2">
-        <article class="feature-card">
-          <div class="fc-body">
-            <div>
-              <div class="card-tag">01 · Citizen Software &amp; Voice Demo</div>
-              <h2>Portrait Legal-Aid Kiosk Studio</h2>
-              <p>
-                Test the live 7-inch portrait terminal experience with dialect audio across Hindi, Maithili, Bhojpuri, and Surjapuri, autofocus document masking, zero-LLM rule locking, and an 80mm thermal slip printout.
-              </p>
-              <ul class="spec-list">
-                <li><span>Knowledge Base</span><span>149 Schemes · 1,213 Rules</span></li>
-                <li><span>Lawyer Audit</span><span>67 Doubly Reviewed · 57 Tests Pass</span></li>
-                <li><span>Edge Speed</span><span>1–2s / turn (Jetson Orin Nano)</span></li>
-              </ul>
-            </div>
-            <a class="fc-link" href="./kiosk-web/">Open Kiosk Prototype →</a>
-          </div>
-          <div class="fc-visual" aria-hidden="true">
-            <div class="mini-ui-mock">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#52504c;font-weight:700;">
-                <span>● बिना इंटरनेट</span>
-                <span style="color:#0f766e;">10.9% WER</span>
-              </div>
-              <div style="font-size:11.5px;font-weight:800;color:#141414;">अपनी बात बोलकर कहें</div>
-              <div class="mini-wave">
-                <span style="height:8px"></span><span style="height:18px"></span><span style="height:12px"></span>
-                <span style="height:26px"></span><span style="height:16px"></span><span style="height:22px"></span>
-                <span style="height:10px"></span><span style="height:24px"></span><span style="height:14px"></span>
-                <span style="height:19px"></span><span style="height:9px"></span>
-              </div>
-              <div style="background:#f9f8f4;border:1px solid #ece8df;border-radius:6px;padding:5px 7px;font-size:8.5px;font-weight:700;display:flex;justify-content:space-between;">
-                <span>मज़दूरी, नोटिस या वकील</span><span>›</span>
-              </div>
-              <div style="background:#f9f8f4;border:1px solid #ece8df;border-radius:6px;padding:5px 7px;font-size:8.5px;font-weight:700;display:flex;justify-content:space-between;">
-                <span>मारपीट या तुरंत सुरक्षा · 181</span><span>›</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="fc-body">
-            <div>
-              <div class="card-tag">02 · Open Industrial Hardware CAD</div>
-              <h2>Stepped 7&quot; + 80mm Printer Enclosure</h2>
-              <p>
-                Scandinavian matte polycarbonate/ABS chassis sized around Waveshare 7&quot; portrait IPS via DP→HDMI, IMX179 autofocus brow, 80mm OEM printer throat, and concave GP167 PTT dome.
-              </p>
-              <ul class="spec-list">
-                <li><span>Front Fascia</span><span>194 × 272 × 22 mm</span></li>
-                <li><span>Rear Pod</span><span>66 mm (Jetson + 80mm OEM)</span></li>
-                <li><span>Power / CAD</span><span>25W · CERN-OHL-P-2.0</span></li>
-              </ul>
-            </div>
-            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-              <a class="fc-link" href="./hardware/">Inspect 3D &amp; BOM →</a>
-              <a class="fc-link" style="color:#5a554e;" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>Get .SCAD</a>
-            </div>
-          </div>
-          <div class="fc-visual" aria-hidden="true">
-            <svg width="164" height="156" viewBox="0 0 180 170" fill="none" stroke="#2f2a24" stroke-width="1.35" stroke-linejoin="round">
-              <!-- Exploded Rear Compute Pod -->
-              <path d="M98 24 L152 10 L166 22 L166 108 L152 118 L98 132 Z" fill="#eae6dd" stroke-opacity="0.85"/>
-              <path d="M152 10 L152 118" stroke-dasharray="2 2" stroke-opacity="0.5"/>
-              <rect x="108" y="34" width="34" height="42" rx="4" fill="#fff" stroke="#0f766e" stroke-width="1.2"/>
-              <circle cx="125" cy="55" r="10" stroke="#0f766e" stroke-dasharray="2 2"/>
-              <!-- Projection guide lines -->
-              <path d="M84 42 L106 34 M84 128 L106 118 M60 150 L98 132" stroke="#c87a5b" stroke-width="1" stroke-dasharray="3 3"/>
-              <!-- Exploded Front Portrait Shell -->
-              <path d="M22 36 L82 22 L88 26 L88 138 L82 142 L22 156 Z" fill="#fff"/>
-              <rect x="29" y="47" width="46" height="68" rx="3" transform="skewY(-13)" fill="#faf9f6" stroke="#141414"/>
-              <rect x="49" y="30" width="8" height="8" rx="2" transform="skewY(-13)" fill="#141414"/>
-              <!-- 80mm Printer Slot & PTT -->
-              <line x1="36" y1="138" x2="62" y2="132" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="75" cy="127" r="6" fill="#c87a5b" stroke="#823e26"/>
-            </svg>
-          </div>
-        </article>
+    <!-- SECTION 4: GROUNDWORK MAP & 1+2 KPI BENTO -->
+    <section class="white-band">
+      <div class="asym-header">
+        <div class="asym-side-note">Field Groundwork · Purnia, Bihar</div>
+        <h2 class="asym-h2">Backed by Janman People's Foundation legal operations across flood-prone Seemanchal settlements.</h2>
       </div>
 
-      <section class="metrics-strip" aria-label="Verified Groundwork Metrics">
-        <div>
-          <div class="metric-val">149 / 1,213</div>
-          <div class="metric-lbl">Audited benefits &amp; deterministic eligibility rules</div>
-        </div>
-        <div>
-          <div class="metric-val">0 Bytes</div>
-          <div class="metric-lbl">Outbound network telemetry during citizen sessions</div>
-        </div>
-        <div>
-          <div class="metric-val">549</div>
-          <div class="metric-lbl">Purnia households baselined across 12 settlements</div>
-        </div>
-        <div>
-          <div class="metric-val">227 / 400</div>
-          <div class="metric-lbl">Court matters filed &amp; document supports completed</div>
-        </div>
-      </section>
+      <div class="map-canvas-box" aria-hidden="true">
+        <svg viewBox="0 0 960 190" width="100%" height="150" fill="none">
+          <g fill="#e4e4e7">
+            <circle cx="80" cy="40" r="2.2"/><circle cx="110" cy="40" r="2.2"/><circle cx="140" cy="40" r="2.2"/><circle cx="170" cy="40" r="2.2"/><circle cx="200" cy="40" r="2.2"/><circle cx="230" cy="40" r="2.2"/><circle cx="260" cy="40" r="2.2"/><circle cx="290" cy="40" r="2.2"/><circle cx="320" cy="40" r="2.2"/><circle cx="350" cy="40" r="2.2"/><circle cx="380" cy="40" r="2.2"/><circle cx="410" cy="40" r="2.2"/><circle cx="440" cy="40" r="2.2"/><circle cx="470" cy="40" r="2.2"/><circle cx="500" cy="40" r="2.2"/><circle cx="530" cy="40" r="2.2"/><circle cx="560" cy="40" r="2.2"/><circle cx="590" cy="40" r="2.2"/><circle cx="620" cy="40" r="2.2"/><circle cx="650" cy="40" r="2.2"/><circle cx="680" cy="40" r="2.2"/><circle cx="710" cy="40" r="2.2"/><circle cx="740" cy="40" r="2.2"/><circle cx="770" cy="40" r="2.2"/><circle cx="800" cy="40" r="2.2"/><circle cx="830" cy="40" r="2.2"/><circle cx="860" cy="40" r="2.2"/>
+            <circle cx="80" cy="70" r="2.2"/><circle cx="110" cy="70" r="2.2"/><circle cx="140" cy="70" r="2.2"/><circle cx="170" cy="70" r="2.2"/><circle cx="200" cy="70" r="2.2"/><circle cx="230" cy="70" r="2.2"/><circle cx="260" cy="70" r="2.2"/><circle cx="290" cy="70" r="2.2"/><circle cx="320" cy="70" r="2.2"/><circle cx="350" cy="70" r="2.2"/><circle cx="380" cy="70" r="2.2"/><circle cx="410" cy="70" r="2.2"/><circle cx="440" cy="70" r="2.2"/><circle cx="470" cy="70" r="2.2"/><circle cx="500" cy="70" r="2.2"/><circle cx="530" cy="70" r="2.2"/><circle cx="560" cy="70" r="2.2"/><circle cx="590" cy="70" r="2.2"/><circle cx="620" cy="70" r="2.2"/><circle cx="650" cy="70" r="2.2"/><circle cx="680" cy="70" r="2.2"/><circle cx="710" cy="70" r="2.2"/><circle cx="740" cy="70" r="2.2"/><circle cx="770" cy="70" r="2.2"/><circle cx="800" cy="70" r="2.2"/><circle cx="830" cy="70" r="2.2"/><circle cx="860" cy="70" r="2.2"/>
+            <circle cx="80" cy="100" r="2.2"/><circle cx="110" cy="100" r="2.2"/><circle cx="140" cy="100" r="2.2"/><circle cx="170" cy="100" r="2.2"/><circle cx="200" cy="100" r="2.2"/><circle cx="230" cy="100" r="2.2"/><circle cx="260" cy="100" r="2.2"/><circle cx="290" cy="100" r="2.2"/><circle cx="320" cy="100" r="2.2"/><circle cx="350" cy="100" r="2.2"/><circle cx="380" cy="100" r="2.2"/><circle cx="410" cy="100" r="2.2"/><circle cx="440" cy="100" r="2.2"/><circle cx="470" cy="100" r="2.2"/><circle cx="500" cy="100" r="2.2"/><circle cx="530" cy="100" r="2.2"/><circle cx="560" cy="100" r="2.2"/><circle cx="590" cy="100" r="2.2"/><circle cx="620" cy="100" r="2.2"/><circle cx="650" cy="100" r="2.2"/><circle cx="680" cy="100" r="2.2"/><circle cx="710" cy="100" r="2.2"/><circle cx="740" cy="100" r="2.2"/><circle cx="770" cy="100" r="2.2"/><circle cx="800" cy="100" r="2.2"/><circle cx="830" cy="100" r="2.2"/><circle cx="860" cy="100" r="2.2"/>
+            <circle cx="80" cy="130" r="2.2"/><circle cx="110" cy="130" r="2.2"/><circle cx="140" cy="130" r="2.2"/><circle cx="170" cy="130" r="2.2"/><circle cx="200" cy="130" r="2.2"/><circle cx="230" cy="130" r="2.2"/><circle cx="260" cy="130" r="2.2"/><circle cx="290" cy="130" r="2.2"/><circle cx="320" cy="130" r="2.2"/><circle cx="350" cy="130" r="2.2"/><circle cx="380" cy="130" r="2.2"/><circle cx="410" cy="130" r="2.2"/><circle cx="440" cy="130" r="2.2"/><circle cx="470" cy="130" r="2.2"/><circle cx="500" cy="130" r="2.2"/><circle cx="530" cy="130" r="2.2"/><circle cx="560" cy="130" r="2.2"/><circle cx="590" cy="130" r="2.2"/><circle cx="620" cy="130" r="2.2"/><circle cx="650" cy="130" r="2.2"/><circle cx="680" cy="130" r="2.2"/><circle cx="710" cy="130" r="2.2"/><circle cx="740" cy="130" r="2.2"/><circle cx="770" cy="130" r="2.2"/><circle cx="800" cy="130" r="2.2"/><circle cx="830" cy="130" r="2.2"/><circle cx="860" cy="130" r="2.2"/>
+          </g>
+          <path d="M230 100 L440 70 L650 100 L770 70" stroke="#c87a5b" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+          <circle cx="230" cy="100" r="7" fill="#c87a5b" fill-opacity="0.22"/><circle cx="230" cy="100" r="3.5" fill="#c87a5b"/>
+          <circle cx="440" cy="70" r="9" fill="#102338" fill-opacity="0.2"/><circle cx="440" cy="70" r="4" fill="#102338"/>
+          <circle cx="650" cy="100" r="10" fill="#c87a5b" fill-opacity="0.24"/><circle cx="650" cy="100" r="4.5" fill="#c87a5b"/>
+          <circle cx="770" cy="70" r="7" fill="#0f766e" fill-opacity="0.22"/><circle cx="770" cy="70" r="3.5" fill="#0f766e"/>
+          <text x="230" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Patna High Court · Filing</text>
+          <text x="440" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">CNLU Research</text>
+          <text x="650" y="160" text-anchor="middle" fill="#141414" font-size="11" font-weight="700">Purnia · 12 Settlements</text>
+          <text x="770" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">DLSA Seemanchal</text>
+        </svg>
+      </div>
 
-      <footer>
-        <div>Open-source prototype showcase · MIT (Software) · CERN-OHL-P-2.0 (Hardware CAD) · Field partner: Janman People's Foundation</div>
-        <div>
-          <a href="./">Overview</a> ·
-          <a href="./kiosk-web/">Kiosk Demo</a> ·
-          <a href="./hardware/">3D Hardware</a> ·
-          <a href="./hardware/jan_sahayak_7inch_enclosure.scad" download>Enclosure CAD</a>
+      <div class="kpi-split">
+        <div class="kpi-grid-1plus2">
+          <div class="kpi-box full">
+            <div class="kpi-val">149 / 1,213</div>
+            <div class="kpi-lbl">Claimable central &amp; Bihar entitlements normalized across 49 chapters</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">549</div>
+            <div class="kpi-lbl">Household baselines surveyed</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">227</div>
+            <div class="kpi-lbl">Legal cases filed (2024–2026)</div>
+          </div>
         </div>
-      </footer>
+
+        <div>
+          <p class="two-tone-lead">Every unit serves real grassroots teams before expanding across public legal-aid clinics.</p>
+          <p class="two-tone-sub">Janman People's Foundation operates with 6 mobilisers across 12 settlements (~2,000 households), 186 trained paralegals, and 400 completed document supports alongside Letters of Intent in pipeline with DLSA Purnia and Purnia Municipal Corporation.</p>
+        </div>
+      </div>
     </section>
+
+    <!-- SECTION 5: SOFT NEUTRAL TABBED MODULE ("NASZE CELE" PATTERN) -->
+    <section class="gray-slab" id="pillars">
+      <div class="tabs-layout">
+        <div class="tabs-left">
+          <h2>System Guarantees</h2>
+          <div class="tablist-vert" role="tablist">
+            <button class="v-tab active" onclick="setPillar(0)"><span class="arr">→</span>Pre-Consultation Agency</button>
+            <button class="v-tab" onclick="setPillar(1)"><span class="arr">→</span>Zero-Cloud Privacy</button>
+            <button class="v-tab" onclick="setPillar(2)"><span class="arr">→</span>Deterministic Rule Lock</button>
+            <button class="v-tab" onclick="setPillar(3)"><span class="arr">→</span>Field-Repairable CAD</button>
+          </div>
+        </div>
+
+        <div class="tab-panel-card" id="pillar-panel">
+          <div>
+            <p class="tp-lead" id="tp-lead"></p>
+            <p class="tp-body" id="tp-body"></p>
+          </div>
+          <div class="tp-img-wrap">
+            <img id="tp-img" src="./kiosk-web/assets/sq_rtps_counter.jpg" alt="Jan Sahayak citizen workflow" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 3-COLUMN OPEN ARTIFACTS SHOWCASE -->
+    <section class="white-band">
+      <div class="asym-header">
+        <div class="asym-side-note">MIT · CERN-OHL-P-2.0 · CC-BY-4.0</div>
+        <h2 class="asym-h2">Open artifacts built for civic technologists and legal-aid clinics to test, inspect, and replicate.</h2>
+      </div>
+
+      <div class="cards-3col">
+        <a class="art-card" href="./kiosk-web/">
+          <div>
+            <div class="art-thumb">
+              <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Voice simulator demo" />
+            </div>
+            <div class="art-meta" style="margin-top:12px;">
+              <span class="art-badge">Live Prototype</span>
+              <span>600×1024 · 4 Dialects</span>
+            </div>
+            <h3>Portrait Legal-Aid Kiosk Simulator</h3>
+            <p>Interactive voice-chat flow, DPDP document masking preview, and readable 80mm thermal slip printout.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#141414;">Open Kiosk Demo →</span>
+        </a>
+
+        <a class="art-card" href="./hardware/">
+          <div>
+            <div class="art-thumb">
+              <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="3D hardware studio" />
+            </div>
+            <div class="art-meta" style="margin-top:12px;">
+              <span class="art-badge">3D X-Ray BOM</span>
+              <span>194×272×22 mm</span>
+            </div>
+            <h3>Stepped Enclosure &amp; Jetson Internals</h3>
+            <p>Interactive 360° enclosure explorer covering Jetson Orin Nano DP→HDMI routing, IMX179 brow, and 80mm bay.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#141414;">Inspect 3D BOM Studio →</span>
+        </a>
+
+        <a class="art-card" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>
+          <div>
+            <div class="art-thumb">
+              <svg width="160" height="120" viewBox="0 0 180 140" fill="none" stroke="#141414" stroke-width="1.35" stroke-linejoin="round">
+                <path d="M98 16 L150 4 L164 16 L164 102 L150 112 L98 124 Z" fill="#ebe7df"/>
+                <rect x="108" y="28" width="32" height="38" rx="4" fill="#fff" stroke="#0f766e"/>
+                <path d="M84 34 L106 26 M84 114 L106 106" stroke="#c87a5b" stroke-dasharray="3 3"/>
+                <path d="M22 28 L82 14 L88 18 L88 126 L82 130 L22 142 Z" fill="#fff"/>
+                <rect x="29" y="38" width="46" height="62" rx="3" transform="skewY(-13)" fill="#faf9f6"/>
+                <circle cx="74" cy="116" r="5.5" fill="#c87a5b" stroke="#823e26"/>
+              </svg>
+            </div>
+            <div class="art-meta" style="margin-top:12px;">
+              <span class="art-badge">OpenSCAD (.scad)</span>
+              <span>CERN-OHL-P-2.0</span>
+            </div>
+            <h3>Parametric 3D-Printable Shell Blueprint</h3>
+            <p>Two-part split chassis CAD ready for 3D printing, thermal exhaust venting, and 10-second field servicing.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#141414;">Download .SCAD CAD ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: BOLD SHIELD-NAVY ROUNDED FOOTER SLAB -->
+    <footer class="footer-slab">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <h2>Open Civic Infrastructure</h2>
+            <p>Jan Sahayak builds sovereign edge legal-aid terminals with zero cloud fees, zero citizen surveillance, and auditable open engineering.</p>
+          </div>
+          <div class="footer-big-links">
+            <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener">github.com/AdityaDiundi/jan-sahayak</a>
+            <a href="https://jan-sahayak-steel.vercel.app/">jan-sahayak-steel.vercel.app</a>
+          </div>
+        </div>
+
+        <div class="footer-rows">
+          <a class="f-action-row" href="./kiosk-web/">
+            <span>Launch Interactive Kiosk Prototype</span>
+            <span>→</span>
+          </a>
+          <a class="f-action-row" href="./hardware/">
+            <span>Explore 3D Hardware BOM &amp; CAD</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="footer-bottom">
+          <div>Jan Sahayak · MIT (Software) · CERN-OHL-P-2.0 (Hardware) · Partner: Janman People's Foundation</div>
+          <div>
+            <a href="./">Overview</a> ·
+            <a href="./kiosk-web/">Kiosk Demo</a> ·
+            <a href="./hardware/">3D Hardware</a>
+          </div>
+        </div>
+      </div>
+    </footer>
   </div>
 
   <script>
+    // Sticky Navbar Dark Pill Transition
+    const navEl = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      navEl.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Hero Interactive 3D Orbit + Presets
     const heroDev = document.getElementById('hero-device-3d');
     const heroVp = document.getElementById('hero-orbit');
     let hrx = -6, hry = -24, hDrag = false, hlx = 0, hly = 0;
@@ -1021,9 +1606,8 @@
       heroDev.classList.toggle('dragging', !!instant);
       heroDev.style.transform = `rotateX(${hrx}deg) rotateY(${hry}deg)`;
     }
-
     function heroPreset(p, btn) {
-      document.querySelectorAll('.h-btn:not(.xray):not(.slip)').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.hc-btn:not(.xray):not(.slip)').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       if (p === 'hero') { hrx = -6; hry = -24; }
       else if (p === 'front') { hrx = 0; hry = 0; }
@@ -1031,21 +1615,15 @@
       else if (p === 'back') { hrx = 8; hry = 180; }
       applyHeroRot(false);
     }
-
     function toggleHeroXray() {
       const on = heroDev.classList.toggle('xray');
       document.getElementById('hero-xray-btn').classList.toggle('active', on);
     }
-
     function toggleHeroSlip() {
       const on = document.getElementById('hero-slip-3d').classList.toggle('out');
       document.getElementById('hero-slip-btn').classList.toggle('active', on);
     }
-
-    heroVp.addEventListener('pointerdown', (e) => {
-      hDrag = true; hlx = e.clientX; hly = e.clientY;
-      heroVp.setPointerCapture(e.pointerId);
-    });
+    heroVp.addEventListener('pointerdown', (e) => { hDrag = true; hlx = e.clientX; hly = e.clientY; heroVp.setPointerCapture(e.pointerId); });
     heroVp.addEventListener('pointermove', (e) => {
       if (!hDrag) return;
       hry += (e.clientX - hlx) * 0.55;
@@ -1056,6 +1634,153 @@
     });
     heroVp.addEventListener('pointerup', () => { hDrag = false; });
     heroVp.addEventListener('pointercancel', () => { hDrag = false; });
+
+    // Numbered Field Journey Slider
+    function slideJourney(dir) {
+      const track = document.getElementById('journey-track');
+      track.scrollBy({ left: dir * 390, behavior: 'smooth' });
+    }
+
+    // Sticky 3-Stage Scroll Showcase Logic
+    const STAGES = [
+      {
+        title: '01 · Offline Dialect Voice Stack',
+        sub: 'Built for rural clinics with zero internet or recurring cloud fees.',
+        bullets: [
+          'IndicConformer (MIT) offline ASR tuned for Hindi at 10.9% test WER',
+          'Supports Hindi, Maithili, Bhojpuri, and Surjapuri voice flows',
+          'Cuts response time from >10 minutes to 1–2 seconds per turn on Jetson'
+        ],
+        specs: [
+          { k: 'Hindi ASR WER', v: '10.9%', wide: false },
+          { k: 'Response Speed', v: '1–2s', wide: false },
+          { k: 'Outbound Network Telemetry', v: '0 Bytes', wide: true }
+        ],
+        xray: false, cam: false, slip: false, rot: 'rotateX(-6deg) rotateY(-22deg)',
+        screen: `
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · सुरक्षित</span><span class="lcd-listen-pill">सुन रहा है</span></div>
+          <div class="lcd-hl"><h2>अपनी बात बोलकर कहें</h2><p>हिन्दी · मैथिली · भोजपुरी · सुरजापुरी</p></div>
+          <div class="lcd-list">
+            <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त लीगल एड · 15100</span></div><span>›</span></div>
+            <div class="lcd-row"><div><span class="r-main">महिला सुरक्षा व मदद</span><span class="r-sub">181 हेल्पलाइन · ₹0</span></div><span>›</span></div>
+          </div>
+          <div class="lcd-foot">बोलने के लिए नीचे बटन दबाएं</div>`
+      },
+      {
+        title: '02 · DPDP RAM-Only OCR & Rule Lock',
+        sub: 'Deterministic law matching with zero LLM hallucinated rupee figures.',
+        bullets: [
+          'IMX179 autofocus top brow captures Aadhaar cards and wide A1 documents',
+          'Masks Aadhaar digits in volatile RAM and discards raw photos instantly',
+          'Deterministic rule engine verified across 1,213 rules & 57 automated tests'
+        ],
+        specs: [
+          { k: 'Legal Rules Locked', v: '1,213', wide: false },
+          { k: 'Engine Test Suite', v: '57 / 57', wide: false },
+          { k: 'Central & Bihar Entitlements', v: '149 Schemes', wide: true }
+        ],
+        xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
+        screen: `
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>RAM-ONLY OCR · MASKED</span><span class="lcd-listen-pill" style="background:#dcfce7;color:#166534;">लॉक ✓</span></div>
+          <div class="lcd-hl"><h2>कागज़ की जांच पूरी हुई</h2><p>आधार अंक छुपाकर फ़ोटो तुरंत हटाई गई</p></div>
+          <div class="lcd-list">
+            <div class="lcd-row" style="border-left:3px solid #16a34a;"><div><span class="r-main">अवधि व उम्र सत्यापित</span><span class="r-sub">XXXX •••• 4821 · पूर्णिया</span></div><span style="color:#16a34a;font-weight:800;">✓</span></div>
+            <div class="lcd-row"><div><span class="r-main">लागू योजनाएं मिल गईं</span><span class="r-sub">67 वकील-सत्यापित नियम लॉक</span></div><span>›</span></div>
+          </div>
+          <div class="lcd-foot">पर्ची प्रिंट तैयार हो रही है</div>`
+      },
+      {
+        title: '03 · 80mm Checklist & Stepped CAD Hardware',
+        sub: 'Engineered around Jetson Orin Nano, Waveshare 7" IPS, and 80mm thermal output.',
+        bullets: [
+          '194 × 272 mm warm ABS front fascia with 66 mm stepped Jetson/printer pod',
+          'Internal 90° Active DP→HDMI plenum & down-firing speaker reveal seam',
+          'Quick-release front shell pops open via 2 concealed fasteners in 10 seconds'
+        ],
+        specs: [
+          { k: 'Power Envelope', v: '25 W', wide: false },
+          { k: 'Thermal Output', v: '80 mm', wide: false },
+          { k: 'Hardware Enclosure Spec', v: '194 × 272 mm', wide: true }
+        ],
+        xray: true, cam: false, slip: true, rot: 'rotateX(-10deg) rotateY(-32deg)',
+        screen: `
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>X-RAY HARDWARE SPEC</span><span class="lcd-listen-pill">DP→HDMI</span></div>
+          <div class="lcd-hl"><h2>80mm सहायता पर्ची तैयार</h2><p>लीगल एड फ़ेलो से पहले पूरी जानकारी</p></div>
+          <div class="lcd-foot">Jetson Orin Nano · Waveshare 7"</div>`
+      }
+    ];
+
+    let activeStickyIdx = 0;
+    let stickyManualLockY = null;
+    function setStickyStage(idx, fromClick) {
+      activeStickyIdx = idx;
+      if (fromClick) stickyManualLockY = window.scrollY;
+      const vp = document.getElementById('sticky-viewport');
+      const dev = document.getElementById('sticky-device-3d');
+      const st = STAGES[idx];
+      vp.className = `sticky-viewport mode-${idx}`;
+      document.getElementById('st-title').textContent = st.title;
+      document.getElementById('st-sub').textContent = st.sub;
+      document.getElementById('st-bullets').innerHTML = st.bullets.map(b => `<li><span class="chk-icon">✓</span><span>${b}</span></li>`).join('');
+      document.getElementById('st-specs').innerHTML = st.specs.map(s => `<div class="spec-bento-card ${s.wide ? 'wide' : ''}"><span class="spec-bento-k">${s.k}</span><span class="spec-bento-v">${s.v}</span></div>`).join('');
+      document.getElementById('st-screen-content').innerHTML = st.screen;
+      dev.classList.toggle('xray', st.xray);
+      dev.style.transform = st.rot;
+      document.getElementById('st-cam-bezel').classList.toggle('cam-active', st.cam);
+      document.getElementById('st-slip').classList.toggle('out', st.slip);
+      document.querySelectorAll('.st-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
+      document.getElementById('sticky-progress-fill').style.height = `${((idx + 1) / STAGES.length) * 100}%`;
+    }
+    setStickyStage(0, false);
+
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 1020) return;
+      if (stickyManualLockY !== null) {
+        if (Math.abs(window.scrollY - stickyManualLockY) < 140) return;
+        stickyManualLockY = null;
+      }
+      const track = document.getElementById('architecture');
+      const rect = track.getBoundingClientRect();
+      const total = track.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const prog = Math.max(0, Math.min(1, -rect.top / total));
+      document.getElementById('sticky-progress-fill').style.height = `${Math.max(12, prog * 100)}%`;
+      const idx = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
+      if (idx !== activeStickyIdx) setStickyStage(idx, false);
+    }, { passive: true });
+
+    // Pillar Tabs (System Guarantees)
+    const PILLARS = [
+      {
+        lead: 'Citizens enter consultations armed with statutory facts, not raw distress.',
+        body: 'Before speaking to an 8–10/day-capped Legal Fellow, the kiosk translates complex entitlements into plain Hindi speech and a bilingual 80mm slip detailing exact rupee amounts, missing paperwork, and free 15100 helpline rights.',
+        img: './kiosk-web/assets/sq_rtps_counter.jpg'
+      },
+      {
+        lead: 'Privacy enforced by physical architecture—0 outbound telemetry bytes.',
+        body: 'With state portals failing TLS verification, Jan Sahayak never connects citizen intake audio or Aadhaar photos to cloud APIs. Optional document OCR extracts fields in volatile RAM and wipes images immediately.',
+        img: './kiosk-web/assets/sq_doc_cam.jpg'
+      },
+      {
+        lead: '67 of 149 benefits doubly reviewed by lawyers, with 0% invented rupee figures.',
+        body: 'Instead of letting generative models guess benefit amounts, speech intent locks deterministically to statutory eligibility logic in match.py—passing all 57 automated legal safety checks.',
+        img: './kiosk-web/assets/sq_safety_181.jpg'
+      },
+      {
+        lead: 'Front shell opens in 10 seconds so rural technicians can replace thermal paper or buttons fast.',
+        body: 'Built cleanly around standard COTS parts—Waveshare 7" Portrait IPS, Jetson Orin Nano 8GB DP→HDMI, 80mm OEM panel printer, and open CERN-OHL-P OpenSCAD CAD.',
+        img: './kiosk-web/assets/sq_awas_flood.jpg'
+      }
+    ];
+
+    function setPillar(idx) {
+      document.querySelectorAll('.v-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+      const p = PILLARS[idx];
+      document.getElementById('tp-lead').textContent = p.lead;
+      document.getElementById('tp-body').textContent = p.body;
+      document.getElementById('tp-img').src = p.img;
+    }
+    setPillar(0);
   </script>
 </body>
 </html>
