@@ -117,6 +117,15 @@
       align-items: center;
       gap: 2px;
       flex-wrap: wrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    nav.site-nav.scrolled .nav-links {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     .nav-link {
@@ -137,20 +146,13 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      padding: 6px 13px;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 14px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-2px);
-    }
-    nav.site-nav.scrolled .nav-cta {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
     }
     .nav-cta:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
 
@@ -175,12 +177,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 78px 44px 58px;
+      padding: 36px 44px 56px;
       color: #ffffff;
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; padding: 80px 20px 58px; }
+      .hero-slab { min-height: auto; padding: 78px 20px 58px; }
     }
 
     /* Animated Subtle Terracotta, Amber & Pine-Teal Studio Halo Glow Behind Kiosk */
@@ -248,7 +250,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 18px;
     }
 
     .hero-h1 {
@@ -263,12 +265,12 @@
     .hero-triad {
       position: relative;
       z-index: 20;
-      max-width: 1120px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
-      gap: 36px;
+      gap: 38px;
       align-items: center;
     }
 
@@ -318,8 +320,8 @@
     }
 
     .hero-orbit-vp {
-      width: 304px;
-      height: 404px;
+      width: 344px;
+      height: 466px;
       perspective: 1500px;
       display: flex;
       align-items: center;
@@ -331,10 +333,10 @@
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    .scale-hero { transform: scale(0.80); transform-style: preserve-3d; }
+    .scale-hero { transform: scale(0.92); transform-style: preserve-3d; }
     @media (max-width: 620px) {
-      .hero-orbit-vp { width: 270px; height: 368px; }
-      .scale-hero { transform: scale(0.72); }
+      .hero-orbit-vp { width: 288px; height: 392px; }
+      .scale-hero { transform: scale(0.78); }
     }
 
     .hero-bottom-dock {
@@ -343,7 +345,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 24px;
+      margin-top: 20px;
     }
 
     .hero-cta-primary {
@@ -1974,7 +1976,7 @@
       function getSlotAnchor() {
         const slabRect = heroSlab.getBoundingClientRect();
         const cRect = slotCenterEl.getBoundingClientRect();
-        const kScale = viewW <= 620 ? 0.72 : 0.80;
+        const kScale = viewW <= 620 ? 0.78 : 0.92;
         const radY = hry * Math.PI / 180;
         const cosY = Math.cos(radY);
         const sinY = Math.sin(radY);
