@@ -201,7 +201,7 @@
       font-weight: 900;
       letter-spacing: -0.045em;
       line-height: 0.84;
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.085);
       user-select: none;
       pointer-events: none;
       z-index: 4;
@@ -215,14 +215,14 @@
       width: 100%;
       margin: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 470px);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 515px);
+      gap: 20px;
       align-items: center;
     }
 
     @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-      .hero-watermark { font-size: 62px; opacity: 0.14; bottom: 8px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-watermark { font-size: 62px; opacity: 0.08; bottom: 8px; }
     }
 
     .hero-copy { max-width: 560px; padding-bottom: 64px; }
@@ -284,8 +284,8 @@
 
     .hero-orbit-vp {
       width: 100%;
-      height: 465px;
-      perspective: 1450px;
+      height: 515px;
+      perspective: 1500px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -296,38 +296,42 @@
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    .scale-hero { transform: scale(0.84); transform-style: preserve-3d; }
+    .scale-hero { transform: scale(0.95); transform-style: preserve-3d; }
 
     .hero-float-controls {
-      margin-top: -6px;
+      margin-top: 6px;
       display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 4px;
-      padding: 5px 6px;
+      gap: 2px;
+      padding: 3px 6px;
       border-radius: 999px;
-      background: rgba(24, 25, 28, 0.84);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.48);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .hero-float-controls:hover {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .hc-btn {
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.76);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.14s ease;
     }
-    .hc-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
-    .hc-btn.active { background: #ffffff; color: #141414; }
-    .hc-btn.xray.active { background: #0d9488; color: #fff; }
-    .hc-btn.slip.active { background: var(--terracotta); color: #fff; }
+    .hc-btn:hover { color: rgba(255, 255, 255, 0.92); }
+    .hc-btn.active { background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: 600; }
+    .hc-btn.xray.active { background: rgba(13, 148, 136, 0.28); color: #99f6e4; }
+    .hc-btn.slip.active { background: rgba(200, 122, 91, 0.26); color: #fed7aa; }
 
     /* ============================================================
        SHARED 3D STEPPED KIOSK GEOMETRY (USED IN HERO + STICKY SHOWCASE)
@@ -676,16 +680,19 @@
       max-width: 1140px;
       width: 100%;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 20px;
       z-index: 15;
     }
 
+    @media (max-width: 860px) {
+      .sticky-top-bar { grid-template-columns: 1fr; gap: 12px; }
+    }
+
     .sticky-heading h2 {
-      font-size: clamp(24px, 2.8vw, 36px);
+      font-size: clamp(23px, 2.6vw, 34px);
       font-weight: 600;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -699,6 +706,9 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       padding: 4px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      justify-self: end;
     }
     .st-pill {
       border: none;
@@ -922,15 +932,15 @@
     .tp-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* ============================================================
-       SECTION 6: 3-COL HAIRLINE OPEN DELIVERABLES CARDS
+       SECTION 6: 2-COL HAIRLINE SHOWCASE DELIVERABLES
        ============================================================ */
-    .cards-3col {
+    .cards-2col {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
     }
-    @media (max-width: 900px) {
-      .cards-3col { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .cards-2col { grid-template-columns: 1fr; }
     }
 
     .art-card {
@@ -1075,11 +1085,9 @@
       <a class="nav-link active" href="./">Overview</a>
       <a class="nav-link" href="./kiosk-web/">Kiosk Demo</a>
       <a class="nav-link" href="./hardware/">3D Hardware</a>
-      <a class="nav-link" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>CAD (.scad)</a>
     </div>
 
     <div class="nav-actions">
-      <span class="nav-status"><span class="nav-status-dot"></span>0 Bytes Cloud</span>
       <a class="nav-cta" href="./kiosk-web/">Launch Kiosk →</a>
     </div>
   </nav>
@@ -1475,7 +1483,7 @@
             <button class="v-tab active" onclick="setPillar(0)"><span class="arr">→</span>Pre-Consultation Agency</button>
             <button class="v-tab" onclick="setPillar(1)"><span class="arr">→</span>Zero-Cloud Privacy</button>
             <button class="v-tab" onclick="setPillar(2)"><span class="arr">→</span>Deterministic Rule Lock</button>
-            <button class="v-tab" onclick="setPillar(3)"><span class="arr">→</span>Field-Repairable CAD</button>
+            <button class="v-tab" onclick="setPillar(3)"><span class="arr">→</span>Field-Serviceable Shell</button>
           </div>
         </div>
 
@@ -1491,14 +1499,14 @@
       </div>
     </section>
 
-    <!-- SECTION 6: 3-COLUMN OPEN ARTIFACTS SHOWCASE -->
+    <!-- SECTION 6: 2-COLUMN SHOWCASE MODULES -->
     <section class="white-band">
       <div class="asym-header">
-        <div class="asym-side-note">MIT · CERN-OHL-P-2.0 · CC-BY-4.0</div>
-        <h2 class="asym-h2">Open artifacts built for civic technologists and legal-aid clinics to test, inspect, and replicate.</h2>
+        <div class="asym-side-note">Live Interactive Demos</div>
+        <h2 class="asym-h2">Explore the citizen software interface and the stepped 3D hardware studio directly.</h2>
       </div>
 
-      <div class="cards-3col">
+      <div class="cards-2col">
         <a class="art-card" href="./kiosk-web/">
           <div>
             <div class="art-thumb">
@@ -1528,28 +1536,6 @@
           </div>
           <span style="font-size:13px;font-weight:600;color:#141414;">Inspect 3D BOM Studio →</span>
         </a>
-
-        <a class="art-card" href="./hardware/jan_sahayak_7inch_enclosure.scad" download>
-          <div>
-            <div class="art-thumb">
-              <svg width="160" height="120" viewBox="0 0 180 140" fill="none" stroke="#141414" stroke-width="1.35" stroke-linejoin="round">
-                <path d="M98 16 L150 4 L164 16 L164 102 L150 112 L98 124 Z" fill="#ebe7df"/>
-                <rect x="108" y="28" width="32" height="38" rx="4" fill="#fff" stroke="#0f766e"/>
-                <path d="M84 34 L106 26 M84 114 L106 106" stroke="#c87a5b" stroke-dasharray="3 3"/>
-                <path d="M22 28 L82 14 L88 18 L88 126 L82 130 L22 142 Z" fill="#fff"/>
-                <rect x="29" y="38" width="46" height="62" rx="3" transform="skewY(-13)" fill="#faf9f6"/>
-                <circle cx="74" cy="116" r="5.5" fill="#c87a5b" stroke="#823e26"/>
-              </svg>
-            </div>
-            <div class="art-meta" style="margin-top:12px;">
-              <span class="art-badge">OpenSCAD (.scad)</span>
-              <span>CERN-OHL-P-2.0</span>
-            </div>
-            <h3>Parametric 3D-Printable Shell Blueprint</h3>
-            <p>Two-part split chassis CAD ready for 3D printing, thermal exhaust venting, and 10-second field servicing.</p>
-          </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;">Download .SCAD CAD ↓</span>
-        </a>
       </div>
     </section>
 
@@ -1573,7 +1559,7 @@
             <span>→</span>
           </a>
           <a class="f-action-row" href="./hardware/">
-            <span>Explore 3D Hardware BOM &amp; CAD</span>
+            <span>Explore 3D Hardware BOM Studio</span>
             <span>→</span>
           </a>
         </div>
@@ -1690,7 +1676,7 @@
           <div class="lcd-foot">पर्ची प्रिंट तैयार हो रही है</div>`
       },
       {
-        title: '03 · 80mm Checklist & Stepped CAD Hardware',
+        title: '03 · 80mm Checklist & X-Ray Spec',
         sub: 'Engineered around Jetson Orin Nano, Waveshare 7" IPS, and 80mm thermal output.',
         bullets: [
           '194 × 272 mm warm ABS front fascia with 66 mm stepped Jetson/printer pod',
@@ -1768,8 +1754,8 @@
       },
       {
         lead: 'Front shell opens in 10 seconds so rural technicians can replace thermal paper or buttons fast.',
-        body: 'Built cleanly around standard COTS parts—Waveshare 7" Portrait IPS, Jetson Orin Nano 8GB DP→HDMI, 80mm OEM panel printer, and open CERN-OHL-P OpenSCAD CAD.',
-        img: './kiosk-web/assets/sq_awas_flood.jpg'
+        body: 'Built cleanly around standard COTS parts—Waveshare 7" Portrait IPS, Jetson Orin Nano 8GB DP→HDMI, 80mm OEM panel printer, and a snap-on matte off-white enclosure.',
+        img: './kiosk-web/assets/sq_hardware_wall.jpg'
       }
     ];
 
