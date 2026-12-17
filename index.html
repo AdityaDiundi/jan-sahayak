@@ -176,13 +176,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 36px 44px 56px;
+      justify-content: center;
+      padding: 56px 44px 66px;
       color: #ffffff;
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; padding: 78px 20px 58px; }
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 82px 20px 62px; }
     }
 
     /* Animated Subtle Terracotta, Amber & Pine-Teal Studio Halo Glow Behind Kiosk */
@@ -192,7 +192,7 @@
       left: 50%;
       width: 680px;
       height: 520px;
-      transform: translate(-50%, -44%);
+      transform: translate(-50%, -49%);
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
@@ -204,9 +204,9 @@
       animation: heroAuraDrift 8s ease-in-out infinite alternate;
     }
     @keyframes heroAuraDrift {
-      0% { transform: translate(-50%, -44%) scale(0.95); opacity: 0.88; filter: blur(30px) hue-rotate(-6deg); }
-      50% { transform: translate(-48%, -46%) scale(1.07); opacity: 1.0; filter: blur(34px) hue-rotate(8deg); }
-      100% { transform: translate(-52%, -42%) scale(0.98); opacity: 0.92; filter: blur(28px) hue-rotate(-4deg); }
+      0% { transform: translate(-50%, -48%) scale(0.95); opacity: 0.88; filter: blur(30px) hue-rotate(-6deg); }
+      50% { transform: translate(-48%, -50%) scale(1.07); opacity: 1.0; filter: blur(34px) hue-rotate(8deg); }
+      100% { transform: translate(-52%, -46%) scale(0.98); opacity: 0.92; filter: blur(28px) hue-rotate(-4deg); }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-aura { animation: none !important; }
@@ -345,7 +345,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .hero-cta-primary {
@@ -1990,7 +1990,7 @@
 
         const rv = new THREE.Vector3(cosY, 0, sinY).normalize();
         const outDir = new THREE.Vector3(sinY, 0, cosY).normalize();
-        const halfW = 64 * kScale;
+        const halfW = 39 * kScale;
 
         return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, slabRect };
       }
@@ -2003,7 +2003,7 @@
         const rightX = Math.min(502, viewW * 0.41);
         let x;
         if (d <= 0.44) {
-          const tx = smoothstep(0.05, 1.0, d / 0.44);
+          const tx = smoothstep(0.11, 1.0, d / 0.44);
           x = slotPos.x + leftX * Math.pow(tx, 0.88);
         } else if (d <= 0.53) {
           const t = (d - 0.44) / 0.09;
@@ -2013,17 +2013,19 @@
           x = slotPos.x + leftX + (rightX - leftX) * smoothstep(0.0, 1.0, t);
         }
 
-        // Smooth waterfall drop out of slot past CTA into sculpted left swirls & asymmetric right arch-trough-taper
-        const exitT = Math.min(1, d / 0.14);
-        const yFloor = Math.max(floorCeilingY, -viewH * 0.35);
+        // Clean vertical slot drop clearing speaker & terracotta PTT before sweeping outside kiosk bounds
+        const dxK = x - slotPos.x;
+        const clearKiosk = Math.pow(1 - Math.exp(-(dxK * dxK) / (230 * 230)), 1.4);
+        const exitT = Math.min(1, d / 0.11);
+        const yFloor = Math.max(floorCeilingY, -viewH * 0.362);
         const dropAmp = slotPos.y - yFloor;
-        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.1));
-        const swellL1 = (viewH < 640 ? 34 : 44) * Math.exp(-Math.pow((d - 0.28) / 0.08, 2));
-        const swellL2 = -20 * Math.exp(-Math.pow((d - 0.42) / 0.07, 2));
-        const dipBack = -10 * Math.exp(-Math.pow((d - 0.62) / 0.11, 2));
-        const swellR1 = (viewH < 640 ? 40 : 52) * Math.exp(-Math.pow((d - 0.84) / 0.08, 2));
-        const dipR2   = -14 * Math.exp(-Math.pow((d - 0.94) / 0.05, 2));
-        const swellR3 = 20 * Math.exp(-Math.pow((d - 0.99) / 0.04, 2));
+        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.35));
+        const swellL1 = (viewH < 640 ? 32 : 42) * clearKiosk * Math.exp(-Math.pow((d - 0.31) / 0.08, 2));
+        const swellL2 = -6 * Math.exp(-Math.pow((d - 0.43) / 0.07, 2));
+        const dipBack = -3 * Math.exp(-Math.pow((d - 0.62) / 0.11, 2));
+        const swellR1 = (viewH < 640 ? 36 : 48) * clearKiosk * Math.exp(-Math.pow((d - 0.86) / 0.08, 2));
+        const dipR2   = -5 * Math.exp(-Math.pow((d - 0.94) / 0.05, 2));
+        const swellR3 = 18 * clearKiosk * Math.exp(-Math.pow((d - 0.99) / 0.04, 2));
         const y = yDrop + swellL1 + swellL2 + dipBack + swellR1 + dipR2 + swellR3;
 
         const zBase = slotPos.z + 26 * Math.exp(-Math.pow((d - 0.09) / 0.08, 2));
@@ -2104,8 +2106,8 @@
         const anchor = getSlotAnchor();
         const wmRect = watermarkEl.getBoundingClientRect();
         const slabRect = anchor.slabRect;
-        // Ceiling kept cleanly above flush-bottom JAN SAHAYAK (+32px headroom)
-        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 32;
+        // Ceiling kept cleanly above flush-bottom JAN SAHAYAK (+24px above wm top for centered 70px ribbon)
+        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 24;
         const tFlow = nowMs * 0.0014;
 
         for (let j = 0; j <= SEG_V; j++) {
