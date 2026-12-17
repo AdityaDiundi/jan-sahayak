@@ -62,14 +62,14 @@
        ============================================================ */
     nav.site-nav {
       position: fixed;
-      top: 24px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 64px);
       max-width: 1180px;
       z-index: 200;
-      padding: 10px 18px;
-      border-radius: 16px;
+      padding: 8px 18px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -80,26 +80,26 @@
     }
 
     nav.site-nav.scrolled {
-      top: 14px;
-      background: rgba(24, 25, 28, 0.9);
+      top: 12px;
+      background: rgba(18, 18, 20, 0.86);
       backdrop-filter: blur(18px);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.38);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: #ffffff;
       flex-shrink: 0;
     }
 
     .nav-logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.95);
       padding: 3px;
       display: flex;
@@ -109,229 +109,235 @@
     }
 
     .nav-logo-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .nav-brand-text { display: flex; flex-direction: column; }
-    .nav-brand-text strong { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
-    .nav-brand-text span { font-size: 10.5px; color: rgba(255, 255, 255, 0.65); line-height: 1.2; }
+    .nav-brand-text { display: flex; align-items: center; }
+    .nav-brand-text strong { font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-wrap: wrap;
     }
 
     .nav-link {
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
-      padding: 6px 12px;
+      color: rgba(255, 255, 255, 0.66);
+      padding: 5px 11px;
       border-radius: 999px;
       transition: all 0.14s ease;
     }
-    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.1); }
-    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.16); font-weight: 600; }
+    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.12); font-weight: 600; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    .nav-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-    .nav-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+    .nav-actions { display: flex; align-items: center; justify-content: flex-end; min-width: 112px; flex-shrink: 0; }
 
     .nav-cta {
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 13px;
       border-radius: 999px;
-      transition: all 0.14s ease;
+      transition: all 0.2s ease;
       white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-2px);
+    }
+    nav.site-nav.scrolled .nav-cta {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
     .nav-cta:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
 
     @media (max-width: 960px) {
-      nav.site-nav { width: calc(100% - 28px); padding: 9px 14px; }
-      .nav-status, .nav-brand-text span { display: none; }
+      nav.site-nav { width: calc(100% - 28px); padding: 8px 14px; }
+      .nav-actions { min-width: auto; }
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
     }
 
     /* ============================================================
-       SECTION 1: INSET ROUNDED CHARCOAL HERO + GIANT BACKDROP TYPE + LIVE 3D KIOSK
+       SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + FLOWING WAVE
        ============================================================ */
     .hero-slab {
       position: relative;
       min-height: calc(100vh - 28px);
       border-radius: var(--radius-macro);
       background:
-        radial-gradient(circle at 74% 48%, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 48%),
-        linear-gradient(155deg, #242629 0%, #191a1c 58%, #131416 100%);
-      overflow: hidden;
+        radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.025) 28%, rgba(18, 18, 20, 0) 56%),
+        #121214;
+      overflow: clip;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 108px 52px 36px;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 86px 44px 72px;
       color: #ffffff;
     }
 
-    @media (max-width: 960px) {
-      .hero-slab { min-height: auto; padding: 96px 24px 36px; }
+    @media (max-width: 900px) {
+      .hero-slab { min-height: auto; padding: 84px 20px 64px; }
     }
 
-    /* Monumental Watermark Behind Overlapping 3D Kiosk */
+    /* Restrained Architectural Wordmark Tucked Cleanly Under the Ribbon Stage */
     .hero-watermark {
       position: absolute;
-      left: 36px;
-      right: 24px;
-      bottom: -14px;
-      font-size: clamp(64px, 12vw, 174px);
-      font-weight: 900;
-      letter-spacing: -0.045em;
-      line-height: 0.84;
-      color: rgba(255, 255, 255, 0.085);
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      text-align: center;
+      font-size: clamp(30px, 5vw, 68px);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.09);
       user-select: none;
       pointer-events: none;
       z-index: 4;
       white-space: nowrap;
     }
 
-    .hero-grid {
-      position: relative;
-      z-index: 20;
-      max-width: 1180px;
+    .hero-webgl-canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      margin: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(360px, 515px);
-      gap: 20px;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+      z-index: 26;
+    }
+
+    .hero-top-crown {
+      position: relative;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      .hero-watermark { font-size: 62px; opacity: 0.08; bottom: 8px; }
-    }
-
-    .hero-copy { max-width: 560px; padding-bottom: 64px; }
-
-    @media (max-width: 960px) {
-      .hero-copy { padding-bottom: 0; }
+      text-align: center;
+      margin-bottom: 14px;
     }
 
     .hero-h1 {
-      font-size: clamp(36px, 4.4vw, 56px);
+      font-size: clamp(34px, 3.9vw, 50px);
       font-weight: 600;
-      line-height: 1.07;
-      letter-spacing: -0.03em;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
       color: #ffffff;
-      margin-bottom: 24px;
+      margin: 0;
     }
 
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
+    .hero-triad {
+      position: relative;
+      z-index: 20;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
+      gap: 36px;
       align-items: center;
-      gap: 14px;
     }
 
-    .pill-outline-hero {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
+    .hero-wing {
+      max-width: 300px;
+      text-align: left;
+    }
+    .hero-wing.left { justify-self: end; padding-right: 10px; }
+    .hero-wing.right { justify-self: start; padding-left: 10px; }
+    .hero-wing h2 {
+      font-size: clamp(22px, 2.3vw, 32px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-radius: 999px;
-      padding: 12px 22px;
-      transition: all 0.16s ease;
+      margin-bottom: 5px;
     }
-    .pill-outline-hero:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
-
-    .hero-text-link {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.7);
-      padding: 8px 10px;
-      transition: color 0.14s ease;
+    .hero-wing p {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.56);
+      font-weight: 400;
+      white-space: nowrap;
     }
-    .hero-text-link:hover { color: #ffffff; }
+    @media (max-width: 1080px) {
+      .hero-wing p { white-space: normal; }
+    }
 
-    /* Free-Floating Borderless 3D Kiosk in Hero Foreground (Overlaps Giant Wordmark) */
+    @media (max-width: 900px) {
+      .hero-triad {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 20px;
+      }
+      .hero-stage { grid-column: 1 / -1; grid-row: 1; }
+      .hero-wing.left { justify-self: center; text-align: center; padding-right: 0; }
+      .hero-wing.right { justify-self: center; text-align: center; padding-left: 0; }
+      .hero-watermark { font-size: 30px; bottom: 12px; letter-spacing: 0.14em; }
+    }
+
+    /* Centered 3D Kiosk Stage (Locked to Slight Smooth Left/Right Pan Only) */
     .hero-stage {
       position: relative;
-      z-index: 30;
+      z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
     .hero-orbit-vp {
-      width: 100%;
-      height: 515px;
+      width: 310px;
+      height: 416px;
       perspective: 1500px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: grab;
       user-select: none;
-      touch-action: none;
+      touch-action: pan-y;
       position: relative;
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    .scale-hero { transform: scale(0.95); transform-style: preserve-3d; }
+    .scale-hero { transform: scale(0.82); transform-style: preserve-3d; }
+    @media (max-width: 620px) {
+      .hero-orbit-vp { width: 276px; height: 378px; }
+      .scale-hero { transform: scale(0.74); }
+    }
 
-    .hero-float-controls {
-      margin-top: 6px;
+    .hero-bottom-dock {
+      position: relative;
+      z-index: 44;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .hero-cta-primary {
       display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2px;
-      padding: 3px 6px;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #121214;
+      background: #ffffff;
+      border: 1px solid #ffffff;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      opacity: 0.72;
-      transition: opacity 0.2s ease, border-color 0.2s ease;
+      padding: 11px 24px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, box-shadow 0.16s ease;
     }
-    .hero-float-controls:hover {
-      opacity: 1;
-      border-color: rgba(255, 255, 255, 0.22);
+    .hero-cta-primary:hover {
+      background: #f4f3ef;
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8);
     }
-
-    .hc-btn {
-      border: none;
-      background: transparent;
-      color: rgba(255, 255, 255, 0.56);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.14s ease;
-    }
-    .hc-btn:hover { color: rgba(255, 255, 255, 0.92); }
-    .hc-btn.active { background: rgba(255, 255, 255, 0.12); color: #ffffff; font-weight: 600; }
-    .hc-btn.xray.active { background: rgba(13, 148, 136, 0.28); color: #99f6e4; }
-    .hc-btn.slip.active { background: rgba(200, 122, 91, 0.26); color: #fed7aa; }
 
     /* ============================================================
        SHARED 3D STEPPED KIOSK GEOMETRY (USED IN HERO + STICKY SHOWCASE)
@@ -432,7 +438,14 @@
       box-shadow: inset 0 1.5px 2px rgba(45,40,34,0.18), 0 1px 0 rgba(255,255,255,0.78);
       transform-style: preserve-3d;
     }
-    .printer-slot-dark { width: 100%; height: 4.5px; border-radius: 3px; background: #141414; }
+    .printer-slot-dark { width: 100%; height: 4.5px; border-radius: 3px; background: #141414; position: relative; transform-style: preserve-3d; }
+    .slot-anchor {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+      opacity: 0;
+    }
 
     .slip-3d {
       position: absolute; top: 7px; left: 50%; width: 146px; padding: 8px 10px 10px; border-radius: 0 0 8px 8px;
@@ -449,12 +462,54 @@
     }
 
     .ptt-dish-collar { position: relative; width: 52px; height: 52px; border-radius: 50%; padding: 3px; background: #dbd5c9; box-shadow: inset 0 1.5px 3px rgba(38,34,28,0.2), 0 1px 0 rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; }
-    .ptt-dish-collar::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #0f766e; box-shadow: 0 0 4px rgba(15,118,110,0.55); }
+    .ptt-dish-collar::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #0f766e; box-shadow: 0 0 4px rgba(15,118,110,0.55); transition: background 0.2s ease, box-shadow 0.2s ease; }
     .ptt-dish {
       width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(130,62,38,0.35);
       background: radial-gradient(circle at 42% 35%, #d48667 0%, #c47353 62%, #b06041 100%);
       box-shadow: 0 3px 7px -1px rgba(45,32,24,0.24), inset 0 1.5px 2px rgba(255,234,224,0.34), inset 0 -2px 4px rgba(118,52,28,0.28);
       display: flex; align-items: center; justify-content: center; color: #faf8f4;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    #hero-ptt-btn { cursor: pointer; pointer-events: auto; }
+    #hero-ptt-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(200, 122, 91, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      animation: pttInvite 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    #hero-ptt-btn.printing::after,
+    #hero-ptt-btn:hover::after {
+      animation: none;
+      opacity: 0.9;
+      inset: -5px;
+      border-color: #c87a5b;
+    }
+    #hero-ptt-btn.printing::before {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    #hero-ptt-btn:hover .ptt-dish {
+      filter: brightness(1.06);
+      transform: translateY(-0.5px);
+      box-shadow: 0 5px 12px -1px rgba(200, 122, 91, 0.45), inset 0 1.5px 2px rgba(255,234,224,0.45), inset 0 -2px 4px rgba(118,52,28,0.3);
+    }
+    #hero-ptt-btn:active .ptt-dish,
+    #hero-ptt-btn.pressed .ptt-dish {
+      transform: scale(0.94);
+      box-shadow: inset 0 3px 6px rgba(84, 34, 16, 0.45);
+    }
+    @keyframes pttInvite {
+      0% { transform: scale(0.94); opacity: 0.65; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hero-ptt-btn::after { animation: none !important; opacity: 0 !important; }
     }
 
     .face-pod-back {
@@ -1077,7 +1132,6 @@
       <div class="nav-logo-badge"><img src="./assets/logo.png" alt="Jan Sahayak shield logo" /></div>
       <div class="nav-brand-text">
         <strong>Jan Sahayak</strong>
-        <span>Sovereign Offline Legal-Aid</span>
       </div>
     </a>
 
@@ -1093,26 +1147,25 @@
   </nav>
 
   <div class="outer-frame">
-    <!-- SECTION 1: ROUNDED CHARCOAL HERO + GIANT WATERMARK + FLOATING 3D KIOSK -->
-    <section class="hero-slab">
-      <div class="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
+    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + FLOWING WAVE -->
+    <section class="hero-slab" id="hero-slab">
+      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
+      <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-h1">Informed legal aid.<br/>Zero internet, zero cloud.</h1>
-          <div class="hero-cta-row">
-            <a class="pill-outline-hero" href="#architecture">
-              <span>Explore architecture</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a class="hero-text-link" href="./kiosk-web/">Try Interactive Kiosk →</a>
-          </div>
+      <header class="hero-top-crown">
+        <h1 class="hero-h1">Informed legal aid.</h1>
+      </header>
+
+      <div class="hero-triad">
+        <div class="hero-wing left">
+          <h2>No internet.</h2>
+          <p>100% offline edge compute · Jetson Orin Nano</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
           <div class="hero-orbit-vp" id="hero-orbit">
             <div class="scale-hero">
-              <div class="device-3d" id="hero-device-3d">
+              <div class="device-3d" id="hero-device-3d" style="transform: rotateX(0deg) rotateY(0deg);">
                 <div class="front-slice" style="transform: translateZ(56px);"></div>
                 <div class="front-slice" style="transform: translateZ(48px);"></div>
                 <div class="front-slice" style="transform: translateZ(40px);"></div>
@@ -1161,13 +1214,13 @@
 
                 <div class="face-front">
                   <div class="cam-brow">
-                    <div class="arducam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
+                    <div class="arducam-bezel" id="hero-cam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
                   </div>
                   <div class="lcd-bezel-tight">
                     <div class="lcd-active">
                       <div class="lcd-top">
                         <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · कुछ सेव नहीं</span>
-                        <span class="lcd-listen-pill">सुनें</span>
+                        <span class="lcd-listen-pill" id="hero-lcd-pill">सुनें</span>
                       </div>
                       <div class="lcd-hl">
                         <h2>अपनी बात बोलकर कहें</h2>
@@ -1179,7 +1232,7 @@
                         <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span style="color:#a8a29e;">›</span></div>
                         <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span style="color:#a8a29e;">›</span></div>
                       </div>
-                      <div class="lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
+                      <div class="lcd-foot" id="hero-lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
                     </div>
                   </div>
                   <div class="lower-chin">
@@ -1192,16 +1245,19 @@
                     </div>
                     <div class="printer-module-face">
                       <span class="wordmark-mini">JAN SAHAYAK</span>
-                      <div class="printer-chamfer-bezel" onclick="toggleHeroSlip()" title="Toggle 80mm thermal slip">
-                        <div class="printer-slot-dark"></div>
-                        <div id="hero-slip-3d" class="slip-3d out">
+                      <div class="printer-chamfer-bezel" id="hero-printer-bezel" onclick="triggerHeroReceiptWave()" title="Click to retrieve or restart 80mm wave">
+                        <div class="printer-slot-dark" id="hero-printer-slot">
+                          <span id="slot-anchor-center" class="slot-anchor" style="left:50%;top:50%;"></span>
+                          <span id="slot-anchor-right" class="slot-anchor" style="left:100%;top:50%;"></span>
+                        </div>
+                        <div id="hero-slip-3d" class="slip-3d">
                           <div style="text-align:center;font-weight:800;border-bottom:1px dashed #d4d4d8;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र · 80mm पर्ची</div>
                           <div style="display:flex;justify-content:space-between;font-weight:700;"><span>मुफ़्त लीगल एड (15100)</span><span>₹0</span></div>
                           <div style="font-size:7.3px;color:#52525b;">मज़दूरी दावा · आधार + हाज़िरी पर्ची</div>
                         </div>
                       </div>
                     </div>
-                    <div class="ptt-dish-collar">
+                    <div class="ptt-dish-collar" id="hero-ptt-btn" role="button" tabindex="0" aria-label="Press button to retrieve slip or restart wave animation" title="Retrieve slip or restart wave">
                       <div class="ptt-dish">
                         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v4M8 21h8"/>
@@ -1230,16 +1286,19 @@
               </div>
             </div>
           </div>
-
-          <div class="hero-float-controls">
-            <button class="hc-btn active" onclick="heroPreset('hero', this)">3/4</button>
-            <button class="hc-btn" onclick="heroPreset('front', this)">Front</button>
-            <button class="hc-btn" onclick="heroPreset('side', this)">Side</button>
-            <button class="hc-btn" onclick="heroPreset('back', this)">Back</button>
-            <button class="hc-btn xray" id="hero-xray-btn" onclick="toggleHeroXray()">X-Ray</button>
-            <button class="hc-btn slip active" id="hero-slip-btn" onclick="toggleHeroSlip()">80mm Slip</button>
-          </div>
         </div>
+
+        <div class="hero-wing right">
+          <h2>No cloud.</h2>
+          <p>Zero tracking · Local RAM-only compliance</p>
+        </div>
+      </div>
+
+      <div class="hero-bottom-dock">
+        <a class="hero-cta-primary" href="./kiosk-web/">
+          <span>Launch Kiosk</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
@@ -1576,50 +1635,575 @@
     </footer>
   </div>
 
+  <script src="./assets/three.min.js"></script>
   <script>
-    // Sticky Navbar Dark Pill Transition
+    // Minimal Sticky Navbar Transition (reveals subtle Launch Kiosk action on scroll)
     const navEl = document.getElementById('main-nav');
     window.addEventListener('scroll', () => {
       navEl.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
 
-    // Hero Interactive 3D Orbit + Presets
+    // Hero Interactive Kiosk: Locked to Gentle Horizontal Left/Right Pan + Tactile Retrieve / Restart Wave
+    const heroSlab = document.getElementById('hero-slab');
     const heroDev = document.getElementById('hero-device-3d');
     const heroVp = document.getElementById('hero-orbit');
-    let hrx = -6, hry = -24, hDrag = false, hlx = 0, hly = 0;
+    const heroPttBtn = document.getElementById('hero-ptt-btn');
+    const heroLcdPill = document.getElementById('hero-lcd-pill');
+    const heroLcdFoot = document.getElementById('hero-lcd-foot');
+
+    let hry = 0, hDrag = false, hlx = 0;
 
     function applyHeroRot(instant) {
       heroDev.classList.toggle('dragging', !!instant);
-      heroDev.style.transform = `rotateX(${hrx}deg) rotateY(${hry}deg)`;
+      heroDev.style.transform = `rotateX(0deg) rotateY(${hry}deg)`;
     }
-    function heroPreset(p, btn) {
-      document.querySelectorAll('.hc-btn:not(.xray):not(.slip)').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (p === 'hero') { hrx = -6; hry = -24; }
-      else if (p === 'front') { hrx = 0; hry = 0; }
-      else if (p === 'side') { hrx = 0; hry = -84; }
-      else if (p === 'back') { hrx = 8; hry = 180; }
-      applyHeroRot(false);
-    }
-    function toggleHeroXray() {
-      const on = heroDev.classList.toggle('xray');
-      document.getElementById('hero-xray-btn').classList.toggle('active', on);
-    }
-    function toggleHeroSlip() {
-      const on = document.getElementById('hero-slip-3d').classList.toggle('out');
-      document.getElementById('hero-slip-btn').classList.toggle('active', on);
-    }
-    heroVp.addEventListener('pointerdown', (e) => { hDrag = true; hlx = e.clientX; hly = e.clientY; heroVp.setPointerCapture(e.pointerId); });
+
+    heroVp.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#hero-ptt-btn, #hero-printer-bezel')) return;
+      hDrag = true;
+      hlx = e.clientX;
+      heroVp.setPointerCapture(e.pointerId);
+    });
     heroVp.addEventListener('pointermove', (e) => {
       if (!hDrag) return;
-      hry += (e.clientX - hlx) * 0.55;
-      hrx -= (e.clientY - hly) * 0.45;
-      hrx = Math.max(-80, Math.min(80, hrx));
-      hlx = e.clientX; hly = e.clientY;
+      hry = Math.max(-18, Math.min(18, hry + (e.clientX - hlx) * 0.25));
+      hlx = e.clientX;
       applyHeroRot(true);
     });
     heroVp.addEventListener('pointerup', () => { hDrag = false; });
     heroVp.addEventListener('pointercancel', () => { hDrag = false; });
+
+    function triggerHeroReceiptWave() {
+      if (heroPttBtn) {
+        heroPttBtn.classList.add('pressed');
+        setTimeout(() => heroPttBtn.classList.remove('pressed'), 180);
+      }
+      if (receiptEngine && receiptEngine.ready) {
+        receiptEngine.trigger();
+      } else {
+        document.getElementById('hero-slip-3d').classList.toggle('out');
+      }
+    }
+
+    if (heroPttBtn) {
+      heroPttBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerHeroReceiptWave();
+      });
+      heroPttBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerHeroReceiptWave();
+        }
+      });
+    }
+
+    // Motion-Graphics 3D Thermal Receipt Ribbon (Smooth Flowing Above-Wordmark Wave + Tactile Retrieve / Restart)
+    const receiptEngine = (() => {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const canvas = document.getElementById('hero-webgl-front');
+      const slotCenterEl = document.getElementById('slot-anchor-center');
+      const watermarkEl = document.getElementById('hero-watermark');
+
+      if (!window.THREE || !canvas || !slotCenterEl || !watermarkEl) {
+        return { ready: false, trigger: () => {} };
+      }
+
+      let renderer, scene, camera, mesh, geo, mat;
+      const SEG_U = 14;
+      const SEG_V = 150;
+      const ONE_CARD_LEN = 180;
+      const FULL_TEX_LEN = ONE_CARD_LEN * 2;
+      const FOV_DEG = 38;
+
+      const state = {
+        mode: 'eject', // 'eject' | 'flowing' | 'retrieving' | 'retracted'
+        stageStart: 0,
+        flowStart: 0,
+        rafId: 0,
+        ready: false
+      };
+
+      function cubicEaseOutExpo(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        return 1 - Math.pow(1 - t, 3.2);
+      }
+
+      function cubicEaseInOut(t) {
+        if (t <= 0) return 0;
+        if (t >= 1) return 1;
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function smoothstep(e0, e1, x) {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function buildThermalReceiptTexture() {
+        const cw = 512, ch = 1024;
+        const c = document.createElement('canvas');
+        c.width = cw;
+        c.height = ch;
+        const ctx = c.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, cw, ch);
+        grad.addColorStop(0, '#f7f4ec');
+        grad.addColorStop(0.5, '#fcfbf7');
+        grad.addColorStop(1, '#f1ede3');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, cw, ch);
+
+        ctx.fillStyle = 'rgba(20, 20, 20, 0.022)';
+        for (let y = 0; y < ch; y += 6) {
+          if ((y / 6) % 3 === 0) ctx.fillRect(0, y, cw, 1);
+        }
+
+        function drawDashLine(y) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.28)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 6]);
+          ctx.beginPath();
+          ctx.moveTo(28, y);
+          ctx.lineTo(cw - 28, y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawCheckRow(y, title, amount, sub) {
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(30, y - 20, 22, 22);
+          ctx.beginPath();
+          ctx.moveTo(35, y - 9);
+          ctx.lineTo(40, y - 3);
+          ctx.lineTo(49, y - 16);
+          ctx.stroke();
+
+          ctx.fillStyle = '#141414';
+          ctx.font = '800 22px "Noto Sans Devanagari", "Nirmala UI", "Inter", sans-serif';
+          ctx.fillText(title, 64, y);
+
+          ctx.fillStyle = '#0f766e';
+          ctx.font = '800 21px "Inter", "Noto Sans Devanagari", sans-serif';
+          const tw = ctx.measureText(amount).width;
+          ctx.fillText(amount, cw - 30 - tw, y);
+
+          ctx.fillStyle = '#52504c';
+          ctx.font = '600 17px "Noto Sans Devanagari", "Inter", sans-serif';
+          ctx.fillText(sub, 64, y + 25);
+        }
+
+        function drawQR(x, y, sz) {
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, sz, sz);
+          const cells = 7;
+          const step = (sz - 12) / cells;
+          const pattern = [
+            1,1,1,0,1,1,1,
+            1,0,1,1,1,0,1,
+            1,1,1,0,0,1,1,
+            0,1,0,1,0,1,0,
+            1,1,0,0,1,0,1,
+            1,0,1,1,0,1,0,
+            1,1,1,0,1,1,1
+          ];
+          ctx.fillStyle = '#141414';
+          for (let r = 0; r < cells; r++) {
+            for (let col = 0; col < cells; col++) {
+              if (pattern[r * cells + col]) {
+                ctx.fillRect(x + 6 + col * step, y + 6 + r * step, step - 1.5, step - 1.5);
+              }
+            }
+          }
+        }
+
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 25px "Noto Sans Devanagari", "Nirmala UI", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('जनमन न्याय केंद्र · 80mm पर्ची', cw / 2, 54);
+        ctx.fillStyle = '#57534e';
+        ctx.font = '600 17px "Noto Sans Devanagari", "Inter", sans-serif';
+        ctx.fillText('पूर्णिया ब्लॉक · बिना इंटरनेट · ₹0 शुल्क', cw / 2, 82);
+        ctx.textAlign = 'left';
+        drawDashLine(102);
+
+        drawCheckRow(148, 'मुफ़्त लीगल एड (15100)', '₹0 फ़ीस', 'बकाया मज़दूरी व नोटिस दावा');
+        drawCheckRow(226, 'कागज़ जांच (RAM-Only)', 'सुरक्षित', 'आधार + बैंक पासबुक + हाज़िरी');
+        drawCheckRow(304, 'राशन कार्ड / पेंशन मदद', '₹1,100/माह', 'आरटीपीएस काउंटर सहायता');
+
+        drawDashLine(360);
+        drawQR(cw / 2 - 44, 376, 88);
+        ctx.fillStyle = '#57534e';
+        ctx.font = '700 15px "Noto Sans Devanagari", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('लीगल एड फ़ेलो को यह पर्ची दिखाएं', cw / 2, 492);
+        ctx.textAlign = 'left';
+
+        drawDashLine(518);
+        drawCheckRow(564, 'विधवा व वृद्धावस्था पेंशन', '₹400–₹1,100', 'ब्लॉक ऑफिस · मृत्यु प्रमाण व खाता');
+        drawCheckRow(642, 'राष्ट्रीय महिला हेल्पलाइन', '181 · 24×7', 'तुरंत पुलिस, आश्रय व सुरक्षा मदद');
+        drawCheckRow(720, 'मातृत्व व श्रमिक लाभ कार्ड', '₹5,000+', 'मज़दूर कार्ड व अस्पताल पर्चा');
+        drawCheckRow(798, 'नया राशन कार्ड आवेदन', '5–35 किग्रा', 'परिवार सूची व निवास प्रमाण पत्र');
+
+        drawDashLine(856);
+        ctx.fillStyle = '#141414';
+        ctx.font = '800 20px "Noto Sans Devanagari", "Inter", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('कोई भी व्यक्तिगत डेटा सेव नहीं होता', cw / 2, 902);
+        ctx.fillStyle = '#57534e';
+        ctx.font = '700 16px "Inter", "Noto Sans Devanagari", sans-serif';
+        ctx.fillText('OFFLINE EDGE RULE LOCK · 1,213 STATUTES', cw / 2, 932);
+        ctx.textAlign = 'left';
+        drawDashLine(972);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+      } catch (err) {
+        return { ready: false, trigger: () => {} };
+      }
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 10, 5000);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.56));
+      const keyLight = new THREE.DirectionalLight(0xfffaf0, 0.92);
+      keyLight.position.set(-200, 440, 540);
+      scene.add(keyLight);
+
+      const spotFill = new THREE.PointLight(0xffffff, 0.44, 1500);
+      spotFill.position.set(0, 120, 420);
+      scene.add(spotFill);
+
+      const rimLight = new THREE.DirectionalLight(0xd8e6ff, 0.36);
+      rimLight.position.set(220, -160, -340);
+      scene.add(rimLight);
+
+      geo = new THREE.PlaneGeometry(1, 1, SEG_U, SEG_V);
+      const vCount = geo.attributes.position.count;
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(vCount * 3), 3));
+
+      const receiptTex = buildThermalReceiptTexture();
+      mat = new THREE.MeshStandardMaterial({
+        map: receiptTex,
+        roughness: 0.76,
+        metalness: 0.02,
+        side: THREE.DoubleSide,
+        vertexColors: true
+      });
+
+      mesh = new THREE.Mesh(geo, mat);
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+
+      let viewW = 1, viewH = 1, camZ = 1000;
+      function resize() {
+        const rect = heroSlab.getBoundingClientRect();
+        viewW = Math.max(1, rect.width);
+        viewH = Math.max(1, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(viewW, viewH, false);
+        canvas.style.width = `${viewW}px`;
+        canvas.style.height = `${viewH}px`;
+        camZ = (viewH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV_DEG / 2));
+        camera.aspect = viewW / viewH;
+        camera.position.set(0, 0, camZ);
+        camera.lookAt(0, 0, 0);
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function getSlotAnchor() {
+        const slabRect = heroSlab.getBoundingClientRect();
+        const cRect = slotCenterEl.getBoundingClientRect();
+        const kScale = viewW <= 620 ? 0.74 : 0.82;
+        const radY = hry * Math.PI / 180;
+        const cosY = Math.cos(radY);
+        const sinY = Math.sin(radY);
+        const slotZ = 68 * kScale * cosY;
+
+        const cx = (cRect.left + cRect.width * 0.5) - slabRect.left;
+        const cy = (cRect.top + cRect.height * 0.5) - slabRect.top;
+        const fC = (camZ - slotZ) / camZ;
+        const sx = (cx - viewW * 0.5) * fC;
+        const sy = (viewH * 0.5 - cy) * fC;
+
+        const rv = new THREE.Vector3(cosY, 0, sinY).normalize();
+        const outDir = new THREE.Vector3(sinY, 0, cosY).normalize();
+        const halfW = 64 * kScale;
+
+        return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, slabRect };
+      }
+
+      // Sculptural Motion-Graphics S-Wave Curve Positioned Strictly Above Bottom JAN SAHAYAK Wordmark
+      const tmpP = new THREE.Vector3();
+      const qStep = new THREE.Quaternion();
+      function sampleWavePoint(d, slotPos, floorCeilingY, outVec) {
+        const leftX = -Math.min(490, viewW * 0.40);
+        const rightX = Math.min(495, viewW * 0.40);
+        let x;
+        if (d <= 0.43) {
+          const tx = smoothstep(0.05, 1.0, d / 0.43);
+          x = slotPos.x + leftX * Math.pow(tx, 0.90);
+        } else if (d <= 0.52) {
+          const t = (d - 0.43) / 0.09;
+          x = slotPos.x + leftX - 18 * Math.sin(t * Math.PI);
+        } else {
+          const t = (d - 0.52) / 0.48;
+          x = slotPos.x + leftX + (rightX - leftX) * smoothstep(0.0, 1.0, t);
+        }
+
+        const exitT = Math.min(1, d / 0.14);
+        const yFloor = Math.max(floorCeilingY, -viewH * 0.34);
+        const dropAmp = slotPos.y - yFloor;
+        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.2));
+        const archLeft = (viewH < 640 ? 38 : 50) * Math.exp(-Math.pow((d - 0.29) / 0.09, 2));
+        const dipBack = -10 * Math.exp(-Math.pow((d - 0.61) / 0.12, 2));
+        const archRight = (viewH < 640 ? 36 : 46) * Math.exp(-Math.pow((d - 0.87) / 0.09, 2));
+        const y = yDrop + archLeft + dipBack + archRight;
+
+        const zBase = slotPos.z + 28 * Math.exp(-Math.pow((d - 0.09) / 0.08, 2));
+        const zWave =
+          90 * Math.exp(-Math.pow((d - 0.27) / 0.09, 2))
+          - 105 * Math.exp(-Math.pow((d - 0.61) / 0.14, 2))
+          + 108 * Math.exp(-Math.pow((d - 0.86) / 0.09, 2))
+          -  30 * Math.exp(-Math.pow((d - 0.99) / 0.06, 2));
+        const wT = smoothstep(0.05, 0.20, d);
+        const z = (1 - wT) * zBase + wT * zWave;
+
+        outVec.set(x, y, z);
+        return outVec;
+      }
+
+      const centerPts = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
+      const tangents = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
+      const frameW = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
+      const arcLens = new Float32Array(SEG_V + 1);
+      const tDiff = new THREE.Vector3();
+      const wDir = new THREE.Vector3();
+      const nDir = new THREE.Vector3();
+
+      state.mode = reducedMotionQuery.matches ? 'retracted' : 'eject';
+      state.stageStart = performance.now();
+      state.flowStart = state.stageStart;
+
+      function updateAndRender(nowMs) {
+        const elapsed = (nowMs - state.stageStart) / 1000;
+        const STUB_LEN = 7;
+
+        let unrollRatio = 1.0;
+        let waveMorph = 1.0;
+        let hangLen = STUB_LEN;
+        let rippleAmp = 0;
+        let feedPx = 0;
+
+        if (state.mode === 'eject') {
+          const e = cubicEaseOutExpo(Math.min(1, elapsed / 2.1));
+          unrollRatio = lerp(0.02, 1.0, e);
+          waveMorph = smoothstep(0.03, 0.24, elapsed / 2.1);
+          hangLen = lerp(STUB_LEN, 48, Math.min(1, elapsed / 0.35));
+          rippleAmp = 0.45 * e;
+          feedPx = elapsed * 14;
+          if (elapsed >= 2.1) {
+            state.mode = 'flowing';
+            state.stageStart = nowMs;
+            if (heroPttBtn) heroPttBtn.classList.remove('printing');
+            if (heroLcdPill) heroLcdPill.textContent = 'पर्ची चालू';
+            if (heroLcdFoot) heroLcdFoot.textContent = 'पर्ची समेटने के लिए नीचे बटन दबाएं';
+          }
+        } else if (state.mode === 'flowing') {
+          unrollRatio = 1.0;
+          waveMorph = 1.0;
+          hangLen = 48;
+          rippleAmp = 1.0;
+          feedPx = ((nowMs - state.flowStart) / 1000) * 14;
+        } else if (state.mode === 'retrieving') {
+          const e = cubicEaseInOut(Math.min(1, elapsed / 0.90));
+          unrollRatio = lerp(1.0, 0.015, e);
+          waveMorph = 1.0 - smoothstep(0.15, 0.92, e);
+          hangLen = lerp(48, STUB_LEN, e);
+          rippleAmp = (1.0 - e) * 0.35;
+          if (elapsed >= 0.90) {
+            state.mode = 'retracted';
+            if (heroPttBtn) heroPttBtn.classList.remove('printing');
+            if (heroLcdPill) heroLcdPill.textContent = 'सुनें';
+            if (heroLcdFoot) heroLcdFoot.textContent = 'पर्ची निकालने के लिए गोल बटन दबाएं';
+          }
+        } else {
+          // 'retracted' crisp paper edge tucked cleanly in printer slot
+          unrollRatio = 0.015;
+          waveMorph = 0.0;
+          hangLen = STUB_LEN;
+          rippleAmp = 0.0;
+        }
+
+        const anchor = getSlotAnchor();
+        const wmRect = watermarkEl.getBoundingClientRect();
+        const slabRect = anchor.slabRect;
+        // Ceiling kept cleanly above JAN SAHAYAK top border (+56px headroom)
+        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 56;
+        const tFlow = nowMs * 0.0014;
+
+        for (let j = 0; j <= SEG_V; j++) {
+          const s = j / SEG_V;
+          const curlForward = hangLen <= 12 ? (s * 2.4) : (Math.sin(s * Math.PI * 0.7) * 12 + s * 8);
+          const sxPos = anchor.pos.x + anchor.outDir.x * curlForward;
+          const syPos = anchor.pos.y - s * hangLen + anchor.outDir.y * curlForward;
+          const szPos = anchor.pos.z + anchor.outDir.z * curlForward;
+
+          if (waveMorph > 0.0005) {
+            const d = s * unrollRatio;
+            sampleWavePoint(d, anchor.pos, wmTopWorldY, tmpP);
+            if (rippleAmp > 0.01) {
+              const fade = smoothstep(0.05, 0.22, s);
+              tmpP.y += Math.sin(tFlow - d * 11.2) * 7.5 * rippleAmp * fade;
+              tmpP.z += Math.cos(tFlow * 0.85 - d * 9.5) * 6.5 * rippleAmp * fade;
+            }
+            centerPts[j].set(
+              lerp(sxPos, tmpP.x, waveMorph),
+              lerp(syPos, tmpP.y, waveMorph),
+              lerp(szPos, tmpP.z, waveMorph)
+            );
+          } else {
+            centerPts[j].set(sxPos, syPos, szPos);
+          }
+
+          arcLens[j] = j === 0 ? 0 : arcLens[j - 1] + centerPts[j].distanceTo(centerPts[j - 1]);
+        }
+
+        for (let j = 0; j <= SEG_V; j++) {
+          const j0 = Math.max(0, j - 1);
+          const j1 = Math.min(SEG_V, j + 1);
+          tDiff.subVectors(centerPts[j1], centerPts[j0]);
+          if (tDiff.lengthSq() < 1e-6) tDiff.set(0, -1, 0);
+          else tDiff.normalize();
+          tangents[j].copy(tDiff);
+
+          if (j === 0) {
+            const dProj = anchor.rightDir.dot(tangents[0]);
+            frameW[0].copy(anchor.rightDir).addScaledVector(tangents[0], -dProj);
+            if (frameW[0].lengthSq() < 1e-5) frameW[0].copy(anchor.rightDir);
+            else frameW[0].normalize();
+          } else {
+            qStep.setFromUnitVectors(tangents[j - 1], tangents[j]);
+            frameW[j].copy(frameW[j - 1]).applyQuaternion(qStep).normalize();
+          }
+        }
+
+        const posAttr = geo.attributes.position;
+        const uvAttr = geo.attributes.uv;
+        const colAttr = geo.attributes.color;
+
+        for (let j = 0; j <= SEG_V; j++) {
+          const s = j / SEG_V;
+          const d = s * unrollRatio;
+          const T = tangents[j];
+
+          if (waveMorph < 0.001) {
+            wDir.copy(anchor.rightDir);
+          } else {
+            const roll = (+0.95 * smoothstep(0.08, 0.28, d) + 2.15 * smoothstep(0.45, 0.74, d)) * waveMorph;
+            wDir.copy(frameW[j]).applyAxisAngle(T, roll).normalize();
+          }
+
+          nDir.crossVectors(T, wDir).normalize();
+
+          const localHalfW = anchor.halfW * lerp(1.0, 1.04 + 0.08 * Math.sin(d * Math.PI), waveMorph);
+          const slotShade = smoothstep(0.0, 0.04, s);
+          const depthZ = centerPts[j].z;
+          const depthShade = lerp(0.32, 1.0, smoothstep(-105, 65, depthZ));
+          // Organic vignette fade along outer right tip so tail melts cleanly into dark matte backdrop
+          const tailVignette = waveMorph > 0.1 ? lerp(1.0, 0.16, smoothstep(0.88, 1.0, d)) : 1.0;
+          const shade = lerp(0.84, 1.0, slotShade) * depthShade * tailVignette;
+
+          const effLen = waveMorph <= 0.001
+            ? arcLens[j]
+            : lerp(arcLens[j], arcLens[j] - feedPx, smoothstep(0.0, 0.22, waveMorph));
+          const uvY = 1.0 - (effLen / FULL_TEX_LEN);
+
+          for (let i = 0; i <= SEG_U; i++) {
+            const u = i / SEG_U;
+            const uOff = (u - 0.5) * 2.0;
+            const cup = (1.0 - uOff * uOff) * (hangLen <= 12 ? 0.4 : lerp(1.5, 3.4, waveMorph)) * smoothstep(0.0, 0.1, s);
+            const idx = j * (SEG_U + 1) + i;
+
+            const vx = centerPts[j].x + wDir.x * uOff * localHalfW + nDir.x * cup;
+            const vy = centerPts[j].y + wDir.y * uOff * localHalfW + nDir.y * cup;
+            const vz = centerPts[j].z + wDir.z * uOff * localHalfW + nDir.z * cup;
+
+            posAttr.setXYZ(idx, vx, vy, vz);
+            uvAttr.setXY(idx, u, uvY);
+            colAttr.setXYZ(idx, shade, shade, shade);
+          }
+        }
+
+        posAttr.needsUpdate = true;
+        uvAttr.needsUpdate = true;
+        colAttr.needsUpdate = true;
+        geo.computeVertexNormals();
+
+        renderer.clear();
+        renderer.render(scene, camera);
+        state.rafId = requestAnimationFrame(updateAndRender);
+      }
+
+      state.ready = true;
+      state.rafId = requestAnimationFrame(updateAndRender);
+
+      return {
+        ready: true,
+        getMode: () => state.mode,
+        trigger: () => {
+          if (reducedMotionQuery.matches) {
+            state.mode = state.mode === 'retracted' ? 'flowing' : 'retracted';
+            state.stageStart = performance.now();
+            return;
+          }
+
+          if (state.mode === 'flowing' || state.mode === 'eject') {
+            state.mode = 'retrieving';
+            state.stageStart = performance.now();
+            if (heroLcdPill) heroLcdPill.textContent = 'पर्ची अंदर...';
+          } else {
+            state.mode = 'eject';
+            state.stageStart = performance.now();
+            state.flowStart = state.stageStart;
+            if (heroPttBtn) heroPttBtn.classList.add('printing');
+            if (heroLcdPill) heroLcdPill.textContent = 'पर्ची प्रिंट...';
+            if (heroLcdFoot) heroLcdFoot.textContent = 'आपकी 80mm सहायता पर्ची निकल रही है';
+          }
+        }
+      };
+    })();
 
     // Numbered Field Journey Slider
     function slideJourney(dir) {
