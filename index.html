@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --canvas: #ffffff;
@@ -176,23 +176,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 56px 44px 66px;
+      justify-content: flex-start;
+      padding: 52px 44px 56px;
       color: #ffffff;
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; justify-content: flex-start; padding: 82px 20px 62px; }
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 62px; }
     }
 
     /* Animated Subtle Terracotta, Amber & Pine-Teal Studio Halo Glow Behind Kiosk */
     .hero-aura {
       position: absolute;
-      top: 50%;
+      top: 48%;
       left: 50%;
       width: 680px;
       height: 520px;
-      transform: translate(-50%, -49%);
+      transform: translate(-50%, -48%);
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
@@ -212,7 +212,7 @@
       .hero-aura { animation: none !important; }
     }
 
-    /* Sculpted Metallic Wordmark Flush Against Bottom Hero Border */
+    /* Sculpted Metallic Wordmark Flush Against Bottom Hero Border (Foreground Over Slip Tail) */
     .hero-watermark {
       position: absolute;
       left: 0;
@@ -223,13 +223,12 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       line-height: 0.78;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: rgba(74, 74, 79, 0.90);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.36) 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.36) 100%);
       user-select: none;
       pointer-events: none;
-      z-index: 4;
+      z-index: 30;
       white-space: nowrap;
     }
 
@@ -242,6 +241,9 @@
       display: block;
       z-index: 26;
     }
+    .hero-webgl-canvas.back {
+      z-index: 8;
+    }
 
     .hero-top-crown {
       position: relative;
@@ -250,16 +252,22 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 30px;
     }
 
     .hero-h1 {
-      font-size: clamp(34px, 3.9vw, 50px);
-      font-weight: 600;
-      line-height: 1.04;
-      letter-spacing: -0.035em;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(42px, 4.7vw, 60px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
       color: #ffffff;
+      text-shadow: 0 4px 28px rgba(18, 18, 20, 0.85);
       margin: 0;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: #efe9dc;
     }
 
     .hero-triad {
@@ -345,7 +353,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 16px;
+      margin-top: 34px;
     }
 
     .hero-cta-primary {
@@ -1172,19 +1180,20 @@
     </div>
 
     <div class="nav-actions">
-      <a class="nav-cta" href="./kiosk-web/">Launch Kiosk →</a>
+      <a class="nav-cta" href="#architecture">Architecture ↓</a>
     </div>
   </nav>
 
   <div class="outer-frame">
-    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + FLOWING WAVE -->
+    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + WRAP-AROUND WAVE -->
     <section class="hero-slab" id="hero-slab">
       <div class="hero-aura" aria-hidden="true"></div>
+      <canvas class="hero-webgl-canvas back" id="hero-webgl-back" aria-hidden="true"></canvas>
       <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
       <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
 
       <header class="hero-top-crown">
-        <h1 class="hero-h1">Informed legal aid.</h1>
+        <h1 class="hero-h1">Informed <em>legal aid.</em></h1>
       </header>
 
       <div class="hero-triad">
@@ -1729,20 +1738,23 @@
       });
     }
 
-    // Motion-Graphics 3D Thermal Receipt Ribbon (Smooth Flowing Above-Wordmark Wave + Tactile Retrieve / Restart)
+    // Motion-Graphics 3D Wrap-Around Receipt Engine:
+    // Front canvas: straight vertical slot print passing behind Launch Kiosk CTA & JAN SAHAYAK off bottom viewport
+    // Back canvas: wrap-around continuation entering from viewport top edge & weaving behind kiosk chassis
     const receiptEngine = (() => {
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const canvas = document.getElementById('hero-webgl-front');
+      const frontCanvas = document.getElementById('hero-webgl-front');
+      const backCanvas = document.getElementById('hero-webgl-back');
       const slotCenterEl = document.getElementById('slot-anchor-center');
       const watermarkEl = document.getElementById('hero-watermark');
 
-      if (!window.THREE || !canvas || !slotCenterEl || !watermarkEl) {
+      if (!window.THREE || !frontCanvas || !backCanvas || !slotCenterEl || !watermarkEl) {
         return { ready: false, trigger: () => {} };
       }
 
-      let renderer, scene, camera, mesh, geo, mat;
       const SEG_U = 14;
-      const SEG_V = 150;
+      const SEG_V_FRONT = 84;
+      const SEG_V_BACK = 136;
       const ONE_CARD_LEN = 180;
       const FULL_TEX_LEN = ONE_CARD_LEN * 2;
       const FOV_DEG = 38;
@@ -1758,7 +1770,7 @@
       function cubicEaseOutExpo(t) {
         if (t <= 0) return 0;
         if (t >= 1) return 1;
-        return 1 - Math.pow(1 - t, 3.2);
+        return 1 - Math.pow(1 - t, 3.0);
       }
 
       function cubicEaseInOut(t) {
@@ -1776,7 +1788,7 @@
         return a + (b - a) * t;
       }
 
-      function buildThermalReceiptTexture() {
+      function buildThermalReceiptCanvas() {
         const cw = 512, ch = 1024;
         const c = document.createElement('canvas');
         c.width = cw;
@@ -1894,84 +1906,188 @@
         ctx.fillText('OFFLINE EDGE RULE LOCK · 1,213 STATUTES', cw / 2, 932);
         ctx.textAlign = 'left';
         drawDashLine(972);
+        return c;
+      }
 
-        const tex = new THREE.CanvasTexture(c);
+      const sharedBitmap = buildThermalReceiptCanvas();
+
+      function createRibbonLayer(targetCanvas, segV) {
+        let renderer, scene, camera, geo, mat, mesh;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: targetCanvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+          });
+        } catch (err) {
+          return null;
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x000000, 0);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.04;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 10, 5000);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.34));
+        const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.12);
+        keyLight.position.set(-220, 460, 520);
+        scene.add(keyLight);
+
+        const spotFill = new THREE.PointLight(0xf3d4c4, 0.50, 1500);
+        spotFill.position.set(0, 130, 380);
+        scene.add(spotFill);
+
+        const rimLight = new THREE.DirectionalLight(0xa7f3d0, 0.36);
+        rimLight.position.set(240, -170, -340);
+        scene.add(rimLight);
+
+        geo = new THREE.PlaneGeometry(1, 1, SEG_U, segV);
+        const vCount = geo.attributes.position.count;
+        geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(vCount * 3), 3));
+
+        const tex = new THREE.CanvasTexture(sharedBitmap);
         tex.encoding = THREE.sRGBEncoding;
         tex.wrapS = THREE.ClampToEdgeWrapping;
         tex.wrapT = THREE.RepeatWrapping;
         tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         tex.needsUpdate = true;
-        return tex;
+
+        mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.78,
+          metalness: 0.02,
+          side: THREE.DoubleSide,
+          vertexColors: true
+        });
+
+        mesh = new THREE.Mesh(geo, mat);
+        mesh.frustumCulled = false;
+        scene.add(mesh);
+
+        const centerPts = Array.from({ length: segV + 1 }, () => new THREE.Vector3());
+        const tangents = Array.from({ length: segV + 1 }, () => new THREE.Vector3());
+        const frameW = Array.from({ length: segV + 1 }, () => new THREE.Vector3());
+        const arcLens = new Float32Array(segV + 1);
+        const tDiff = new THREE.Vector3();
+        const wDir = new THREE.Vector3();
+        const nDir = new THREE.Vector3();
+        const qStep = new THREE.Quaternion();
+
+        return {
+          segV,
+          mesh,
+          centerPts,
+          resize(viewW, viewH, camZ) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            renderer.setPixelRatio(dpr);
+            renderer.setSize(viewW, viewH, false);
+            targetCanvas.style.width = `${viewW}px`;
+            targetCanvas.style.height = `${viewH}px`;
+            camera.aspect = viewW / viewH;
+            camera.position.set(0, 0, camZ);
+            camera.lookAt(0, 0, 0);
+            camera.updateProjectionMatrix();
+          },
+          renderFrame({ sampleFn, initDir, unrollRatio, rollFn, halfWFn, cupFn, shadeFn, feedPx }) {
+            for (let j = 0; j <= segV; j++) {
+              const s = j / segV;
+              const d = s * unrollRatio;
+              sampleFn(s, d, centerPts[j]);
+              arcLens[j] = j === 0 ? 0 : arcLens[j - 1] + centerPts[j].distanceTo(centerPts[j - 1]);
+            }
+
+            for (let j = 0; j <= segV; j++) {
+              const j0 = Math.max(0, j - 1);
+              const j1 = Math.min(segV, j + 1);
+              tDiff.subVectors(centerPts[j1], centerPts[j0]);
+              if (tDiff.lengthSq() < 1e-6) tDiff.set(0, -1, 0);
+              else tDiff.normalize();
+              tangents[j].copy(tDiff);
+
+              if (j === 0) {
+                const dProj = initDir.dot(tangents[0]);
+                frameW[0].copy(initDir).addScaledVector(tangents[0], -dProj);
+                if (frameW[0].lengthSq() < 1e-5) frameW[0].copy(initDir);
+                else frameW[0].normalize();
+              } else {
+                qStep.setFromUnitVectors(tangents[j - 1], tangents[j]);
+                frameW[j].copy(frameW[j - 1]).applyQuaternion(qStep).normalize();
+              }
+            }
+
+            const posAttr = geo.attributes.position;
+            const uvAttr = geo.attributes.uv;
+            const colAttr = geo.attributes.color;
+
+            for (let j = 0; j <= segV; j++) {
+              const s = j / segV;
+              const d = s * unrollRatio;
+              const T = tangents[j];
+              const roll = rollFn(s, d);
+              if (Math.abs(roll) > 0.0005) {
+                wDir.copy(frameW[j]).applyAxisAngle(T, roll).normalize();
+              } else {
+                wDir.copy(frameW[j]);
+              }
+              nDir.crossVectors(T, wDir).normalize();
+
+              const localHalfW = halfWFn(s, d);
+              const cupAmp = cupFn(s, d);
+              const shade = shadeFn(s, d, centerPts[j]);
+              const uvY = 1.0 - ((arcLens[j] - feedPx) / FULL_TEX_LEN);
+
+              for (let i = 0; i <= SEG_U; i++) {
+                const u = i / SEG_U;
+                const uOff = (u - 0.5) * 2.0;
+                const cup = (1.0 - uOff * uOff) * cupAmp;
+                const idx = j * (SEG_U + 1) + i;
+
+                const vx = centerPts[j].x + wDir.x * uOff * localHalfW + nDir.x * cup;
+                const vy = centerPts[j].y + wDir.y * uOff * localHalfW + nDir.y * cup;
+                const vz = centerPts[j].z + wDir.z * uOff * localHalfW + nDir.z * cup;
+
+                posAttr.setXYZ(idx, vx, vy, vz);
+                uvAttr.setXY(idx, u, uvY);
+                colAttr.setXYZ(idx, shade, shade, shade);
+              }
+            }
+
+            posAttr.needsUpdate = true;
+            uvAttr.needsUpdate = true;
+            colAttr.needsUpdate = true;
+            geo.computeVertexNormals();
+
+            renderer.clear();
+            renderer.render(scene, camera);
+          },
+          clearOnly() {
+            renderer.clear();
+          }
+        };
       }
 
-      try {
-        renderer = new THREE.WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: true,
-          powerPreference: 'high-performance'
-        });
-      } catch (err) {
+      const frontLayer = createRibbonLayer(frontCanvas, SEG_V_FRONT);
+      const backLayer = createRibbonLayer(backCanvas, SEG_V_BACK);
+      if (!frontLayer || !backLayer) {
         return { ready: false, trigger: () => {} };
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setClearColor(0x000000, 0);
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
-
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 10, 5000);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.34));
-      const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.12);
-      keyLight.position.set(-220, 460, 520);
-      scene.add(keyLight);
-
-      const spotFill = new THREE.PointLight(0xf3d4c4, 0.52, 1500);
-      spotFill.position.set(0, 130, 380);
-      scene.add(spotFill);
-
-      const rimLight = new THREE.DirectionalLight(0xa7f3d0, 0.36);
-      rimLight.position.set(240, -170, -340);
-      scene.add(rimLight);
-
-      geo = new THREE.PlaneGeometry(1, 1, SEG_U, SEG_V);
-      const vCount = geo.attributes.position.count;
-      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(vCount * 3), 3));
-
-      const receiptTex = buildThermalReceiptTexture();
-      mat = new THREE.MeshStandardMaterial({
-        map: receiptTex,
-        roughness: 0.76,
-        metalness: 0.02,
-        side: THREE.DoubleSide,
-        vertexColors: true
-      });
-
-      mesh = new THREE.Mesh(geo, mat);
-      mesh.frustumCulled = false;
-      scene.add(mesh);
-
       let viewW = 1, viewH = 1, camZ = 1000;
-      function resize() {
+      function resizeAll() {
         const rect = heroSlab.getBoundingClientRect();
         viewW = Math.max(1, rect.width);
         viewH = Math.max(1, rect.height);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        renderer.setPixelRatio(dpr);
-        renderer.setSize(viewW, viewH, false);
-        canvas.style.width = `${viewW}px`;
-        canvas.style.height = `${viewH}px`;
         camZ = (viewH / 2) / Math.tan(THREE.MathUtils.degToRad(FOV_DEG / 2));
-        camera.aspect = viewW / viewH;
-        camera.position.set(0, 0, camZ);
-        camera.lookAt(0, 0, 0);
-        camera.updateProjectionMatrix();
+        frontLayer.resize(viewW, viewH, camZ);
+        backLayer.resize(viewW, viewH, camZ);
       }
-      resize();
-      window.addEventListener('resize', resize);
+      resizeAll();
+      window.addEventListener('resize', resizeAll);
 
       function getSlotAnchor() {
         const slabRect = heroSlab.getBoundingClientRect();
@@ -1990,87 +2106,33 @@
 
         const rv = new THREE.Vector3(cosY, 0, sinY).normalize();
         const outDir = new THREE.Vector3(sinY, 0, cosY).normalize();
-        const halfW = 39 * kScale;
+        const halfW = 40 * kScale;
 
-        return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, slabRect };
+        return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, kScale };
       }
-
-      // Sculptural Motion-Graphics S-Wave Curve Positioned Above Flush-Bottom JAN SAHAYAK Wordmark
-      const tmpP = new THREE.Vector3();
-      const qStep = new THREE.Quaternion();
-      function sampleWavePoint(d, slotPos, floorCeilingY, outVec) {
-        const leftX = -Math.min(518, viewW * 0.42);
-        const rightX = Math.min(502, viewW * 0.41);
-        let x;
-        if (d <= 0.44) {
-          const tx = smoothstep(0.11, 1.0, d / 0.44);
-          x = slotPos.x + leftX * Math.pow(tx, 0.88);
-        } else if (d <= 0.53) {
-          const t = (d - 0.44) / 0.09;
-          x = slotPos.x + leftX - 16 * Math.sin(t * Math.PI);
-        } else {
-          const t = (d - 0.53) / 0.47;
-          x = slotPos.x + leftX + (rightX - leftX) * smoothstep(0.0, 1.0, t);
-        }
-
-        // Clean vertical slot drop clearing speaker & terracotta PTT before sweeping outside kiosk bounds
-        const dxK = x - slotPos.x;
-        const clearKiosk = Math.pow(1 - Math.exp(-(dxK * dxK) / (230 * 230)), 1.4);
-        const exitT = Math.min(1, d / 0.11);
-        const yFloor = Math.max(floorCeilingY, -viewH * 0.362);
-        const dropAmp = slotPos.y - yFloor;
-        const yDrop = slotPos.y - dropAmp * (1 - Math.pow(1 - exitT, 2.35));
-        const swellL1 = (viewH < 640 ? 32 : 42) * clearKiosk * Math.exp(-Math.pow((d - 0.31) / 0.08, 2));
-        const swellL2 = -6 * Math.exp(-Math.pow((d - 0.43) / 0.07, 2));
-        const dipBack = -3 * Math.exp(-Math.pow((d - 0.62) / 0.11, 2));
-        const swellR1 = (viewH < 640 ? 36 : 48) * clearKiosk * Math.exp(-Math.pow((d - 0.86) / 0.08, 2));
-        const dipR2   = -5 * Math.exp(-Math.pow((d - 0.94) / 0.05, 2));
-        const swellR3 = 18 * clearKiosk * Math.exp(-Math.pow((d - 0.99) / 0.04, 2));
-        const y = yDrop + swellL1 + swellL2 + dipBack + swellR1 + dipR2 + swellR3;
-
-        const zBase = slotPos.z + 26 * Math.exp(-Math.pow((d - 0.09) / 0.08, 2));
-        const zWave =
-          94 * Math.exp(-Math.pow((d - 0.28) / 0.08, 2))
-          - 132 * Math.exp(-Math.pow((d - 0.61) / 0.14, 2))
-          + 118 * Math.exp(-Math.pow((d - 0.85) / 0.08, 2))
-          -  42 * Math.exp(-Math.pow((d - 0.98) / 0.05, 2));
-        const wT = smoothstep(0.05, 0.20, d);
-        const z = (1 - wT) * zBase + wT * zWave;
-
-        outVec.set(x, y, z);
-        return outVec;
-      }
-
-      const centerPts = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
-      const tangents = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
-      const frameW = Array.from({ length: SEG_V + 1 }, () => new THREE.Vector3());
-      const arcLens = new Float32Array(SEG_V + 1);
-      const tDiff = new THREE.Vector3();
-      const wDir = new THREE.Vector3();
-      const nDir = new THREE.Vector3();
 
       state.mode = reducedMotionQuery.matches ? 'retracted' : 'eject';
       state.stageStart = performance.now();
       state.flowStart = state.stageStart;
 
+      const topEntryRight = new THREE.Vector3(1, 0, 0);
+
       function updateAndRender(nowMs) {
         const elapsed = (nowMs - state.stageStart) / 1000;
-        const STUB_LEN = 7;
+        const anchor = getSlotAnchor();
+        const tFlow = nowMs * 0.0014;
 
-        let unrollRatio = 1.0;
-        let waveMorph = 1.0;
-        let hangLen = STUB_LEN;
+        let frontRatio = 0; // 0 = stub, 1 = full straight drop past bottom edge
+        let backRatio = 0;  // 0 = hidden above top, 1 = full wrap behind kiosk
         let rippleAmp = 0;
         let feedPx = 0;
 
         if (state.mode === 'eject') {
-          const e = cubicEaseOutExpo(Math.min(1, elapsed / 2.1));
-          unrollRatio = lerp(0.02, 1.0, e);
-          waveMorph = smoothstep(0.03, 0.24, elapsed / 2.1);
-          hangLen = lerp(STUB_LEN, 48, Math.min(1, elapsed / 0.35));
-          rippleAmp = 0.45 * e;
-          feedPx = elapsed * 14;
-          if (elapsed >= 2.1) {
+          frontRatio = cubicEaseOutExpo(Math.min(1, elapsed / 1.15));
+          backRatio = cubicEaseOutExpo(Math.max(0, Math.min(1, (elapsed - 0.68) / 2.05)));
+          rippleAmp = smoothstep(0.9, 2.75, elapsed);
+          feedPx = elapsed * 18;
+          if (elapsed >= 2.75) {
             state.mode = 'flowing';
             state.stageStart = nowMs;
             if (heroPttBtn) heroPttBtn.classList.remove('printing');
@@ -2078,139 +2140,118 @@
             if (heroLcdFoot) heroLcdFoot.textContent = 'पर्ची समेटने के लिए नीचे बटन दबाएं';
           }
         } else if (state.mode === 'flowing') {
-          unrollRatio = 1.0;
-          waveMorph = 1.0;
-          hangLen = 48;
+          frontRatio = 1.0;
+          backRatio = 1.0;
           rippleAmp = 1.0;
-          feedPx = ((nowMs - state.flowStart) / 1000) * 14;
+          feedPx = ((nowMs - state.flowStart) / 1000) * 18;
         } else if (state.mode === 'retrieving') {
-          const e = cubicEaseInOut(Math.min(1, elapsed / 0.90));
-          unrollRatio = lerp(1.0, 0.015, e);
-          waveMorph = 1.0 - smoothstep(0.15, 0.92, e);
-          hangLen = lerp(48, STUB_LEN, e);
+          const e = cubicEaseInOut(Math.min(1, elapsed / 1.05));
+          backRatio = Math.max(0, 1 - smoothstep(0.0, 0.72, e));
+          frontRatio = Math.max(0, 1 - smoothstep(0.22, 1.0, e));
           rippleAmp = (1.0 - e) * 0.35;
-          if (elapsed >= 0.90) {
+          feedPx = Math.max(0, ((nowMs - state.flowStart) / 1000) * 18 - e * 40);
+          if (elapsed >= 1.05) {
             state.mode = 'retracted';
             if (heroPttBtn) heroPttBtn.classList.remove('printing');
             if (heroLcdPill) heroLcdPill.textContent = 'सुनें';
             if (heroLcdFoot) heroLcdFoot.textContent = 'पर्ची निकालने के लिए गोल बटन दबाएं';
           }
         } else {
-          // 'retracted' crisp paper edge tucked cleanly in printer slot
-          unrollRatio = 0.015;
-          waveMorph = 0.0;
-          hangLen = STUB_LEN;
-          rippleAmp = 0.0;
+          frontRatio = 0;
+          backRatio = 0;
+          rippleAmp = 0;
+          feedPx = 0;
         }
 
-        const anchor = getSlotAnchor();
-        const wmRect = watermarkEl.getBoundingClientRect();
-        const slabRect = anchor.slabRect;
-        // Ceiling kept cleanly above flush-bottom JAN SAHAYAK (+24px above wm top for centered 70px ribbon)
-        const wmTopWorldY = (viewH * 0.5) - (wmRect.top - slabRect.top) + 24;
-        const tFlow = nowMs * 0.0014;
+        // 1. FRONT LAYER: Straight 80mm slip printing straight down behind CTA & JAN SAHAYAK off bottom viewport
+        const bottomExitY = -(viewH * 0.5 + 115);
+        const totalDropLen = anchor.pos.y - bottomExitY;
+        const activeFrontLen = lerp(8, totalDropLen, frontRatio);
 
-        for (let j = 0; j <= SEG_V; j++) {
-          const s = j / SEG_V;
-          const curlForward = hangLen <= 12 ? (s * 2.4) : (Math.sin(s * Math.PI * 0.7) * 12 + s * 8);
-          const sxPos = anchor.pos.x + anchor.outDir.x * curlForward;
-          const syPos = anchor.pos.y - s * hangLen + anchor.outDir.y * curlForward;
-          const szPos = anchor.pos.z + anchor.outDir.z * curlForward;
+        frontLayer.renderFrame({
+          initDir: anchor.rightDir,
+          unrollRatio: frontRatio,
+          feedPx: frontRatio > 0.02 ? feedPx : 0,
+          sampleFn: (s, _d, out) => {
+            const distDown = s * activeFrontLen;
+            const y = anchor.pos.y - distDown;
+            const progressY = distDown / totalDropLen;
+            const xSway = rippleAmp > 0.01 ? Math.sin(tFlow * 0.9 - progressY * 6.5) * 3.5 * rippleAmp * smoothstep(0.08, 0.55, s) : 0;
+            const x = anchor.pos.x + anchor.outDir.x * (s * 4) + xSway;
+            // Emerges forward from printer slot lip, clears behind Launch Kiosk -> and JAN SAHAYAK cleanly
+            const zSlotCurl = Math.sin(progressY * Math.PI * 0.72) * 18 * smoothstep(0.0, 0.14, progressY);
+            const zBreeze = rippleAmp > 0.01 ? Math.cos(tFlow * 1.15 - progressY * 7.2) * 5.0 * rippleAmp * smoothstep(0.10, 0.60, s) : 0;
+            const z = anchor.pos.z - progressY * 42 + zSlotCurl + zBreeze;
+            out.set(x, y, z);
+          },
+          rollFn: (s) => rippleAmp * 0.07 * Math.sin(tFlow * 0.8 - s * 4.2) * smoothstep(0.15, 0.85, s),
+          halfWFn: () => anchor.halfW,
+          cupFn: (s) => (activeFrontLen < 24 ? 0.45 : lerp(1.0, 2.2, smoothstep(0.0, 0.18, s))),
+          shadeFn: (s, d) => {
+            const slotShadow = smoothstep(0.0, 0.08, s);
+            const bottomDim = lerp(1.0, 0.74, smoothstep(0.58, 1.0, d));
+            return lerp(0.80, 1.0, slotShadow) * bottomDim;
+          }
+        });
 
-          if (waveMorph > 0.0005) {
-            const d = s * unrollRatio;
-            sampleWavePoint(d, anchor.pos, wmTopWorldY, tmpP);
-            if (rippleAmp > 0.01) {
-              const fade = smoothstep(0.05, 0.22, s);
-              tmpP.y += Math.sin(tFlow - d * 11.2) * 7.5 * rippleAmp * fade;
-              tmpP.z += Math.cos(tFlow * 0.85 - d * 9.5) * 6.5 * rippleAmp * fade;
+        // 2. BACK LAYER: Continuation wrapping down from viewport TOP and weaving behind the 3D kiosk
+        if (backRatio > 0.004) {
+          backLayer.mesh.visible = true;
+          const topEntryY = viewH * 0.5 + 95;
+          const xWing = Math.min(285, viewW * 0.24);
+          const xFarR = Math.min(310, viewW * 0.26);
+
+          backLayer.renderFrame({
+            initDir: topEntryRight,
+            unrollRatio: backRatio,
+            feedPx,
+            sampleFn: (s, d, out) => {
+              // Sweeps from top portal -> left spotlight gap above "No internet." -> behind kiosk middle -> right gap below "No cloud." -> behind lower bezel -> fades left
+              const p1 = smoothstep(0.0, 0.26, d);
+              const p2 = smoothstep(0.24, 0.64, d);
+              const p3 = smoothstep(0.62, 1.0, d);
+
+              const topEntryX = -Math.min(295, viewW * 0.24);
+              let x = lerp(topEntryX, -xWing, p1);
+              x = lerp(x, xFarR, p2);
+              x = lerp(x, -xWing * 0.96, p3);
+
+              const yStart = topEntryY;
+              const yUpperLeft = viewH * 0.215; // Clear above "No internet."
+              const yBehindMid = -viewH * 0.135; // Emerges below "No cloud." on right
+              const yLowerBack = -viewH * 0.225; // Curls behind lower kiosk bezel above CTA
+              let y = lerp(yStart, yUpperLeft, Math.pow(p1, 0.85));
+              y = lerp(y, yBehindMid, p2);
+              y = lerp(y, yLowerBack, p3);
+
+              const z =
+                -22
+                + 58 * Math.exp(-Math.pow((d - 0.23) / 0.09, 2))
+                - 118 * Math.exp(-Math.pow((d - 0.45) / 0.12, 2))
+                + 54 * Math.exp(-Math.pow((d - 0.67) / 0.09, 2))
+                - 130 * Math.exp(-Math.pow((d - 0.88) / 0.12, 2));
+
+              const sway = rippleAmp * smoothstep(0.06, 0.28, s);
+              const wy = sway * Math.sin(tFlow - d * 9.5) * 8.5;
+              const wz = sway * Math.cos(tFlow * 0.9 - d * 8.2) * 9.0;
+              out.set(x, y + wy, z + wz);
+            },
+            rollFn: (_s, d) => 0.85 * smoothstep(0.08, 0.28, d) - 1.55 * smoothstep(0.40, 0.68, d) + 0.95 * smoothstep(0.72, 0.96, d),
+            halfWFn: (_s, d) => anchor.halfW * lerp(0.98, 0.78, smoothstep(0.82, 1.0, d)),
+            cupFn: (s) => 2.6 * smoothstep(0.0, 0.12, s),
+            shadeFn: (_s, d, pos) => {
+              // Subtle dim behind headline at top entry so serif text stays razor crisp; depth shading behind kiosk; tail fade
+              const topMask = lerp(0.44, 1.0, smoothstep(0.08, 0.24, d));
+              const depthShade = lerp(0.24, 0.96, smoothstep(-130, 50, pos.z));
+              const tailFade = lerp(1.0, 0.06, smoothstep(0.84, 1.0, d));
+              return topMask * depthShade * tailFade;
             }
-            centerPts[j].set(
-              lerp(sxPos, tmpP.x, waveMorph),
-              lerp(syPos, tmpP.y, waveMorph),
-              lerp(szPos, tmpP.z, waveMorph)
-            );
-          } else {
-            centerPts[j].set(sxPos, syPos, szPos);
-          }
-
-          arcLens[j] = j === 0 ? 0 : arcLens[j - 1] + centerPts[j].distanceTo(centerPts[j - 1]);
+          });
+        } else {
+          backLayer.mesh.visible = false;
+          backLayer.clearOnly();
         }
 
-        for (let j = 0; j <= SEG_V; j++) {
-          const j0 = Math.max(0, j - 1);
-          const j1 = Math.min(SEG_V, j + 1);
-          tDiff.subVectors(centerPts[j1], centerPts[j0]);
-          if (tDiff.lengthSq() < 1e-6) tDiff.set(0, -1, 0);
-          else tDiff.normalize();
-          tangents[j].copy(tDiff);
-
-          if (j === 0) {
-            const dProj = anchor.rightDir.dot(tangents[0]);
-            frameW[0].copy(anchor.rightDir).addScaledVector(tangents[0], -dProj);
-            if (frameW[0].lengthSq() < 1e-5) frameW[0].copy(anchor.rightDir);
-            else frameW[0].normalize();
-          } else {
-            qStep.setFromUnitVectors(tangents[j - 1], tangents[j]);
-            frameW[j].copy(frameW[j - 1]).applyQuaternion(qStep).normalize();
-          }
-        }
-
-        const posAttr = geo.attributes.position;
-        const uvAttr = geo.attributes.uv;
-        const colAttr = geo.attributes.color;
-
-        for (let j = 0; j <= SEG_V; j++) {
-          const s = j / SEG_V;
-          const d = s * unrollRatio;
-          const T = tangents[j];
-
-          if (waveMorph < 0.001) {
-            wDir.copy(anchor.rightDir);
-          } else {
-            const roll = (+0.95 * smoothstep(0.08, 0.28, d) + 2.15 * smoothstep(0.45, 0.74, d) + 0.48 * Math.sin(d * 8.5) * smoothstep(0.16, 0.36, d)) * waveMorph;
-            wDir.copy(frameW[j]).applyAxisAngle(T, roll).normalize();
-          }
-
-          nDir.crossVectors(T, wDir).normalize();
-
-          const tailTaper = lerp(1.0, 0.78, smoothstep(0.84, 1.0, d));
-          const localHalfW = anchor.halfW * lerp(1.0, (1.04 + 0.08 * Math.sin(d * Math.PI)) * tailTaper, waveMorph);
-          const slotShade = smoothstep(0.0, 0.04, s);
-          const depthZ = centerPts[j].z;
-          const depthShade = lerp(0.16, 1.0, smoothstep(-115, 65, depthZ));
-          // Organic vignette fade along outer right tip so tail melts cleanly into dark matte backdrop
-          const tailVignette = waveMorph > 0.1 ? lerp(1.0, 0.12, smoothstep(0.86, 1.0, d)) : 1.0;
-          const shade = lerp(0.82, 1.0, slotShade) * depthShade * tailVignette;
-
-          const effLen = waveMorph <= 0.001
-            ? arcLens[j]
-            : lerp(arcLens[j], arcLens[j] - feedPx, smoothstep(0.0, 0.22, waveMorph));
-          const uvY = 1.0 - (effLen / FULL_TEX_LEN);
-
-          for (let i = 0; i <= SEG_U; i++) {
-            const u = i / SEG_U;
-            const uOff = (u - 0.5) * 2.0;
-            const cup = (1.0 - uOff * uOff) * (hangLen <= 12 ? 0.4 : lerp(1.5, 3.4, waveMorph)) * smoothstep(0.0, 0.1, s);
-            const idx = j * (SEG_U + 1) + i;
-
-            const vx = centerPts[j].x + wDir.x * uOff * localHalfW + nDir.x * cup;
-            const vy = centerPts[j].y + wDir.y * uOff * localHalfW + nDir.y * cup;
-            const vz = centerPts[j].z + wDir.z * uOff * localHalfW + nDir.z * cup;
-
-            posAttr.setXYZ(idx, vx, vy, vz);
-            uvAttr.setXY(idx, u, uvY);
-            colAttr.setXYZ(idx, shade, shade, shade);
-          }
-        }
-
-        posAttr.needsUpdate = true;
-        uvAttr.needsUpdate = true;
-        colAttr.needsUpdate = true;
-        geo.computeVertexNormals();
-
-        renderer.clear();
-        renderer.render(scene, camera);
         state.rafId = requestAnimationFrame(updateAndRender);
       }
 
