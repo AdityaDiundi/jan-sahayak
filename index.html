@@ -316,14 +316,25 @@
     }
 
     @media (max-width: 900px) {
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 76px 16px 56px; }
+      .hero-top-crown { margin-bottom: 18px; }
       .hero-triad {
-        grid-template-columns: 1fr 1fr;
-        gap: 18px 20px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px 12px;
       }
-      .hero-stage { grid-column: 1 / -1; grid-row: 1; }
-      .hero-wing.left { justify-self: center; text-align: center; padding-right: 0; }
-      .hero-wing.right { justify-self: center; text-align: center; padding-left: 0; }
-      .hero-watermark { font-size: 38px; bottom: -2px; letter-spacing: 0.05em; }
+      .hero-stage { grid-column: 1 / -1; grid-row: 1; min-width: 0; max-width: 100%; }
+      .hero-wing { width: 100%; max-width: 100%; }
+      .hero-wing.left { justify-self: stretch; text-align: center; padding-right: 0; }
+      .hero-wing.right { justify-self: stretch; text-align: center; padding-left: 0; }
+      .hero-wing h2 { font-size: 20px; }
+      .hero-wing p { font-size: 11.5px; white-space: normal; }
+      .hero-watermark { font-size: 36px; bottom: -2px; letter-spacing: 0.05em; padding-left: 0.05em; }
+    }
+    @media (max-width: 680px) {
+      .hero-webgl-canvas.back { display: none; }
+      .hero-triad { gap: 18px 76px; }
+      .hero-wing.left { text-align: right; }
+      .hero-wing.right { text-align: left; }
     }
 
     /* Centered 3D Kiosk Stage (Locked to Slight Smooth Left/Right Pan Only) */
@@ -351,8 +362,8 @@
 
     .scale-hero { transform: scale(0.92); transform-style: preserve-3d; }
     @media (max-width: 620px) {
-      .hero-orbit-vp { width: 288px; height: 392px; }
-      .scale-hero { transform: scale(0.78); }
+      .hero-orbit-vp { width: 268px; height: 372px; max-width: 100%; }
+      .scale-hero { transform: scale(0.73); }
     }
 
     .hero-bottom-dock {
@@ -913,9 +924,16 @@
 
     @media (max-width: 1020px) {
       .sticky-track { height: auto; }
-      .sticky-viewport { position: static; height: auto; min-height: auto; padding: 32px 20px; gap: 24px; }
-      .sticky-body { grid-template-columns: 1fr; }
-      .sticky-center-device { height: 330px; }
+      .sticky-viewport { position: static; height: auto; min-height: auto; padding: 28px 16px; gap: 20px; }
+      .sticky-top-bar { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .sticky-heading, .sticky-bullets, .spec-bento { min-width: 0; width: 100%; }
+      .stage-switcher {
+        white-space: normal; flex-wrap: wrap; justify-self: stretch; justify-content: center;
+        width: 100%; border-radius: 16px;
+      }
+      .sticky-body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .sticky-center-device { height: 300px; max-width: 100%; overflow: hidden; }
+      .scale-sticky { transform: scale(0.56); }
     }
 
     /* ============================================================
@@ -1200,6 +1218,56 @@
       height: 7px;
       border-radius: 50%;
       background: var(--amber);
+    }
+
+    /* ============================================================
+       FAQ ACCORDION (CLEAN HAIRLINE DETAILS/SUMMARY)
+       ============================================================ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 860px;
+    }
+    details.faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 16px 20px;
+      transition: border-color 0.16s ease;
+    }
+    details.faq-item[open] {
+      border-color: rgba(20, 20, 20, 0.25);
+    }
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--terracotta);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
     }
 
     /* ============================================================
@@ -1517,8 +1585,8 @@
       <div class="two-tone-offset">
         <div></div>
         <div>
-          <p class="two-tone-lead">Public technology should give people clarity before a legal meeting—not collect their data or guess the law.</p>
-          <p class="two-tone-sub">Rural paralegals often spend the first ten minutes of every visit sorting basic forms and eligibility. Jan Sahayak handles that first step offline in 1–2 seconds—matching speech to 149 central and Bihar entitlements across 1,213 rules (67 reviewed twice by lawyers) without inventing rupee amounts or sending voices online.</p>
+          <p class="two-tone-lead">Clarity before a legal meeting—without collecting citizen data or guessing the law.</p>
+          <p class="two-tone-sub">In 1–2 seconds offline, Jan Sahayak matches local speech to 149 central and Bihar entitlements (1,213 rules; 67 reviewed twice by lawyers)—freeing paralegals from routine form triage.</p>
         </div>
       </div>
     </section>
@@ -1732,64 +1800,64 @@
       <div class="cards-3col">
         <article class="editorial-box">
           <span class="editorial-kicker">Without Jan Sahayak</span>
-          <h3>Lost wages &amp; broker dependence</h3>
-          <p>A daily-wage worker arrives at a Purnia legal-aid centre with a wage dispute, unsure which office handles it, what papers to bring, or whether free counsel applies. They lose workdays across repeat visits or pay informal brokers just to understand basic steps.</p>
+          <h3>Lost wages &amp; middlemen</h3>
+          <p>Workers lose workdays across repeat visits—unsure which office handles wage disputes, what papers matter, or whether free counsel applies.</p>
         </article>
 
         <article class="editorial-box">
           <span class="editorial-kicker">With Jan Sahayak</span>
-          <h3>Plain speech &amp; a paper checklist</h3>
-          <p>They speak in Hindi, Maithili, Bhojpuri, or Surjapuri without needing to read or write. In seconds, they hear relevant rights and take home a preliminary bilingual paper slip listing required documents and free helpline numbers.</p>
+          <h3>Plain speech &amp; paper slip</h3>
+          <p>They speak in Hindi, Maithili, Bhojpuri, or Surjapuri—no reading required—and leave with a spoken summary and bilingual document checklist.</p>
         </article>
 
         <article class="editorial-box dark-edge">
-          <span class="editorial-kicker">Shared Community Value</span>
-          <h3>Built with grassroots legal teams</h3>
-          <p>People walk into consultations informed rather than empty-handed. Janman People’s Foundation paralegals (6 mobilisers, 186 trained paralegals, 549 household baselines) spend less time repeating basic checklists and more time winning cases.</p>
+          <span class="editorial-kicker">Community Impact</span>
+          <h3>Built with local paralegals</h3>
+          <p>Citizens arrive prepared. Janman People’s Foundation (6 mobilisers, 186 paralegals, 549 baselines) spends less time on intake and more time winning cases.</p>
         </article>
       </div>
     </section>
 
     <!-- SECTION 5C: PRIVACY ARCHITECTURE, SAFETY & SCOPE BOUNDARIES -->
     <section class="gray-slab" id="safeguards">
-      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 28px;">
+      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 24px;">
         <div class="asym-header" style="margin-bottom: 4px;">
           <div class="asym-side-note">Trust &amp; Legal Safeguards</div>
-          <h2 class="asym-h2">Honest privacy controls, emergency routing, and clear boundaries.</h2>
+          <h2 class="asym-h2">Nothing saved, emergency routing, and honest limits.</h2>
         </div>
 
         <div class="cards-3col">
           <article class="editorial-box">
             <span class="editorial-kicker">Privacy by Design</span>
-            <h3>Nothing leaves the box</h3>
+            <h3>Temporary memory only</h3>
             <ul class="editorial-list">
-              <li><span><strong>What enters:</strong> Local microphone audio and an optional document photo (anyone can skip scanning).</span></li>
-              <li><span><strong>In memory only:</strong> Runs locally on the Jetson device; Aadhaar digits are hidden before rule lookup.</span></li>
-              <li><span><strong>Printed &amp; erased:</strong> Only the anonymous paper slip prints; voice and images are deleted at once with zero saved logs.</span></li>
-              <li><span><strong>Honest scope:</strong> These are technical privacy safeguards, separate from formal legal DPDP audit certification.</span></li>
+              <li><span><strong>Optional scan:</strong> Anyone can skip document scanning.</span></li>
+              <li><span><strong>In memory only:</strong> Aadhaar digits are masked on-device; nothing goes online.</span></li>
+              <li><span><strong>Erased right away:</strong> Voice and photos wipe immediately after printing, with zero logs.</span></li>
+              <li><span><strong>Scope note:</strong> Technical privacy safeguards, separate from formal DPDP legal audit certification.</span></li>
             </ul>
           </article>
 
           <article class="editorial-box">
-            <span class="editorial-kicker">Emergency &amp; Legal Boundaries</span>
+            <span class="editorial-kicker">Emergency &amp; Legal Limits</span>
             <h3>Immediate help &amp; human care</h3>
             <div class="helpline-row">
-              <span class="helpline-chip urgent">112 · Immediate Emergency</span>
+              <span class="helpline-chip urgent">112 · Emergency</span>
               <span class="helpline-chip">181 · Women Helpline</span>
-              <span class="helpline-chip">15100 · NALSA Legal Aid</span>
+              <span class="helpline-chip">15100 · Free Legal Aid</span>
             </div>
-            <p style="margin-top:4px;">Anyone facing active violence or immediate danger is routed first to <strong>112</strong> emergency help, <strong>181</strong> Women Helpline, and a human Legal Aid Fellow.</p>
-            <p><strong>Disclaimer:</strong> Voice replies and printed slips give <strong>preliminary information only</strong>—not legal advice or a final decision on eligibility.</p>
+            <p style="margin-top:4px;">Active danger routes first to <strong>112</strong>, <strong>181</strong>, and a human Legal Aid Fellow.</p>
+            <p><strong>Disclaimer:</strong> Printed slips are <strong>preliminary information only</strong>—not legal advice or a final eligibility decision.</p>
           </article>
 
           <article class="editorial-box">
-            <span class="editorial-kicker">What Jan Sahayak Cannot Do</span>
-            <h3>Clear, honest limits</h3>
+            <span class="editorial-kicker">What It Cannot Do</span>
+            <h3>Clear boundaries</h3>
             <ul class="editorial-list">
-              <li><span>Cannot file court cases, police complaints, or official government applications.</span></li>
-              <li><span>Cannot approve benefits, verify legal identity, or replace a human lawyer’s judgment.</span></li>
-              <li><span>Cannot replace emergency responders (112) in criminal or domestic-violence crises.</span></li>
-              <li><span>Cannot invent payout numbers or answer outside the 149 mapped entitlements (67 reviewed twice by lawyers).</span></li>
+              <li><span>Does not file court petitions, FIRs, or official government forms.</span></li>
+              <li><span>Does not approve benefits or replace a human lawyer.</span></li>
+              <li><span>Does not replace <strong>112</strong> emergency responders.</span></li>
+              <li><span>Covers only the 149 mapped entitlements (67 reviewed twice by lawyers).</span></li>
             </ul>
           </article>
         </div>
@@ -1838,6 +1906,37 @@
           </div>
           <span style="font-size:13px;font-weight:600;color:#141414;">Inspect 3D BOM Studio →</span>
         </a>
+      </div>
+    </section>
+
+    <!-- SECTION 6B: FREQUENTLY ASKED QUESTIONS -->
+    <section class="white-band" id="faq" style="padding-top: 20px;">
+      <div class="asym-header" style="margin-bottom: 28px;">
+        <div class="asym-side-note">Questions &amp; Answers</div>
+        <h2 class="asym-h2">Common questions from reviewers and community partners.</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Does this live website run offline?</summary>
+          <p>No. This website and the browser simulator are online demos. Actual offline processing (0 network bytes) runs on the physical Jetson Orin Nano prototype, with field validation planned for the January pilot in Purnia.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are the legal rules checked?</summary>
+          <p>We mapped 149 central and Bihar entitlements into 1,213 deterministic rules (57 automated tests passing), with 67 entries reviewed twice by lawyers. Voice answers and printed slips are preliminary information, not legal advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens to citizen voice recordings and ID photos?</summary>
+          <p>Nothing is saved. Voice audio and optional document scans are processed only in temporary memory on the physical unit—Aadhaar digits are masked, and raw media is erased right after printing. Users can decline scanning anytime.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if someone is in immediate danger or facing violence?</summary>
+          <p>Jan Sahayak is not an emergency service. Anyone facing immediate danger is directed straight to 112 (Emergency), 181 (Women Helpline), 15100 (Free Legal Aid), and a human Legal Aid Fellow.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who builds and maintains the devices in rural centres?</summary>
+          <p>Jan Sahayak is co-designed with Janman People's Foundation (6 mobilisers, 186 trained paralegals). Its open-source shell (CERN-OHL-P-2.0) opens via two bottom screws in 10 seconds so local technicians can swap paper rolls or switches.</p>
+        </details>
       </div>
     </section>
 

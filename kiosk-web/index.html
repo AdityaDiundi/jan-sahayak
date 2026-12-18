@@ -120,14 +120,29 @@
     }
     @media (max-width: 960px) {
       .studio-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         justify-items: center;
+      }
+      .studio-stage, .showcase-wrap {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
       }
       .test-rail {
         position: static;
         width: 100%;
         max-width: 520px;
       }
+    }
+    @media (max-width: 760px) {
+      nav.site-nav {
+        position: static;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .showcase-wrap { padding: 14px; }
+      .scene-3d-viewport { height: 390px; }
+      .specs-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .rail-hdr {
       display: flex;
