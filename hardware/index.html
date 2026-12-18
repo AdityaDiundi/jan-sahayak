@@ -52,19 +52,6 @@
       .studio-page-slab { padding: 14px 14px 28px; }
     }
 
-    body.meshy-clean {
-      background: #f3f2ee;
-      padding: 16px;
-      justify-content: center;
-    }
-    body.meshy-clean .studio-page-slab {
-      background: transparent;
-      min-height: auto;
-    }
-    body.meshy-clean nav.site-nav,
-    body.meshy-clean .hud-top,
-    body.meshy-clean .spec-strip { display: none; }
-
     /* Unified Dark Gallery Navigation Bar (Matches Home 1:1) */
     nav.site-nav {
       width: 100%;
@@ -306,10 +293,6 @@
     .device-3d.xray .lcd-active { opacity: 0.15; }
 
     .lcd-ui { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
-    body.meshy-clean .lcd-active { background: #1a1e22; display: flex; align-items: center; justify-content: center; }
-    body.meshy-clean .lcd-ui { display: none; }
-    .meshy-clean-emblem { display: none; }
-    body.meshy-clean .meshy-clean-emblem { display: flex; align-items: center; justify-content: center; color: rgba(235, 231, 223, 0.5); }
 
     .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #52504c; }
     .lcd-trust { display: inline-flex; align-items: center; gap: 4px; background: rgba(20, 20, 20, 0.045); padding: 2px 6px; border-radius: 99px; }
@@ -742,7 +725,6 @@
       <button class="btn-pill cam" onclick="setAngle('back', this)">Back Fan &amp; 80mm Roll</button>
       <button id="btn-xray" class="btn-pill teal" onclick="toggleXray()">X-Ray Internals &amp; DP</button>
       <button id="btn-slip" class="btn-pill green active" onclick="toggleSlip()">80mm Slip</button>
-      <button id="btn-meshy" class="btn-pill accent" onclick="toggleMeshyClean()">Meshy Input Mode</button>
     </div>
   </div>
 
@@ -817,15 +799,12 @@
                 <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
               </div>
               <div class="lcd-list">
-                <div class="lcd-row"><div><span class="r-main">मज़दूरी, नोटिस या वकील</span><span class="r-sub">मुफ़्त कानूनी मदद · 15100</span></div><span class="r-chev">›</span></div>
-                <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत सुरक्षा</span><span class="r-sub">महिला हेल्पलाइन · 181</span></div><span class="r-chev">›</span></div>
-                <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">कैमरे से कागज़ जांचें</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">मज़दूरी या कानूनी नोटिस</span><span class="r-sub">मुफ़्त वकील · 15100</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत खतरा</span><span class="r-sub">आपातकाल 112 · मदद 181</span></div><span class="r-chev">›</span></div>
+                <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">वैकल्पिक कागज़ जांच</span></div><span class="r-chev">›</span></div>
                 <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span class="r-chev">›</span></div>
               </div>
               <div class="lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
-            </div>
-            <div class="meshy-clean-emblem">
-              <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-2.5 6a3 3 0 005 0L5 7zm14 0l-2.5 6a3 3 0 005 0L19 7zM8 21h8"/></svg>
             </div>
           </div>
         </div>
@@ -916,10 +895,6 @@
       const on = document.getElementById('slip-3d').classList.toggle('out');
       document.getElementById('btn-slip').classList.toggle('active', on);
     }
-    function toggleMeshyClean() {
-      const on = document.body.classList.toggle('meshy-clean');
-      document.getElementById('btn-meshy').classList.toggle('active', on);
-    }
     stage.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; stage.setPointerCapture(e.pointerId); });
     stage.addEventListener('pointermove', e => {
       if (!drag) return;
@@ -931,9 +906,6 @@
     });
     stage.addEventListener('pointerup', () => drag = false);
     stage.addEventListener('pointercancel', () => drag = false);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && document.body.classList.contains('meshy-clean')) toggleMeshyClean();
-    });
   </script>
 </body>
 </html>
