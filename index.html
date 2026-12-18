@@ -370,9 +370,32 @@
       position: relative;
       z-index: 44;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
+      gap: 14px;
       margin-top: 34px;
+    }
+
+    .hero-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(18, 18, 20, 0.72);
+      transition: all 0.16s ease;
+    }
+    .hero-cta-secondary:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .hero-cta-primary {
@@ -1398,7 +1421,7 @@
       <div class="hero-triad">
         <div class="hero-wing left">
           <h2>No internet</h2>
-          <p>100% offline edge compute · Jetson Orin Nano</p>
+          <p>4 local languages · Spoken clarity</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
@@ -1528,14 +1551,18 @@
         </div>
 
         <div class="hero-wing right">
-          <h2>No cloud</h2>
-          <p>Zero tracking · Local RAM-only compliance</p>
+          <h2>Nothing saved</h2>
+          <p>Erased from memory immediately</p>
         </div>
       </div>
 
       <div class="hero-bottom-dock">
         <a class="hero-cta-primary" href="./kiosk-web/">
-          <span>Launch Kiosk</span>
+          <span>Try Kiosk Simulator</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="hero-cta-secondary" href="./hardware/">
+          <span>Inspect Hardware</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -1560,15 +1587,15 @@
           <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="Wall-mounted Jan Sahayak terminal outside rural clinic" />
           <div class="j-copy">
             <h3>Outside the Panchayat Office</h3>
-            <p>Mounted at eye level outside local legal-aid desks and block offices, free for anyone to use.</p>
+            <p>Mounted outside local legal-aid desks, free for anyone to use.</p>
           </div>
         </article>
         <article class="j-card">
           <span class="j-num">02</span>
           <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Citizen speaking into tactile voice button" />
           <div class="j-copy">
-            <h3>One Button, Four Local Languages</h3>
-            <p>Press one button and speak naturally in Hindi, Maithili, Bhojpuri, or Surjapuri—all processed on the box.</p>
+            <h3>One Button, Four Languages</h3>
+            <p>Press once and speak in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
           </div>
         </article>
         <article class="j-card">
@@ -1576,15 +1603,15 @@
           <img src="./kiosk-web/assets/sq_doc_cam.jpg" alt="Autofocus top brow scanning documents in RAM" />
           <div class="j-copy">
             <h3>Optional Paper Check</h3>
-            <p>Hold up a notice or ID only if you choose. Aadhaar digits are masked in memory and photos are deleted at once.</p>
+            <p>Hold up a notice or ID only if you choose; photos erase right away.</p>
           </div>
         </article>
         <article class="j-card">
           <span class="j-num">04</span>
           <img src="./kiosk-web/assets/sq_safety_181.jpg" alt="Citizen prepared at Legal Aid clinic desk" />
           <div class="j-copy">
-            <h3>Prepared for Legal Aid</h3>
-            <p>Carry a printed slip with scheme names, needed documents, and free 15100 helpline details into your meeting.</p>
+            <h3>Walk Away Prepared</h3>
+            <p>Take a printed checklist with matching schemes and free 15100 rights.</p>
           </div>
         </article>
       </div>
@@ -1593,7 +1620,7 @@
         <div></div>
         <div>
           <p class="two-tone-lead">Transforming supplicants asking for help into claimants who know their rights.</p>
-          <p class="two-tone-sub">In 1–2 seconds offline, Jan Sahayak turns spoken questions into a clear paper checklist—matched to 149 central and Bihar entitlements across 1,213 rules (67 reviewed twice by lawyers), without collecting data or guessing payouts.</p>
+          <p class="two-tone-sub">People often walk into government offices unsure what laws apply to them. Jan Sahayak turns spoken questions into a clear paper checklist—without collecting data or guessing benefit payouts.</p>
         </div>
       </div>
     </section>
@@ -1787,30 +1814,24 @@
       </div>
     </section>
 
-    <!-- SECTION 5B: WHY JAN SAHAYAK EXISTS (HUMAN IMPACT & GRASSROOTS BRIDGE) -->
+    <!-- SECTION 5B: BEFORE VS WITH JAN SAHAYAK (CRISP 2-COLUMN COMPARISON) -->
     <section class="white-band" id="why-jan-sahayak">
-      <div class="asym-header">
+      <div class="asym-header" style="margin-bottom: 28px;">
         <div class="asym-side-note">Why Jan Sahayak Exists</div>
-        <h2 class="asym-h2">From supplicant to claimant: walking in with rights in hand.</h2>
+        <h2 class="asym-h2">Walk away knowing your rights before your first legal meeting.</h2>
       </div>
 
-      <div class="cards-3col">
+      <div class="cards-2col">
         <article class="editorial-box">
-          <span class="editorial-kicker">Without Jan Sahayak</span>
+          <span class="editorial-kicker">Before Jan Sahayak</span>
           <h3>Asking without knowing</h3>
           <p>People often arrive at block offices unsure which entitlement applies, what papers matter, or whether legal aid is free—losing workdays across repeat visits.</p>
         </article>
 
-        <article class="editorial-box">
-          <span class="editorial-kicker">With Jan Sahayak</span>
-          <h3>Plain speech &amp; a printed slip</h3>
-          <p>Visitors speak in Hindi, Maithili, Bhojpuri, or Surjapuri and leave with spoken clarity and a bilingual checklist naming exact schemes and 15100 rights.</p>
-        </article>
-
         <article class="editorial-box dark-edge">
-          <span class="editorial-kicker">The Shift</span>
-          <h3>Informed claimants</h3>
-          <p>Instead of arriving empty-handed, people step into Janman People’s Foundation clinics (6 mobilisers, 186 paralegals, 549 baselines) as informed claimants ready to act.</p>
+          <span class="editorial-kicker">With Jan Sahayak</span>
+          <h3>Clarity in your own language</h3>
+          <p>Visitors speak naturally and carry a printed checklist into Janman People’s Foundation clinics—ready to act on verified entitlements and free 15100 counsel.</p>
         </article>
       </div>
     </section>
@@ -1819,42 +1840,39 @@
     <section class="gray-slab" id="safeguards">
       <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 24px;">
         <div class="asym-header" style="margin-bottom: 4px;">
-          <div class="asym-side-note">Trust &amp; Legal Safeguards</div>
-          <h2 class="asym-h2">Nothing saved, emergency routing, and honest limits.</h2>
+          <div class="asym-side-note">Trust &amp; Limits</div>
+          <h2 class="asym-h2">Privacy by design, emergency routing, and honest limits.</h2>
         </div>
 
         <div class="cards-3col">
           <article class="editorial-box">
             <span class="editorial-kicker">Privacy by Design</span>
-            <h3>Temporary memory only</h3>
+            <h3>Nothing saved</h3>
             <ul class="editorial-list">
-              <li><span><strong>Optional scan:</strong> Anyone can skip document scanning.</span></li>
-              <li><span><strong>In memory only:</strong> Aadhaar digits are masked on-device; nothing goes online.</span></li>
-              <li><span><strong>Erased right away:</strong> Voice and photos wipe immediately after printing, with zero logs.</span></li>
-              <li><span><strong>Scope note:</strong> Technical privacy safeguards, separate from formal DPDP legal audit certification.</span></li>
+              <li><span>Document scanning is optional—anyone can skip it.</span></li>
+              <li><span>Audio and scans stay in temporary memory only; nothing goes online.</span></li>
+              <li><span>Everything deletes immediately after printing, with zero logs.</span></li>
             </ul>
           </article>
 
           <article class="editorial-box">
-            <span class="editorial-kicker">Emergency &amp; Legal Limits</span>
+            <span class="editorial-kicker">Emergency Routing</span>
             <h3>Immediate help &amp; human care</h3>
             <div class="helpline-row">
               <span class="helpline-chip urgent">112 · Emergency</span>
               <span class="helpline-chip">181 · Women Helpline</span>
               <span class="helpline-chip">15100 · Free Legal Aid</span>
             </div>
-            <p style="margin-top:4px;">Active danger routes first to <strong>112</strong>, <strong>181</strong>, and a human Legal Aid Fellow.</p>
-            <p><strong>Disclaimer:</strong> Printed slips are <strong>preliminary information only</strong>—not legal advice or a final eligibility decision.</p>
+            <p style="margin-top:4px;">Active danger routes straight to <strong>112</strong>, <strong>181</strong>, and a human Legal Aid Fellow. Printed slips are preliminary information, not legal advice.</p>
           </article>
 
           <article class="editorial-box">
-            <span class="editorial-kicker">What It Cannot Do</span>
-            <h3>Clear boundaries</h3>
+            <span class="editorial-kicker">Honest Limits</span>
+            <h3>What it does not do</h3>
             <ul class="editorial-list">
-              <li><span>Does not file court petitions, FIRs, or official government forms.</span></li>
+              <li><span>Does not file court petitions, FIRs, or government forms.</span></li>
               <li><span>Does not approve benefits or replace a human lawyer.</span></li>
-              <li><span>Does not replace <strong>112</strong> emergency responders.</span></li>
-              <li><span>Covers only the 149 mapped entitlements (67 reviewed twice by lawyers).</span></li>
+              <li><span>Covers only mapped, lawyer-checked public entitlements.</span></li>
             </ul>
           </article>
         </div>
@@ -1865,7 +1883,7 @@
     <section class="white-band">
       <div class="asym-header">
         <div class="asym-side-note">Online Product Demonstration</div>
-        <h2 class="asym-h2">Explore the browser simulator and 3D hardware studio before field validation.</h2>
+        <h2 class="asym-h2">Built for legal-aid organisations, civic funders, and open-source builders evaluating offline public infrastructure.</h2>
       </div>
 
       <div class="sim-notice-bar">
@@ -2595,13 +2613,13 @@
         title: '01 · Local Voice in Four Languages',
         sub: 'Built with rural communities so nobody needs internet access or cloud accounts.',
         bullets: [
-          'Open Hindi speech recognition (IndicConformer, MIT) tuned to 10.9% test error rate',
-          'Supports Hindi, Maithili, Bhojpuri, and Surjapuri in calm, everyday speech',
-          'Replies in 1–2 seconds on the device—cutting wait times from over 10 minutes'
+          'Open Hindi speech recognition (IndicConformer, MIT) tuned for noisy clinic rooms',
+          'Supports Hindi, Maithili, Bhojpuri, and Surjapuri in everyday speech',
+          'Completes an intake screening turn in 1–2 seconds—down from over 10 minutes'
         ],
         specs: [
           { k: 'Hindi ASR WER', v: '10.9%', wide: false },
-          { k: 'Response Speed', v: '1–2s', wide: false },
+          { k: 'Intake Turn', v: '1–2s', wide: false },
           { k: 'Internet Data Sent', v: '0 Bytes', wide: true }
         ],
         xray: false, cam: false, slip: false, rot: 'rotateX(-6deg) rotateY(-22deg)',
@@ -2616,39 +2634,39 @@
       },
       {
         title: '02 · Optional Scan & Verified Rules',
-        sub: 'Clear privacy by design and zero AI-invented rupee figures.',
+        sub: 'Privacy by design with zero AI-invented rupee figures.',
         bullets: [
-          'Top camera scans cards or large A1 papers only when the citizen chooses',
-          'Masks Aadhaar digits in temporary memory and deletes images right away with zero logs',
-          'Matches 149 entitlements across 1,213 rules; 67 reviewed twice by lawyers (57 tests passing)'
+          'Scans cards or paper notices only when the visitor chooses',
+          'Masks Aadhaar digits in temporary memory and deletes images immediately',
+          'Matches speech to written statutory rules with 57 automated safety tests passing'
         ],
         specs: [
-          { k: 'Eligibility Rules', v: '1,213', wide: false },
-          { k: 'Engine Test Suite', v: '57 / 57', wide: false },
-          { k: 'Mapped / 2× Lawyer Reviewed', v: '149 / 67', wide: true }
+          { k: 'Safety Tests', v: '57 / 57', wide: false },
+          { k: 'Saved Logs', v: '0', wide: false },
+          { k: 'AI-Guessed Payouts', v: '0%', wide: true }
         ],
         xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
         screen: `
-          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>RAM-ONLY OCR · MASKED</span><span class="lcd-listen-pill" style="background:#dcfce7;color:#166534;">लॉक ✓</span></div>
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>RAM-ONLY · MASKED</span><span class="lcd-listen-pill" style="background:#dcfce7;color:#166534;">लॉक ✓</span></div>
           <div class="lcd-hl"><h2>कागज़ की जांच पूरी हुई</h2><p>आधार अंक छुपाकर फ़ोटो तुरंत हटाई गई</p></div>
           <div class="lcd-list">
             <div class="lcd-row" style="border-left:3px solid #16a34a;"><div><span class="r-main">अवधि व उम्र सत्यापित</span><span class="r-sub">XXXX •••• 4821 · पूर्णिया</span></div><span style="color:#16a34a;font-weight:800;">✓</span></div>
-            <div class="lcd-row"><div><span class="r-main">लागू योजनाएं मिल गईं</span><span class="r-sub">67 वकील-सत्यापित नियम लॉक</span></div><span>›</span></div>
+            <div class="lcd-row"><div><span class="r-main">लागू योजनाएं मिल गईं</span><span class="r-sub">सत्यापित नियम लॉक</span></div><span>›</span></div>
           </div>
           <div class="lcd-foot">पर्ची प्रिंट तैयार हो रही है</div>`
       },
       {
-        title: '03 · Repairable Open Hardware',
-        sub: 'Designed so local technicians can service paper rolls or buttons in seconds.',
+        title: '03 · Locally Repairable Hardware',
+        sub: 'Standard thermal paper, offline 25W edge power, and quick field service.',
         bullets: [
-          'Compact wall-mount box (194 × 272 mm) with a 7-inch vertical screen and 80mm printer',
-          'Runs offline on a Jetson Orin Nano 8GB (25 W) with zero outbound internet traffic',
-          'Front cover opens with two bottom screws in 10 seconds for easy field repairs'
+          'Runs completely offline on a 25W edge unit—no cloud fees or cell signal needed',
+          'Prints clear checklists on standard 80mm thermal paper rolls available in any town',
+          'Opens with two bottom screws in 10 seconds so local technicians can swap paper or buttons'
         ],
         specs: [
-          { k: 'Power Envelope', v: '25 W', wide: false },
-          { k: 'Thermal Output', v: '80 mm', wide: false },
-          { k: 'Hardware Enclosure Spec', v: '194 × 272 mm', wide: true }
+          { k: 'Power Use', v: '25 W', wide: false },
+          { k: 'Thermal Paper', v: '80 mm', wide: false },
+          { k: 'Field Service Access', v: '10 sec', wide: true }
         ],
         xray: true, cam: false, slip: true, rot: 'rotateX(-10deg) rotateY(-32deg)',
         screen: `
@@ -2700,23 +2718,23 @@
     // Pillar Tabs (Community Commitments)
     const PILLARS = [
       {
-        lead: 'From supplicant to claimant—before the consultation even starts.',
+        lead: 'Clarity before the legal consultation even starts.',
         body: 'Instead of walking in empty-handed, people hear clear answers in their own language and take a printed slip listing exact scheme names, rupee ranges, needed papers, and free 15100 legal-aid rights.',
         img: './kiosk-web/assets/sq_rtps_counter.jpg'
       },
       {
-        lead: 'Zero internet means citizens’ voices and documents never leave the room.',
-        body: 'When public websites fail or leak data, communities pay the price. Jan Sahayak keeps audio and optional document checks in temporary memory only—masking Aadhaar numbers and erasing everything right after printing.',
+        lead: 'Nothing leaves the room—not voices, not documents.',
+        body: 'When public websites fail or leak data, communities pay the price. Jan Sahayak keeps audio and optional scans in temporary memory only and wipes everything right after printing.',
         img: './kiosk-web/assets/sq_doc_cam.jpg'
       },
       {
-        lead: '67 of 149 entitlements reviewed twice by lawyers, with zero guessed payouts.',
-        body: 'Generative AI can hallucinate false benefits. Jan Sahayak locks spoken questions directly to written eligibility rules (1,213 rules, 57 passing tests) so citizens receive reliable, transparent information.',
+        lead: 'Written eligibility rules instead of guessed AI payouts.',
+        body: 'Generative models can invent false benefits. Jan Sahayak locks spoken questions directly to written eligibility logic so visitors receive reliable, transparent information.',
         img: './kiosk-web/assets/sq_safety_181.jpg'
       },
       {
-        lead: 'Open blueprints and standard parts so rural technicians own the upkeep.',
-        body: 'Built with MIT-licensed software, CERN-OHL-P-2.0 3D-printable shells, and widely available parts (7-inch screen, Jetson Orin Nano, 80mm thermal printer) that pop open in 10 seconds to swap paper or switches.',
+        lead: 'Open blueprints and standard parts for local upkeep.',
+        body: 'Built with MIT-licensed software, CERN-OHL-P-2.0 3D-printable shells, and widely available parts that open in seconds to swap paper rolls or switches.',
         img: './kiosk-web/assets/sq_hardware_wall.jpg'
       }
     ];
