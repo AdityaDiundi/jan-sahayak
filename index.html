@@ -939,40 +939,47 @@
     /* ============================================================
        SECTION 4: VECTOR NODE MAP + 1+2 HAIRLINE KPI BENTO
        ============================================================ */
-    .map-canvas-box {
-      width: 100%;
-      margin: 12px 0 44px;
-      border-radius: 20px;
-      background: #fafafa;
-      border: 1px solid rgba(20, 20, 20, 0.06);
-      padding: 20px 24px;
-      overflow: hidden;
-    }
-
     .kpi-split {
       display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 56px;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
       align-items: center;
     }
     @media (max-width: 900px) {
-      .kpi-split { grid-template-columns: 1fr; gap: 28px; }
+      .kpi-split { grid-template-columns: 1fr; gap: 24px; }
     }
 
-    .kpi-grid-1plus2 {
+    .kpi-grid-2x2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
+    }
+    @media (max-width: 480px) {
+      .kpi-grid-2x2 { grid-template-columns: 1fr; }
     }
     .kpi-box {
       border: 1px solid var(--border-light);
       border-radius: 16px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       background: #ffffff;
     }
-    .kpi-box.full { grid-column: span 2; }
-    .kpi-val { font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; }
-    .kpi-lbl { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 500; }
+    .kpi-val { font-size: clamp(26px, 2.8vw, 36px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.08; }
+    .kpi-lbl { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-weight: 500; line-height: 1.4; }
+    .partner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .partner-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--stone-bg);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
 
     /* ============================================================
        SECTION 5: ROUNDED NEUTRAL TABBED PILLARS (NASZE CELE PATTERN)
@@ -1538,7 +1545,7 @@
     <section class="white-band">
       <div class="asym-header">
         <div>
-          <p class="asym-side-note">Built for people visiting legal-aid centres before speaking to a lawyer—no reading skills, smartphones, or middlemen needed.</p>
+          <p class="asym-side-note">Voice-first legal information for anyone visiting a community legal-aid centre—no smartphone or app setup needed.</p>
           <div class="slider-controls">
             <button class="circle-btn" onclick="slideJourney(-1)" aria-label="Previous step">←</button>
             <button class="circle-btn" onclick="slideJourney(1)" aria-label="Next step">→</button>
@@ -1715,42 +1722,26 @@
       </div>
     </section>
 
-    <!-- SECTION 4: GROUNDWORK MAP & 1+2 KPI BENTO -->
+    <!-- SECTION 4: BALANCED COMMUNITY GROUNDWORK GRID -->
     <section class="white-band">
-      <div class="asym-header">
+      <div class="asym-header" style="margin-bottom: 32px;">
         <div class="asym-side-note">Community Groundwork · Purnia, Bihar</div>
-        <h2 class="asym-h2">Shaped alongside Janman People's Foundation and local paralegals across 12 Seemanchal settlements.</h2>
-      </div>
-
-      <div class="map-canvas-box" aria-hidden="true">
-        <svg viewBox="0 0 960 190" width="100%" height="150" fill="none">
-          <g fill="#e4e4e7">
-            <circle cx="80" cy="40" r="2.2"/><circle cx="110" cy="40" r="2.2"/><circle cx="140" cy="40" r="2.2"/><circle cx="170" cy="40" r="2.2"/><circle cx="200" cy="40" r="2.2"/><circle cx="230" cy="40" r="2.2"/><circle cx="260" cy="40" r="2.2"/><circle cx="290" cy="40" r="2.2"/><circle cx="320" cy="40" r="2.2"/><circle cx="350" cy="40" r="2.2"/><circle cx="380" cy="40" r="2.2"/><circle cx="410" cy="40" r="2.2"/><circle cx="440" cy="40" r="2.2"/><circle cx="470" cy="40" r="2.2"/><circle cx="500" cy="40" r="2.2"/><circle cx="530" cy="40" r="2.2"/><circle cx="560" cy="40" r="2.2"/><circle cx="590" cy="40" r="2.2"/><circle cx="620" cy="40" r="2.2"/><circle cx="650" cy="40" r="2.2"/><circle cx="680" cy="40" r="2.2"/><circle cx="710" cy="40" r="2.2"/><circle cx="740" cy="40" r="2.2"/><circle cx="770" cy="40" r="2.2"/><circle cx="800" cy="40" r="2.2"/><circle cx="830" cy="40" r="2.2"/><circle cx="860" cy="40" r="2.2"/>
-            <circle cx="80" cy="70" r="2.2"/><circle cx="110" cy="70" r="2.2"/><circle cx="140" cy="70" r="2.2"/><circle cx="170" cy="70" r="2.2"/><circle cx="200" cy="70" r="2.2"/><circle cx="230" cy="70" r="2.2"/><circle cx="260" cy="70" r="2.2"/><circle cx="290" cy="70" r="2.2"/><circle cx="320" cy="70" r="2.2"/><circle cx="350" cy="70" r="2.2"/><circle cx="380" cy="70" r="2.2"/><circle cx="410" cy="70" r="2.2"/><circle cx="440" cy="70" r="2.2"/><circle cx="470" cy="70" r="2.2"/><circle cx="500" cy="70" r="2.2"/><circle cx="530" cy="70" r="2.2"/><circle cx="560" cy="70" r="2.2"/><circle cx="590" cy="70" r="2.2"/><circle cx="620" cy="70" r="2.2"/><circle cx="650" cy="70" r="2.2"/><circle cx="680" cy="70" r="2.2"/><circle cx="710" cy="70" r="2.2"/><circle cx="740" cy="70" r="2.2"/><circle cx="770" cy="70" r="2.2"/><circle cx="800" cy="70" r="2.2"/><circle cx="830" cy="70" r="2.2"/><circle cx="860" cy="70" r="2.2"/>
-            <circle cx="80" cy="100" r="2.2"/><circle cx="110" cy="100" r="2.2"/><circle cx="140" cy="100" r="2.2"/><circle cx="170" cy="100" r="2.2"/><circle cx="200" cy="100" r="2.2"/><circle cx="230" cy="100" r="2.2"/><circle cx="260" cy="100" r="2.2"/><circle cx="290" cy="100" r="2.2"/><circle cx="320" cy="100" r="2.2"/><circle cx="350" cy="100" r="2.2"/><circle cx="380" cy="100" r="2.2"/><circle cx="410" cy="100" r="2.2"/><circle cx="440" cy="100" r="2.2"/><circle cx="470" cy="100" r="2.2"/><circle cx="500" cy="100" r="2.2"/><circle cx="530" cy="100" r="2.2"/><circle cx="560" cy="100" r="2.2"/><circle cx="590" cy="100" r="2.2"/><circle cx="620" cy="100" r="2.2"/><circle cx="650" cy="100" r="2.2"/><circle cx="680" cy="100" r="2.2"/><circle cx="710" cy="100" r="2.2"/><circle cx="740" cy="100" r="2.2"/><circle cx="770" cy="100" r="2.2"/><circle cx="800" cy="100" r="2.2"/><circle cx="830" cy="100" r="2.2"/><circle cx="860" cy="100" r="2.2"/>
-            <circle cx="80" cy="130" r="2.2"/><circle cx="110" cy="130" r="2.2"/><circle cx="140" cy="130" r="2.2"/><circle cx="170" cy="130" r="2.2"/><circle cx="200" cy="130" r="2.2"/><circle cx="230" cy="130" r="2.2"/><circle cx="260" cy="130" r="2.2"/><circle cx="290" cy="130" r="2.2"/><circle cx="320" cy="130" r="2.2"/><circle cx="350" cy="130" r="2.2"/><circle cx="380" cy="130" r="2.2"/><circle cx="410" cy="130" r="2.2"/><circle cx="440" cy="130" r="2.2"/><circle cx="470" cy="130" r="2.2"/><circle cx="500" cy="130" r="2.2"/><circle cx="530" cy="130" r="2.2"/><circle cx="560" cy="130" r="2.2"/><circle cx="590" cy="130" r="2.2"/><circle cx="620" cy="130" r="2.2"/><circle cx="650" cy="130" r="2.2"/><circle cx="680" cy="130" r="2.2"/><circle cx="710" cy="130" r="2.2"/><circle cx="740" cy="130" r="2.2"/><circle cx="770" cy="130" r="2.2"/><circle cx="800" cy="130" r="2.2"/><circle cx="830" cy="130" r="2.2"/><circle cx="860" cy="130" r="2.2"/>
-          </g>
-          <path d="M230 100 L440 70 L650 100 L770 70" stroke="#c87a5b" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.5"/>
-          <circle cx="230" cy="100" r="7" fill="#c87a5b" fill-opacity="0.22"/><circle cx="230" cy="100" r="3.5" fill="#c87a5b"/>
-          <circle cx="440" cy="70" r="9" fill="#102338" fill-opacity="0.2"/><circle cx="440" cy="70" r="4" fill="#102338"/>
-          <circle cx="650" cy="100" r="10" fill="#c87a5b" fill-opacity="0.24"/><circle cx="650" cy="100" r="4.5" fill="#c87a5b"/>
-          <circle cx="770" cy="70" r="7" fill="#0f766e" fill-opacity="0.22"/><circle cx="770" cy="70" r="3.5" fill="#0f766e"/>
-          <text x="230" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Patna High Court · Filing</text>
-          <text x="440" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">CNLU Research</text>
-          <text x="650" y="160" text-anchor="middle" fill="#141414" font-size="11" font-weight="700">Purnia · 12 Settlements</text>
-          <text x="770" y="160" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">DLSA Seemanchal</text>
-        </svg>
+        <h2 class="asym-h2">Shaped alongside Janman People's Foundation and local paralegals in Seemanchal.</h2>
       </div>
 
       <div class="kpi-split">
-        <div class="kpi-grid-1plus2">
-          <div class="kpi-box full">
-            <div class="kpi-val">149 | 1,213 | 67</div>
-            <div class="kpi-lbl">149 entitlements mapped · 1,213 eligibility rules · 67 entries reviewed twice by lawyers</div>
+        <div class="kpi-grid-2x2">
+          <div class="kpi-box">
+            <div class="kpi-val">149</div>
+            <div class="kpi-lbl">Central &amp; Bihar entitlements mapped across 1,213 rules</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">67</div>
+            <div class="kpi-lbl">Entitlement entries reviewed twice by lawyers</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val">549</div>
-            <div class="kpi-lbl">Household baselines surveyed</div>
+            <div class="kpi-lbl">Household baselines surveyed in Purnia</div>
           </div>
           <div class="kpi-box">
             <div class="kpi-val">227</div>
@@ -1759,8 +1750,14 @@
         </div>
 
         <div>
-          <p class="two-tone-lead">Built with grassroots legal workers first—not dropped into communities from afar.</p>
-          <p class="two-tone-sub">Janman People's Foundation works through 6 local mobilisers across 12 settlements (~2,000 households), 186 trained paralegals, and 400 completed document supports, alongside active coordination with DLSA Purnia and the Purnia Municipal Corporation.</p>
+          <p class="two-tone-lead">Co-designed with Janman People's Foundation teams in Purnia before wider rollout.</p>
+          <p class="two-tone-sub">Janman works through 6 local mobilisers across 12 settlements (~2,000 households), 186 trained paralegals, and 400 completed document supports, alongside ongoing coordination with DLSA Purnia and the Purnia Municipal Corporation.</p>
+          <div class="partner-pills">
+            <span class="partner-pill">Patna High Court · Filing</span>
+            <span class="partner-pill">CNLU Research</span>
+            <span class="partner-pill">Purnia · 12 Settlements</span>
+            <span class="partner-pill">DLSA Seemanchal</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1794,20 +1791,20 @@
     <section class="white-band" id="why-jan-sahayak">
       <div class="asym-header">
         <div class="asym-side-note">Why Jan Sahayak Exists</div>
-        <h2 class="asym-h2">Moving from helplessness and middlemen to community-led legal agency.</h2>
+        <h2 class="asym-h2">Clear legal information before your first consultation.</h2>
       </div>
 
       <div class="cards-3col">
         <article class="editorial-box">
           <span class="editorial-kicker">Without Jan Sahayak</span>
-          <h3>Lost wages &amp; middlemen</h3>
-          <p>Workers lose workdays across repeat visits—unsure which office handles wage disputes, what papers matter, or whether free counsel applies.</p>
+          <h3>Repeat visits &amp; lost workdays</h3>
+          <p>Workers often lose full days across repeat office visits—unsure which desk handles a wage issue, what papers matter, or whether free counsel applies.</p>
         </article>
 
         <article class="editorial-box">
           <span class="editorial-kicker">With Jan Sahayak</span>
-          <h3>Plain speech &amp; paper slip</h3>
-          <p>They speak in Hindi, Maithili, Bhojpuri, or Surjapuri—no reading required—and leave with a spoken summary and bilingual document checklist.</p>
+          <h3>Plain speech &amp; a printed slip</h3>
+          <p>Visitors speak in Hindi, Maithili, Bhojpuri, or Surjapuri and leave with spoken guidance and a bilingual checklist of needed documents.</p>
         </article>
 
         <article class="editorial-box dark-edge">
