@@ -53,14 +53,14 @@
     }
 
     .outer-frame {
-      padding: 14px;
+      padding: 0;
       display: flex;
       flex-direction: column;
       gap: 0;
     }
 
     @media (max-width: 720px) {
-      .outer-frame { padding: 8px; }
+      .outer-frame { padding: 0; }
     }
 
     /* ============================================================
@@ -178,10 +178,11 @@
        ============================================================ */
     .hero-slab {
       position: relative;
-      min-height: calc(100vh - 28px);
-      border-radius: var(--radius-macro);
+      min-height: 100vh;
+      border-radius: 0;
       background: linear-gradient(180deg, #F6F0E4 0%, #EDE4D1 100%);
-      border: 1px solid rgba(20, 17, 15, 0.12);
+      border: none;
+      border-bottom: 1px solid rgba(20, 17, 15, 0.12);
       overflow: clip;
       display: flex;
       flex-direction: column;
@@ -315,48 +316,54 @@
     .hero-triad {
       position: relative;
       z-index: 20;
-      max-width: 1160px;
+      max-width: 1320px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(170px, 1fr) auto minmax(170px, 1fr);
-      gap: 38px;
+      grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+      gap: 32px;
       align-items: center;
     }
 
     .hero-wing {
-      width: 260px;
+      width: 290px;
       max-width: 100%;
-      text-align: left;
-      padding: 14px 18px;
-      border: 1px solid rgba(20, 17, 15, 0.14);
-      background: rgba(245, 239, 226, 0.78);
-      border-radius: 6px;
+      padding: 18px 22px;
+      border: 1px solid rgba(20, 17, 15, 0.13);
+      background: rgba(246, 240, 228, 0.65);
+      border-radius: 2px;
     }
-    .hero-wing.left { justify-self: end; text-align: left; }
-    .hero-wing.right { justify-self: start; text-align: right; }
-    .hero-wing-idx {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .hero-wing.left { justify-self: start; text-align: left; }
+    .hero-wing.right { justify-self: end; text-align: right; }
+    .hero-wing-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--muted);
-      margin-bottom: 4px;
-      display: block;
+      margin-bottom: 10px;
     }
     .hero-wing h2 {
-      font-size: clamp(19px, 2vw, 24px);
+      font-size: clamp(20px, 2vw, 24px);
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.15;
       color: var(--ink);
       margin-bottom: 4px;
     }
+    .hero-wing-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
     .hero-wing p {
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: var(--muted);
       font-weight: 400;
-      white-space: nowrap;
+      white-space: normal;
     }
     @media (max-width: 1080px) {
       .hero-wing p { white-space: normal; }
@@ -1505,9 +1512,13 @@
 
       <div class="hero-triad">
         <div class="hero-wing left">
-          <span class="hero-wing-idx">01 /</span>
-          <h2>No internet</h2>
-          <p>100% offline · 4 local languages</p>
+          <div class="hero-wing-icons" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </div>
+          <h2><span style="color:#6B6354;font-weight:400;">01 /</span> No internet</h2>
+          <div class="hero-wing-sub">100% OFFLINE · SPOKEN CLARITY</div>
+          <p>Voice-led legal guidance operates completely offline. No connectivity needed.</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
@@ -1637,9 +1648,12 @@
         </div>
 
         <div class="hero-wing right">
-          <span class="hero-wing-idx">02 /</span>
-          <h2>Nothing saved</h2>
-          <p>Erased from memory immediately</p>
+          <div class="hero-wing-icons" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Nothing saved</h2>
+          <div class="hero-wing-sub">ZERO DATA RETAINED · INSTANT PRIVACY</div>
+          <p>Conversations are erased from memory immediately, leaving zero digital trace.</p>
         </div>
       </div>
 
