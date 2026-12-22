@@ -342,21 +342,6 @@
       .hero-wing.right { text-align: right; }
     }
 
-    .hero-stage { grid-column: 1 / -1; grid-row: 1; min-width: 0; max-width: 100%; }
-      .hero-wing { width: 100%; max-width: 100%; }
-      .hero-wing.left { justify-self: stretch; text-align: center; padding-right: 0; }
-      .hero-wing.right { justify-self: stretch; text-align: center; padding-left: 0; }
-      .hero-wing h2 { font-size: 20px; }
-      .hero-wing p { font-size: 11.5px; white-space: normal; }
-      .hero-watermark { font-size: 36px; bottom: -2px; letter-spacing: 0.05em; padding-left: 0.05em; }
-    }
-    @media (max-width: 680px) {
-      .hero-webgl-canvas.back { display: none; }
-      .hero-triad { gap: 18px 76px; }
-      .hero-wing.left { text-align: right; }
-      .hero-wing.right { text-align: left; }
-    }
-
     /* Centered 3D Kiosk Stage (Locked to Slight Smooth Left/Right Pan Only) */
     .hero-stage {
       position: relative;
@@ -2463,7 +2448,7 @@
       const slotCenterEl = document.getElementById('slot-anchor-center');
       const watermarkEl = document.getElementById('hero-watermark');
 
-      if (!window.THREE || !frontCanvas || !backCanvas || !slotCenterEl || !watermarkEl) {
+      if (!window.THREE || !frontCanvas || !backCanvas || !slotCenterEl) {
         return { ready: false, trigger: () => {} };
       }
 
