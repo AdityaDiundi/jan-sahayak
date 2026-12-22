@@ -648,17 +648,21 @@
     }
 
     .asym-side-note {
-      font-size: 13.5px;
-      color: var(--ink);
-      font-weight: 500;
-      line-height: 1.5;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.45;
+      padding-top: 6px;
     }
 
     .asym-h2 {
-      font-size: clamp(26px, 3vw, 40px);
-      font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
       color: var(--ink);
     }
 
@@ -764,8 +768,15 @@
     @media (max-width: 860px) {
       .two-tone-offset { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
     }
-    .two-tone-lead { font-size: clamp(19px, 2vw, 25px); font-weight: 500; line-height: 1.38; color: var(--ink); letter-spacing: -0.02em; }
-    .two-tone-sub { font-size: 15.5px; color: var(--muted); line-height: 1.6; margin-top: 16px; max-width: 66ch; }
+    .two-tone-lead {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(26px, 2.6vw, 36px);
+      font-weight: 400;
+      line-height: 1.14;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .two-tone-sub { font-size: 15px; color: var(--muted); line-height: 1.65; margin-top: 14px; max-width: 62ch; }
 
     /* ============================================================
        SECTION 3: STICKY SCROLL-DRIVEN 3-STATE PRODUCT SHOWCASE
@@ -827,10 +838,11 @@
     }
 
     .sticky-heading h2 {
-      font-size: clamp(23px, 2.6vw, 34px);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(30px, 3.2vw, 44px);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
     }
     .sticky-heading p { font-size: 14px; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
 
@@ -1167,14 +1179,16 @@
       color: var(--terracotta);
     }
     .editorial-box h3 {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 600;
       letter-spacing: -0.015em;
-      line-height: 1.25;
+      line-height: 1.3;
+      color: var(--ink);
     }
+    .editorial-box.dark-edge h3 { color: #ffffff; }
     .editorial-box p, .editorial-box li {
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--muted);
     }
     .editorial-box.dark-edge p, .editorial-box.dark-edge li {
@@ -1255,7 +1269,7 @@
        ============================================================ */
     .faq-layout {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 280px 1fr;
       gap: 48px;
       align-items: start;
     }
@@ -1337,7 +1351,14 @@
       .footer-top { grid-template-columns: 1fr; gap: 24px; }
     }
 
-    .footer-top h2 { font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .footer-top h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(32px, 3.4vw, 44px);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
     .footer-top p { font-size: 14.5px; color: rgba(255, 255, 255, 0.72); max-width: 44ch; line-height: 1.55; }
 
     .footer-big-links {
@@ -1578,10 +1599,11 @@
     </section>
 
     <!-- SECTION 2: WHITE GALLERY BAND + 01-04 PHOTO SLIDER + TWO-TONE EDITORIAL -->
-    <section class="white-band">
+    <section class="white-band" id="how-it-works">
       <div class="asym-header">
         <div>
-          <p class="asym-side-note">Voice-first legal information for anyone visiting a community legal-aid centre—no smartphone or app setup needed.</p>
+          <p class="asym-side-note">How It Works</p>
+          <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">Voice-first legal information—no smartphone or app setup needed.</p>
           <div class="slider-controls">
             <button class="circle-btn" onclick="slideJourney(-1)" aria-label="Previous step">←</button>
             <button class="circle-btn" onclick="slideJourney(1)" aria-label="Next step">→</button>
@@ -1629,6 +1651,30 @@
         <div></div>
         <div>
           <p class="two-tone-lead">From supplicants asking for help to claimants who know their rights.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: BEFORE VS WITH JAN SAHAYAK (GROUPED WITH HUMAN STORY) -->
+    <section class="gray-slab" id="why-jan-sahayak">
+      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 28px; max-width: 1140px; margin: 0 auto;">
+        <div class="asym-header" style="margin-bottom: 4px;">
+          <div class="asym-side-note">Why It Matters</div>
+          <h2 class="asym-h2">Walk in with clarity, not guesswork.</h2>
+        </div>
+
+        <div class="cards-2col">
+          <article class="editorial-box">
+            <span class="editorial-kicker">Before Jan Sahayak</span>
+            <h3>Repeated trips &amp; uncertainty</h3>
+            <p>People lose workdays across repeat visits—unsure which scheme fits, what papers matter, or whether legal aid is free.</p>
+          </article>
+
+          <article class="editorial-box dark-edge">
+            <span class="editorial-kicker">With Jan Sahayak</span>
+            <h3>Answers in your own language</h3>
+            <p>Visitors speak naturally and carry a printed checklist into Janman clinics, ready to claim entitlements and free 15100 help.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -1757,72 +1803,9 @@
       </div>
     </section>
 
-    <!-- SECTION 4: BALANCED COMMUNITY GROUNDWORK GRID -->
-    <section class="white-band">
-      <div class="asym-header" style="margin-bottom: 32px;">
-        <div class="asym-side-note">Community Groundwork · Purnia, Bihar</div>
-        <h2 class="asym-h2">Shaped alongside Janman People's Foundation and local paralegals in Seemanchal.</h2>
-      </div>
-
-      <div class="kpi-split">
-        <div class="kpi-grid-2x2">
-          <div class="kpi-box">
-            <div class="kpi-val">149</div>
-            <div class="kpi-lbl">Central &amp; Bihar entitlements mapped across 1,213 rules</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val">67</div>
-            <div class="kpi-lbl">Entitlement entries reviewed twice by lawyers</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val">549</div>
-            <div class="kpi-lbl">Household baselines surveyed in Purnia</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-val">227</div>
-            <div class="kpi-lbl">Legal cases filed (2024–2026)</div>
-          </div>
-        </div>
-
-        <div>
-          <p class="two-tone-lead">Built with Janman People's Foundation teams across 12 settlements in Purnia, Bihar.</p>
-          <div class="partner-pills">
-            <span class="partner-pill">Patna High Court · Filing</span>
-            <span class="partner-pill">CNLU Research</span>
-            <span class="partner-pill">Purnia · 12 Settlements</span>
-            <span class="partner-pill">DLSA Seemanchal</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5B: BEFORE VS WITH JAN SAHAYAK -->
-    <section class="gray-slab" id="why-jan-sahayak">
-      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 24px;">
-        <div class="asym-header" style="margin-bottom: 4px;">
-          <div class="asym-side-note">Why It Matters</div>
-          <h2 class="asym-h2">Walk in with clarity, not guesswork.</h2>
-        </div>
-
-        <div class="cards-2col">
-          <article class="editorial-box">
-            <span class="editorial-kicker">Before Jan Sahayak</span>
-            <h3>Repeated trips &amp; uncertainty</h3>
-            <p>People lose workdays across repeat visits—unsure which scheme fits, what papers matter, or whether legal aid is free.</p>
-          </article>
-
-          <article class="editorial-box dark-edge">
-            <span class="editorial-kicker">With Jan Sahayak</span>
-            <h3>Answers in your own language</h3>
-            <p>Visitors speak naturally and carry a printed checklist into Janman clinics, ready to claim entitlements and free 15100 help.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5C: PRIVACY, EMERGENCY ROUTING & HONEST LIMITS -->
+    <!-- SECTION 4: TRUST & HONEST LIMITS (GROUPED WITH ARCHITECTURE) -->
     <section class="white-band" id="safeguards">
-      <div class="asym-header" style="margin-bottom: 24px;">
+      <div class="asym-header" style="margin-bottom: 28px;">
         <div class="asym-side-note">Trust &amp; Limits</div>
         <h2 class="asym-h2">Nothing saved, emergency routing, and clear limits.</h2>
       </div>
@@ -1850,6 +1833,47 @@
           <h3>What it doesn’t do</h3>
           <p>Does not file court cases, approve benefits, or replace a lawyer. Printed slips are preliminary guidance only.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMMUNITY PROOF (PURNIA, BIHAR) -->
+    <section class="gray-slab" id="groundwork">
+      <div class="tabs-layout" style="grid-template-columns: 1fr; gap: 32px; max-width: 1140px; margin: 0 auto;">
+        <div class="asym-header" style="margin-bottom: 0;">
+          <div class="asym-side-note">Community Groundwork</div>
+          <h2 class="asym-h2">Shaped alongside Janman People's Foundation and local paralegals in Seemanchal.</h2>
+        </div>
+
+        <div class="kpi-split">
+          <div class="kpi-grid-2x2">
+            <div class="kpi-box">
+              <div class="kpi-val">149</div>
+              <div class="kpi-lbl">Central &amp; Bihar entitlements mapped across 1,213 rules</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">67</div>
+              <div class="kpi-lbl">Entitlement entries reviewed twice by lawyers</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">549</div>
+              <div class="kpi-lbl">Household baselines surveyed in Purnia</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">227</div>
+              <div class="kpi-lbl">Legal cases filed (2024–2026)</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="two-tone-lead">Built with Janman People's Foundation teams across 12 settlements in Purnia, Bihar.</p>
+            <div class="partner-pills">
+              <span class="partner-pill" style="background:#ffffff;">Patna High Court · Filing</span>
+              <span class="partner-pill" style="background:#ffffff;">CNLU Research</span>
+              <span class="partner-pill" style="background:#ffffff;">Purnia · 12 Settlements</span>
+              <span class="partner-pill" style="background:#ffffff;">DLSA Seemanchal</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1949,6 +1973,9 @@
           <div>Jan Sahayak · MIT (Software) · CERN-OHL-P-2.0 (Hardware) · Partner: Janman People's Foundation</div>
           <div>
             <a href="./">Overview</a> ·
+            <a href="#how-it-works">How It Works</a> ·
+            <a href="#safeguards">Trust &amp; Limits</a> ·
+            <a href="#faq">FAQ</a> ·
             <a href="./kiosk-web/">Kiosk Demo</a> ·
             <a href="./hardware/">3D Hardware</a>
           </div>
