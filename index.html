@@ -68,30 +68,30 @@
        ============================================================ */
     nav.site-nav {
       position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 48px);
-      max-width: 1240px;
+      top: 0;
+      left: 0;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
       z-index: 200;
-      padding: 8px 12px;
-      border-radius: 999px;
+      padding: 12px 36px;
+      border-radius: 0;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 14px;
-      background: rgba(245, 239, 226, 0.88);
-      border: 1px solid rgba(20, 17, 15, 0.10);
-      backdrop-filter: blur(10px);
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, top 0.25s ease;
+      background: rgba(246, 240, 228, 0.94);
+      border: none;
+      border-bottom: 1px solid rgba(20, 17, 15, 0.10);
+      backdrop-filter: blur(12px);
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     nav.site-nav.scrolled {
-      top: 12px;
-      background: rgba(20, 17, 15, 0.92);
+      top: 0;
+      background: rgba(20, 17, 15, 0.94);
       backdrop-filter: blur(18px);
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .nav-brand {
@@ -172,7 +172,7 @@
     nav.site-nav.scrolled .nav-cta:hover { background: var(--vermilion); border-color: var(--vermilion); }
 
     @media (max-width: 960px) {
-      nav.site-nav { width: calc(100% - 28px); max-width: calc(100vw - 28px); padding: 8px 12px; }
+      nav.site-nav { width: 100%; max-width: 100%; padding: 10px 18px; }
     }
     @media (max-width: 680px) {
       nav.site-nav { grid-template-columns: 1fr auto; }
@@ -249,7 +249,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 26px;
+      bottom: -2px;
       text-align: center;
       font-size: clamp(36px, 6.2vw, 84px);
       font-weight: 800;
@@ -261,25 +261,6 @@
       pointer-events: none;
       z-index: 32;
       white-space: nowrap;
-    }
-
-    .hero-ticker {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      background: #F5EFE2;
-      border-top: 1px solid rgba(20, 17, 15, 0.14);
-      padding: 6px 18px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .hero-webgl-canvas {
@@ -1976,9 +1957,6 @@
         </a>
       </div>
 
-      <div class="hero-ticker" aria-hidden="true">
-        मातृत्व · मज़दूरी · पेंशन · राशन · सुरक्षा · WORKERS RIGHTS · PENSION · MATERNITY · <span style="color:#D9391B;">₹0 फ़ीस</span> · FREE LEGAL AID 15100
-      </div>
     </section>
 
     <!-- 01 · PUBLIC UNDERSTANDING: WHY JAN SAHAYAK EXISTS -->
