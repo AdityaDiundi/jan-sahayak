@@ -2186,6 +2186,138 @@
       .footer-slab { padding: 60px 20px 44px !important; }
     }
 
+
+    /* ============================================================
+       BORDERLESS TEXT COLUMNS (NO BOUNDING BOXES) + WARM PAPER ARCHITECTURE & FOOTER
+       ============================================================ */
+    .mat-card, .how-workbench, .art-card {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 4px 0 !important;
+      box-shadow: none !important;
+    }
+    .mat-card.accent-top {
+      border-top: none !important;
+      border-left: 2px solid var(--vermilion) !important;
+      padding-left: 20px !important;
+    }
+    .mat-grid-2 {
+      gap: 48px !important;
+      position: relative;
+    }
+    .mat-grid-3 { gap: 40px !important; }
+    .mat-grid-4 { gap: 32px !important; }
+    .art-card {
+      border-top: 1px solid rgba(20, 17, 15, 0.12) !important;
+      padding-top: 20px !important;
+      min-height: auto !important;
+    }
+    .art-card:hover { transform: none !important; border-top-color: var(--vermilion) !important; }
+
+    /* Convert #architecture (Section 07) to cohesive warm paper theme */
+    #architecture .sticky-viewport {
+      background: #FBF8F1 !important;
+      color: #14110F !important;
+      border-top: 1px solid rgba(20, 17, 15, 0.10) !important;
+    }
+    #architecture .sticky-progress-rail {
+      background: rgba(20, 17, 15, 0.08) !important;
+    }
+    #architecture .sticky-progress-fill {
+      background: var(--vermilion) !important;
+    }
+    #architecture .sticky-heading h2 {
+      color: #14110F !important;
+    }
+    #architecture .sticky-heading p {
+      color: #6B6354 !important;
+    }
+    #architecture .stage-switcher {
+      background: #F3ECE0 !important;
+      border: 1px solid rgba(20, 17, 15, 0.12) !important;
+    }
+    #architecture .st-pill {
+      color: #6B6354 !important;
+    }
+    #architecture .st-pill.active {
+      background: #14110F !important;
+      color: #FFF6EC !important;
+    }
+    #architecture .sticky-bullets li {
+      color: #14110F !important;
+    }
+    #architecture .chk-icon {
+      border-color: rgba(217, 57, 27, 0.45) !important;
+      color: var(--vermilion) !important;
+    }
+    #architecture .spec-bento-card {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid rgba(20, 17, 15, 0.14) !important;
+      border-radius: 0 !important;
+      padding: 14px 0 8px !important;
+      min-height: auto !important;
+    }
+    #architecture .spec-bento-k {
+      color: #6B6354 !important;
+    }
+    #architecture .spec-bento-v {
+      color: #14110F !important;
+    }
+    #architecture .btn-white-pill {
+      background: var(--vermilion) !important;
+      color: #FFF6EC !important;
+    }
+    #architecture .btn-ghost-pill {
+      background: transparent !important;
+      color: #14110F !important;
+      border: 1px solid rgba(20, 17, 15, 0.24) !important;
+    }
+
+    /* Convert .footer-slab to cohesive warm paper theme */
+    .footer-slab {
+      background: #F3ECE0 !important;
+      color: #14110F !important;
+      border-top: 1px solid rgba(20, 17, 15, 0.10) !important;
+    }
+    .footer-top h2 {
+      color: #14110F !important;
+    }
+    .footer-top p {
+      color: #6B6354 !important;
+    }
+    .footer-big-links a {
+      color: #14110F !important;
+      border-bottom: 1px solid rgba(20, 17, 15, 0.20) !important;
+    }
+    .footer-big-links a:hover {
+      color: var(--vermilion) !important;
+      border-bottom-color: var(--vermilion) !important;
+    }
+    .f-action-row {
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid rgba(20, 17, 15, 0.12) !important;
+      border-radius: 0 !important;
+      color: #14110F !important;
+      padding: 16px 4px !important;
+    }
+    .f-action-row:last-child {
+      border-bottom: 1px solid rgba(20, 17, 15, 0.12) !important;
+    }
+    .f-action-row:hover {
+      color: var(--vermilion) !important;
+      background: transparent !important;
+    }
+    .footer-bottom {
+      color: #6B6354 !important;
+      border-top: none !important;
+    }
+    .footer-bottom a {
+      color: #14110F !important;
+    }
+
   </style>
 </head>
 <body>
