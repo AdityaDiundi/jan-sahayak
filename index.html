@@ -194,7 +194,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 84px 44px 76px;
+      padding: 84px 44px 86px;
       color: var(--ink);
     }
 
@@ -244,22 +244,22 @@
       .hero-aura { animation: none !important; }
     }
 
-    /* Sculpted Warm Stone Wordmark + Bottom Category Ticker */
+    /* Sculpted Warm Stone Wordmark + Bottom Category Ticker (Above Slip Tail) */
     .hero-watermark {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 24px;
+      bottom: 26px;
       text-align: center;
       font-size: clamp(36px, 6.2vw, 84px);
       font-weight: 800;
       letter-spacing: 0.06em;
       padding-left: 0.06em;
       line-height: 0.82;
-      color: rgba(107, 99, 84, 0.20);
+      color: rgba(107, 99, 84, 0.22);
       user-select: none;
       pointer-events: none;
-      z-index: 5;
+      z-index: 32;
       white-space: nowrap;
     }
 
@@ -306,16 +306,16 @@
     }
 
     .hero-h1 {
-      font-family: "Yatra One", "Mukta", serif;
-      font-size: clamp(38px, 4.4vw, 56px);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(40px, 4.6vw, 58px);
       font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: -0.01em;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
       color: var(--ink);
       margin: 0;
     }
     .hero-h1 em {
-      font-style: normal;
+      font-style: italic;
       color: var(--vermilion);
     }
 
@@ -332,12 +332,13 @@
     }
 
     .hero-wing {
-      width: 290px;
+      width: 288px;
       max-width: 100%;
-      padding: 18px 22px;
-      border: 1px solid rgba(20, 17, 15, 0.13);
-      background: rgba(246, 240, 228, 0.65);
-      border-radius: 2px;
+      padding: 16px 20px;
+      border: 1px solid rgba(20, 17, 15, 0.14);
+      background: #FBF8F1;
+      box-shadow: 0 8px 24px -12px rgba(20, 17, 15, 0.12);
+      border-radius: 10px;
     }
     .hero-wing.left { justify-self: start; text-align: left; }
     .hero-wing.right { justify-self: end; text-align: right; }
@@ -435,7 +436,8 @@
       justify-content: center;
       align-items: center;
       gap: 14px;
-      margin-top: 34px;
+      margin-top: 28px;
+      margin-bottom: 34px;
     }
 
     .hero-cta-secondary {
@@ -772,7 +774,7 @@
     .j-card {
       position: relative;
       aspect-ratio: 4 / 5;
-      border-radius: 22px;
+      border-radius: 14px;
       overflow: hidden;
       scroll-snap-align: start;
       background: #232426;
@@ -842,27 +844,28 @@
        ============================================================ */
     .sticky-track {
       position: relative;
-      height: 2400px;
+      height: auto;
     }
 
     .sticky-viewport {
-      position: sticky;
-      top: 14px;
-      height: calc(100vh - 28px);
-      min-height: 640px;
-      border-radius: var(--radius-macro);
-      background: #1c1d1f;
-      color: #ffffff;
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      border-radius: 0;
+      background: #14110F;
+      color: #FFF6EC;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 84px 48px 26px;
+      gap: 36px;
+      padding: 76px 44px 64px;
       transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .sticky-viewport.mode-0 { background: linear-gradient(155deg, #212225 0%, #151618 100%); }
-    .sticky-viewport.mode-1 { background: linear-gradient(155deg, #0f4740 0%, #09302c 100%); }
-    .sticky-viewport.mode-2 { background: linear-gradient(155deg, #132942 0%, #0c1b2d 100%); }
+    .sticky-viewport.mode-0 { background: #14110F; }
+    .sticky-viewport.mode-1 { background: #11221F; }
+    .sticky-viewport.mode-2 { background: #131B26; }
 
     /* Far-left vertical progress bar */
     .sticky-progress-rail {
@@ -903,7 +906,7 @@
       letter-spacing: -0.01em;
       line-height: 1.08;
     }
-    .sticky-heading p { font-size: 14px; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
+    .sticky-heading p { font-size: 14.5px; color: rgba(255, 246, 236, 0.84); margin-top: 6px; }
 
     .stage-switcher {
       display: inline-flex;
@@ -952,8 +955,8 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.9);
-      line-height: 1.45;
+      color: rgba(255, 246, 236, 0.94);
+      line-height: 1.55;
     }
     .chk-icon {
       width: 20px;
@@ -984,8 +987,8 @@
       gap: 10px;
     }
     .spec-bento-card {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 246, 236, 0.24);
+      background: rgba(255, 246, 236, 0.06);
       border-radius: 14px;
       padding: 14px 16px;
       display: flex;
@@ -994,7 +997,7 @@
       min-height: 92px;
     }
     .spec-bento-card.wide { grid-column: span 2; }
-    .spec-bento-k { font-size: 11.5px; color: rgba(255, 255, 255, 0.68); font-weight: 500; }
+    .spec-bento-k { font-size: 12px; color: rgba(255, 246, 236, 0.84); font-weight: 500; }
     .spec-bento-v { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.02em; color: #ffffff; margin-top: 6px; }
 
     .sticky-bottom-ctas {
@@ -1511,8 +1514,8 @@
         <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D9391B;border:1px solid #D9391B;padding:2px 8px;border-radius:3px;margin-bottom:10px;">
           <span>₹0 फ़ीस · Free Legal Aid</span>
         </div>
-        <h1 class="hero-h1">अपना हक़, अपनी <em>ज़ुबान</em> में</h1>
-        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(18px,2vw,24px);letter-spacing:0.06em;text-transform:uppercase;color:#14110F;margin-top:6px;">Legal information for everyone</p>
+        <h1 class="hero-h1">Your rights, in your <em>own voice.</em></h1>
+        <p class="font-hindi-display" style="font-size:clamp(18px,2vw,23px);color:#6B6354;margin-top:8px;letter-spacing:0.01em;">अपना हक़, अपनी <span style="color:#D9391B;">ज़ुबान</span> में · Legal information for everyone</p>
       </header>
 
       <div class="hero-triad">
@@ -1701,8 +1704,8 @@
           <p>Citizens lose daily wages across repeat visits—unsure which scheme fits or whether legal aid is free.</p>
         </article>
 
-        <article class="editorial-box dark-edge">
-          <span class="editorial-kicker">With Jan Sahayak</span>
+        <article class="editorial-box" style="border-color: rgba(217, 57, 27, 0.38);">
+          <span class="editorial-kicker" style="color: #D9391B;">With Jan Sahayak</span>
           <h3>Spoken clarity in minutes</h3>
           <p>Visitors speak naturally and walk into Janman clinics carrying a printed checklist and 15100 rights.</p>
         </article>
@@ -1886,6 +1889,82 @@
       </div>
     </section>
 
+    <!-- 06 · PARTICIPATION: EXPLORE, UNDERSTAND & CONTRIBUTE -->
+    <section class="white-band" id="participate">
+      <div class="asym-header" style="margin-bottom: 28px;">
+        <div class="asym-side-note">06 · Participation</div>
+        <h2 class="asym-h2">Explore, inspect, and contribute.</h2>
+      </div>
+
+      <div class="cards-3col">
+        <a class="art-card" href="./kiosk-web/" style="padding: 26px 24px; min-height: 184px;">
+          <div>
+            <div class="art-meta">
+              <span class="art-badge">Browser Simulation</span>
+              <span>4 Languages</span>
+            </div>
+            <h3 style="font-size: 19px; margin-top: 14px;">Kiosk Voice Simulator</h3>
+            <p style="font-size: 13.5px; margin-top: 8px;">Test the full spoken conversation, paper check, and 80mm checklist online.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#D9391B;margin-top:14px;">Open Simulator →</span>
+        </a>
+
+        <a class="art-card" href="./hardware/" style="padding: 26px 24px; min-height: 184px;">
+          <div>
+            <div class="art-meta">
+              <span class="art-badge">Open Hardware</span>
+              <span>CERN-OHL-P-2.0</span>
+            </div>
+            <h3 style="font-size: 19px; margin-top: 14px;">3D Enclosure &amp; CAD</h3>
+            <p style="font-size: 13.5px; margin-top: 8px;">Rotate the stepped chassis, inspect Jetson internals, and view the OpenSCAD shell.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">Open 3D Studio →</span>
+        </a>
+
+        <a class="art-card" href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="padding: 26px 24px; min-height: 184px;">
+          <div>
+            <div class="art-meta">
+              <span class="art-badge">Repository</span>
+              <span>MIT · CC-BY-4.0</span>
+            </div>
+            <h3 style="font-size: 19px; margin-top: 14px;">Docs &amp; Collaboration</h3>
+            <p style="font-size: 13.5px; margin-top: 8px;">Read architecture notes, inspect open rules, or collaborate on field pilots.</p>
+          </div>
+          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">View GitHub ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
+    <section class="gray-slab" id="faq">
+      <div class="faq-layout">
+        <div>
+          <div class="asym-side-note">Questions &amp; Answers</div>
+          <h2 class="asym-h2" style="margin-top: 10px;">Common questions.</h2>
+          <p style="margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.55;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does this website run offline?</summary>
+            <p>No—this website is an online demo. Offline edge processing runs on the physical unit in our planned Purnia pilot.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How are the legal rules checked?</summary>
+            <p>149 entitlements are mapped into 1,213 rules (57 automated tests passing), with 67 entries reviewed twice by lawyers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is anything saved from voices or ID photos?</summary>
+            <p>No. Audio and optional scans run in temporary memory only and erase right after printing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if someone is in immediate danger?</summary>
+            <p>Jan Sahayak directs emergencies straight to 112, Women Helpline 181, Free Legal Aid 15100, and a human Legal Aid Fellow.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- 05 · TECHNOLOGY: OPEN, ACCESSIBLE CIVIC TECHNOLOGY (#architecture) -->
     <section class="sticky-track" id="architecture">
       <div class="sticky-viewport mode-0" id="sticky-viewport">
@@ -2010,81 +2089,6 @@
       </div>
     </section>
 
-    <!-- 06 · PARTICIPATION: EXPLORE, UNDERSTAND & CONTRIBUTE -->
-    <section class="white-band" id="participate">
-      <div class="asym-header" style="margin-bottom: 28px;">
-        <div class="asym-side-note">06 · Participation</div>
-        <h2 class="asym-h2">Explore, inspect, and contribute.</h2>
-      </div>
-
-      <div class="cards-3col">
-        <a class="art-card" href="./kiosk-web/" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Browser Simulation</span>
-              <span>4 Languages</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Kiosk Voice Simulator</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Test the full spoken conversation, paper check, and 80mm checklist online.</p>
-          </div>
-          <span style="font-size:13px;font-weight:600;color:#D9391B;margin-top:14px;">Open Simulator →</span>
-        </a>
-
-        <a class="art-card" href="./hardware/" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Open Hardware</span>
-              <span>CERN-OHL-P-2.0</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">3D Enclosure &amp; CAD</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Rotate the stepped chassis, inspect Jetson internals, and view the OpenSCAD shell.</p>
-          </div>
-          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">Open 3D Studio →</span>
-        </a>
-
-        <a class="art-card" href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Repository</span>
-              <span>MIT · CC-BY-4.0</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Docs &amp; Collaboration</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Read architecture notes, inspect open rules, or collaborate on field pilots.</p>
-          </div>
-          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">View GitHub ↗</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
-    <section class="gray-slab" id="faq">
-      <div class="faq-layout">
-        <div>
-          <div class="asym-side-note">Questions &amp; Answers</div>
-          <h2 class="asym-h2" style="margin-top: 10px;">Common questions.</h2>
-          <p style="margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.55;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Does this website run offline?</summary>
-            <p>No—this website is an online demo. Offline edge processing runs on the physical unit in our planned Purnia pilot.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How are the legal rules checked?</summary>
-            <p>149 entitlements are mapped into 1,213 rules (57 automated tests passing), with 67 entries reviewed twice by lawyers.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Is anything saved from voices or ID photos?</summary>
-            <p>No. Audio and optional scans run in temporary memory only and erase right after printing.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What if someone is in immediate danger?</summary>
-            <p>Jan Sahayak directs emergencies straight to 112, Women Helpline 181, Free Legal Aid 15100, and a human Legal Aid Fellow.</p>
-          </details>
-        </div>
-      </div>
-    </section>
 
     <!-- SECTION 7: BOLD SHIELD-NAVY ROUNDED FOOTER SLAB -->
     <footer class="footer-slab">
