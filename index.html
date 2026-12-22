@@ -2318,6 +2318,35 @@
       color: #14110F !important;
     }
 
+
+    /* Borderless Editorial Hairline FAQ Accordion */
+    #faq .faq-list {
+      gap: 0 !important;
+      border-top: 1px solid rgba(20, 17, 15, 0.14);
+    }
+    #faq details.faq-item {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(20, 17, 15, 0.14) !important;
+      border-radius: 0 !important;
+      padding: 20px 4px !important;
+      box-shadow: none !important;
+    }
+    #faq details.faq-item summary {
+      font-family: "Inter", sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      color: var(--ink) !important;
+      padding: 0 !important;
+    }
+    #faq details.faq-item p {
+      font-size: 14.5px !important;
+      color: var(--muted) !important;
+      line-height: 1.6 !important;
+      margin-top: 10px !important;
+      padding: 0 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2741,20 +2770,20 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Does this website run offline?</summary>
-            <p>No—this website is an online demo. Offline edge processing runs on the physical unit in our planned Purnia pilot.</p>
+            <summary>How is the browser demo different from the physical Jetson unit?</summary>
+            <p>The web simulator runs in your browser for evaluation; the physical Jetson Orin Nano 8GB unit executes speech recognition, rule matching, and 80mm thermal printing completely off-grid with zero outbound network traffic.</p>
           </details>
           <details class="faq-item">
-            <summary>How are the legal rules checked?</summary>
-            <p>149 entitlements are mapped into 1,213 rules (57 automated tests passing), with 67 entries reviewed twice by lawyers.</p>
+            <summary>How can a rural clinic or local technician repair the hardware?</summary>
+            <p>The two-part OpenSCAD shell opens without proprietary tools, and all core parts—the 7&quot; Waveshare HDMI display, IMX179 USB camera, 80mm thermal printer, and GP167 switch—are off-the-shelf modular components.</p>
           </details>
           <details class="faq-item">
-            <summary>Is anything saved from voices or ID photos?</summary>
-            <p>No. Audio and optional scans run in temporary memory only and erase right after printing.</p>
+            <summary>What happens when background noise or dialect makes speech unclear?</summary>
+            <p>When speech confidence is low, the terminal asks the citizen to repeat or offers simple visual choices rather than guessing, and routes complex disputes directly to human Legal Aid Fellows.</p>
           </details>
           <details class="faq-item">
-            <summary>What if someone is in immediate danger?</summary>
-            <p>Jan Sahayak directs emergencies straight to 112, Women Helpline 181, Free Legal Aid 15100, and a human Legal Aid Fellow.</p>
+            <summary>How are the software, enclosure CAD, and legal rules licensed?</summary>
+            <p>Prototype software is MIT-licensed, the 3D-printable enclosure CAD is CERN-OHL-P-2.0, and the statutory eligibility rules and dialect benchmarks are CC-BY-4.0 for open inspection and community adaptation.</p>
           </details>
         </div>
         </div>
