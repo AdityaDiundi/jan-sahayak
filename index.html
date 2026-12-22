@@ -1715,51 +1715,18 @@
     <!-- 02 · USER EXPERIENCE: HOW IT WORKS -->
     <section class="gray-slab" id="how-it-works">
       <div style="max-width: 1140px; margin: 0 auto;">
-        <div class="asym-header">
+        <div class="asym-header" style="margin-bottom: 24px;">
           <div>
             <p class="asym-side-note">02 · User Experience</p>
-            <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">One button, spoken guidance, and a printed slip.</p>
-            <div class="slider-controls">
-              <button class="circle-btn" onclick="slideJourney(-1)" aria-label="Previous step">←</button>
-              <button class="circle-btn" onclick="slideJourney(1)" aria-label="Next step">→</button>
-            </div>
+            <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">30-second walkthrough: one button, spoken guidance, and a printed slip.</p>
           </div>
           <h2 class="asym-h2">How it works</h2>
         </div>
 
-        <div class="journey-track" id="journey-track">
-          <article class="j-card">
-            <span class="j-num">01</span>
-            <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="Wall-mounted Jan Sahayak terminal outside rural clinic" />
-            <div class="j-copy">
-              <h3>Outside the Clinic</h3>
-              <p>Mounted at local legal-aid desks, open to everyone.</p>
-            </div>
-          </article>
-          <article class="j-card">
-            <span class="j-num">02</span>
-            <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Citizen speaking into tactile voice button" />
-            <div class="j-copy">
-              <h3>Press &amp; Speak</h3>
-              <p>Speak naturally in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
-            </div>
-          </article>
-          <article class="j-card">
-            <span class="j-num">03</span>
-            <img src="./kiosk-web/assets/sq_doc_cam.jpg" alt="Autofocus top brow scanning documents in RAM" />
-            <div class="j-copy">
-              <h3>Optional Paper Check</h3>
-              <p>Show a notice only if you choose; frames erase immediately.</p>
-            </div>
-          </article>
-          <article class="j-card">
-            <span class="j-num">04</span>
-            <img src="./kiosk-web/assets/sq_safety_181.jpg" alt="Citizen prepared at Legal Aid clinic desk" />
-            <div class="j-copy">
-              <h3>Take Your Checklist</h3>
-              <p>Leave with matching schemes, rupee figures, and 15100 contacts.</p>
-            </div>
-          </article>
+        <div style="border: 1px solid var(--border-light); border-radius: 14px; overflow: hidden; background: #FBF8F1;">
+          <video id="how-it-works-video" controls playsinline muted loop preload="metadata" poster="./kiosk-web/assets/sq_hardware_wall.jpg" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #F5EFE2;">
+            <source src="./assets/how_it_works_30s.mp4" type="video/mp4" />
+          </video>
         </div>
 
         <!-- Compact Minimal Interactive Voice Sample -->
