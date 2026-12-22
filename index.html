@@ -68,19 +68,19 @@
        ============================================================ */
     nav.site-nav {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 64px);
-      max-width: 1180px;
+      width: calc(100% - 48px);
+      max-width: 1240px;
       z-index: 200;
-      padding: 8px 18px;
+      padding: 8px 12px;
       border-radius: 999px;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
       gap: 14px;
-      background: rgba(245, 239, 226, 0.85);
+      background: rgba(245, 239, 226, 0.88);
       border: 1px solid rgba(20, 17, 15, 0.10);
       backdrop-filter: blur(10px);
       transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, top 0.25s ease;
@@ -95,6 +95,7 @@
     }
 
     .nav-brand {
+      justify-self: start;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -119,12 +120,13 @@
     }
 
     .nav-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-brand-text { display: flex; align-items: baseline; gap: 7px; }
+    .nav-brand-text { display: flex; align-items: center; gap: 8px; }
     .nav-brand-text strong { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 1; }
     .nav-brand-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--border-light); padding: 2px 6px; border-radius: 4px; }
     nav.site-nav.scrolled .nav-brand-tag { color: rgba(255,246,236,0.7); border-color: rgba(255,255,255,0.2); }
 
     .nav-links {
+      justify-self: center;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -147,9 +149,12 @@
     nav.site-nav.scrolled .nav-link:hover,
     nav.site-nav.scrolled .nav-link.active { color: #FFF6EC; background: rgba(255, 255, 255, 0.12); }
 
-    .nav-actions { display: flex; align-items: center; justify-content: flex-end; min-width: 112px; flex-shrink: 0; }
+    .nav-actions { justify-self: end; display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; }
 
     .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
@@ -158,6 +163,7 @@
       border: 1px solid rgba(217, 57, 27, 0.45);
       padding: 6px 14px;
       border-radius: 999px;
+      line-height: 1.2;
       transition: all 0.18s ease;
       white-space: nowrap;
     }
@@ -166,10 +172,10 @@
     nav.site-nav.scrolled .nav-cta:hover { background: var(--vermilion); border-color: var(--vermilion); }
 
     @media (max-width: 960px) {
-      nav.site-nav { width: calc(100% - 28px); max-width: calc(100vw - 28px); padding: 8px 14px; }
-      .nav-actions { min-width: auto; }
+      nav.site-nav { width: calc(100% - 28px); max-width: calc(100vw - 28px); padding: 8px 12px; }
     }
     @media (max-width: 680px) {
+      nav.site-nav { grid-template-columns: 1fr auto; }
       .nav-links, .nav-brand-tag { display: none; }
     }
 
@@ -1073,12 +1079,14 @@
        SECTION 5: ROUNDED NEUTRAL TABBED PILLARS (NASZE CELE PATTERN)
        ============================================================ */
     .gray-slab {
-      border-radius: var(--radius-macro);
+      border-radius: 0;
       background: var(--stone-bg);
-      padding: 64px 44px;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 72px 44px;
     }
     @media (max-width: 820px) {
-      .gray-slab { padding: 44px 18px; }
+      .gray-slab { padding: 48px 18px; }
     }
 
     .tabs-layout {
@@ -1679,9 +1687,8 @@
         <div class="asym-side-note">01 · Public Understanding</div>
         <div>
           <h2 class="asym-h2">Why Jan Sahayak exists</h2>
-          <p style="font-size: 16px; color: var(--ink); line-height: 1.65; margin-top: 16px; max-width: 64ch;">Access to legal information should not depend on navigating a smartphone, reading complex forms, or maintaining an internet connection.</p>
-          <p style="font-size: 15px; color: var(--muted); line-height: 1.65; margin-top: 12px; max-width: 64ch;">Jan Sahayak brings understandable, voice-led legal information closer to communities through an offline, accessible physical kiosk—helping turn supplicants asking for help into claimants who know their rights.</p>
-          <div class="partner-pills" style="margin-top: 20px;">
+          <p style="font-size: 16px; color: var(--ink); line-height: 1.6; margin-top: 14px; max-width: 62ch;">Legal information should never require a smartphone, literacy, or mobile data. Jan Sahayak turns supplicants asking for help into claimants who know their rights.</p>
+          <div class="partner-pills" style="margin-top: 18px;">
             <span class="partner-pill">Language barriers</span>
             <span class="partner-pill">Reading &amp; writing access</span>
             <span class="partner-pill">Unreliable connectivity</span>
@@ -1690,17 +1697,17 @@
         </div>
       </div>
 
-      <div class="cards-2col" style="margin-top: 32px;">
+      <div class="cards-2col" style="margin-top: 28px;">
         <article class="editorial-box">
-          <span class="editorial-kicker">Before Jan Sahayak</span>
-          <h3>Repeated trips &amp; uncertainty</h3>
-          <p>People lose workdays across repeat visits—unsure which scheme fits, what papers matter, or whether legal aid is free.</p>
+          <span class="editorial-kicker">Before</span>
+          <h3>Repeated trips &amp; guesswork</h3>
+          <p>Citizens lose daily wages across repeat visits—unsure which scheme fits or whether legal aid is free.</p>
         </article>
 
         <article class="editorial-box dark-edge">
           <span class="editorial-kicker">With Jan Sahayak</span>
-          <h3>Answers in your own language</h3>
-          <p>Visitors speak naturally and carry a printed checklist into Janman clinics, ready to claim entitlements and free 15100 help.</p>
+          <h3>Spoken clarity in minutes</h3>
+          <p>Visitors speak naturally and walk into Janman clinics carrying a printed checklist and 15100 rights.</p>
         </article>
       </div>
     </section>
@@ -1711,7 +1718,7 @@
         <div class="asym-header">
           <div>
             <p class="asym-side-note">02 · User Experience</p>
-            <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">Physical button, spoken answers, and optional paper slip.</p>
+            <p style="font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-top: 8px;">One button, spoken guidance, and a printed slip.</p>
             <div class="slider-controls">
               <button class="circle-btn" onclick="slideJourney(-1)" aria-label="Previous step">←</button>
               <button class="circle-btn" onclick="slideJourney(1)" aria-label="Next step">→</button>
@@ -1725,16 +1732,16 @@
             <span class="j-num">01</span>
             <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="Wall-mounted Jan Sahayak terminal outside rural clinic" />
             <div class="j-copy">
-              <h3>Outside the Panchayat Office</h3>
-              <p>Mounted outside local legal-aid desks, free for anyone to use.</p>
+              <h3>Outside the Clinic</h3>
+              <p>Mounted at local legal-aid desks, open to everyone.</p>
             </div>
           </article>
           <article class="j-card">
             <span class="j-num">02</span>
             <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Citizen speaking into tactile voice button" />
             <div class="j-copy">
-              <h3>One Button, Four Languages</h3>
-              <p>Press once and speak in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
+              <h3>Press &amp; Speak</h3>
+              <p>Speak naturally in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
             </div>
           </article>
           <article class="j-card">
@@ -1742,15 +1749,15 @@
             <img src="./kiosk-web/assets/sq_doc_cam.jpg" alt="Autofocus top brow scanning documents in RAM" />
             <div class="j-copy">
               <h3>Optional Paper Check</h3>
-              <p>Hold up a notice or ID only if you choose; photos erase right away.</p>
+              <p>Show a notice only if you choose; frames erase immediately.</p>
             </div>
           </article>
           <article class="j-card">
             <span class="j-num">04</span>
             <img src="./kiosk-web/assets/sq_safety_181.jpg" alt="Citizen prepared at Legal Aid clinic desk" />
             <div class="j-copy">
-              <h3>Walk Away Prepared</h3>
-              <p>Take a printed checklist with matching schemes and free 15100 rights.</p>
+              <h3>Take Your Checklist</h3>
+              <p>Leave with matching schemes, rupee figures, and 15100 contacts.</p>
             </div>
           </article>
         </div>
@@ -1814,29 +1821,29 @@
       <div class="cards-3col">
         <article class="editorial-box">
           <span class="editorial-kicker">Data Lifecycle</span>
-          <h3>Processed locally, wiped at once</h3>
+          <h3>Volatile RAM only</h3>
           <ul class="editorial-list">
-            <li><span><strong>Local only:</strong> Voice and optional scans run on-device.</span></li>
-            <li><span><strong>In RAM briefly:</strong> Aadhaar digits mask temporarily while matching rules.</span></li>
-            <li><span><strong>Zero retained:</strong> Raw audio and photos discard right after printing; nothing leaves the unit.</span></li>
+            <li><span><strong>On-device:</strong> Voice and scans never leave the kiosk.</span></li>
+            <li><span><strong>Masked:</strong> Aadhaar digits mask in memory during rule lookup.</span></li>
+            <li><span><strong>Wiped:</strong> Inputs clear at session end with zero persistent logs.</span></li>
           </ul>
         </article>
 
         <article class="editorial-box">
           <span class="editorial-kicker">Responsible AI</span>
-          <h3>Clear uncertainty &amp; human routing</h3>
-          <p>When questions fall outside mapped rules, the kiosk refuses to guess—directing visitors to human Legal Aid Fellows instead of pretending to be a lawyer.</p>
+          <h3>Deterministic &amp; honest</h3>
+          <p>Answers come from audited statutory rules—never guessed payouts. Unmapped questions route straight to human Legal Aid Fellows.</p>
         </article>
 
         <article class="editorial-box">
           <span class="editorial-kicker">Emergency &amp; Scope</span>
-          <h3>Urgent help comes first</h3>
+          <h3>Urgent help first</h3>
           <div class="helpline-row">
             <span class="helpline-chip urgent">112 · Emergency</span>
             <span class="helpline-chip">181 · Women</span>
             <span class="helpline-chip">15100 · Legal Aid</span>
           </div>
-          <p style="margin-top:4px;">Active danger routes straight to 112/181. Printed slips are preliminary information, not legal advice.</p>
+          <p style="margin-top:4px;">Active danger escalates to 112/181. Slips are preliminary information, not legal advice.</p>
         </article>
       </div>
     </section>
@@ -2010,53 +2017,50 @@
     <section class="white-band" id="participate">
       <div class="asym-header" style="margin-bottom: 28px;">
         <div class="asym-side-note">06 · Participation</div>
-        <div>
-          <h2 class="asym-h2">Explore, understand, and contribute.</h2>
-          <p style="margin-top: 10px; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 7px;"><span class="sim-dot"></span>Browser simulation — not connected to the physical kiosk</p>
-        </div>
+        <h2 class="asym-h2">Explore, inspect, and contribute.</h2>
       </div>
 
       <div class="cards-3col">
-        <a class="art-card" href="./kiosk-web/" style="padding: 26px 24px; min-height: 200px;">
+        <a class="art-card" href="./kiosk-web/" style="padding: 26px 24px; min-height: 184px;">
           <div>
             <div class="art-meta">
-              <span class="art-badge">Simulator</span>
+              <span class="art-badge">Browser Simulation</span>
               <span>4 Languages</span>
             </div>
             <h3 style="font-size: 19px; margin-top: 14px;">Kiosk Voice Simulator</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Try a voice session, optional paper check, and printed checklist in your browser.</p>
+            <p style="font-size: 13.5px; margin-top: 8px;">Test the full spoken conversation, paper check, and 80mm checklist online.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;margin-top:14px;">Open Simulator →</span>
+          <span style="font-size:13px;font-weight:600;color:#D9391B;margin-top:14px;">Open Simulator →</span>
         </a>
 
-        <a class="art-card" href="./hardware/" style="padding: 26px 24px; min-height: 200px;">
+        <a class="art-card" href="./hardware/" style="padding: 26px 24px; min-height: 184px;">
           <div>
             <div class="art-meta">
               <span class="art-badge">Open Hardware</span>
               <span>CERN-OHL-P-2.0</span>
             </div>
             <h3 style="font-size: 19px; margin-top: 14px;">3D Enclosure &amp; CAD</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Inspect the wall-mount unit, X-ray internals, and field-serviceable shell.</p>
+            <p style="font-size: 13.5px; margin-top: 8px;">Rotate the stepped chassis, inspect Jetson internals, and view the OpenSCAD shell.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;margin-top:14px;">Open 3D Studio →</span>
+          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">Open 3D Studio →</span>
         </a>
 
-        <a class="art-card" href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="padding: 26px 24px; min-height: 200px;">
+        <a class="art-card" href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="padding: 26px 24px; min-height: 184px;">
           <div>
             <div class="art-meta">
               <span class="art-badge">Repository</span>
               <span>MIT · CC-BY-4.0</span>
             </div>
             <h3 style="font-size: 19px; margin-top: 14px;">Docs &amp; Collaboration</h3>
-            <p style="font-size: 13.5px; margin-top: 8px;">Read the README, inspect open assets, or open an issue to collaborate on field pilots.</p>
+            <p style="font-size: 13.5px; margin-top: 8px;">Read architecture notes, inspect open rules, or collaborate on field pilots.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;margin-top:14px;">View GitHub &amp; Contact ↗</span>
+          <span style="font-size:13px;font-weight:600;color:#14110F;margin-top:14px;">View GitHub ↗</span>
         </a>
       </div>
     </section>
 
     <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
-    <section class="gray-slab" id="faq" style="margin-top: 14px;">
+    <section class="gray-slab" id="faq">
       <div class="faq-layout">
         <div>
           <div class="asym-side-note">Questions &amp; Answers</div>
