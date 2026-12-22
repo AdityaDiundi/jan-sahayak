@@ -2347,6 +2347,51 @@
       padding: 0 !important;
     }
 
+
+    /* ============================================================
+       GENEROUS EDITORIAL WHITESPACE & BALANCED 2-COL FAQ
+       ============================================================ */
+    .white-band, .gray-slab {
+      padding: 136px 36px !important;
+    }
+    @media (max-width: 820px) {
+      .white-band, .gray-slab { padding: 84px 20px !important; }
+    }
+    .ed-head { margin: 0 0 56px 0 !important; }
+    .mat-grid-2 { gap: 56px !important; }
+    .mat-grid-3 { gap: 48px !important; }
+    .mat-grid-4 { gap: 40px !important; }
+
+    #architecture .sticky-viewport {
+      padding: 136px 36px 112px !important;
+      gap: 56px !important;
+    }
+    .footer-slab {
+      padding: 108px 36px 72px !important;
+    }
+    @media (max-width: 820px) {
+      #architecture .sticky-viewport { padding: 84px 20px 72px !important; }
+      .footer-slab { padding: 72px 20px 52px !important; }
+    }
+
+    /* Balanced 2-Column FAQ spanning full 1140px .sec-wrap */
+    .faq-balanced-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 64px;
+      align-items: start;
+      width: 100%;
+    }
+    @media (max-width: 900px) {
+      .faq-balanced-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+    #faq details.faq-item {
+      padding: 24px 4px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2761,31 +2806,34 @@
     <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
     <section class="gray-slab" id="faq">
       <div class="sec-wrap">
-        <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">06 · Questions &amp; Answers</span>
-          <h2 class="ed-h2">Common questions</h2>
-          <p class="ed-sub">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
-        </header>
-        <div class="faq-layout" style="grid-template-columns: 1fr; max-width: 860px; margin: 0;">
+        <div class="faq-balanced-grid" data-reveal>
+          <div>
+            <span class="ed-eyebrow">06 · Questions &amp; Answers</span>
+            <h2 class="ed-h2">Common questions</h2>
+            <p class="ed-sub" style="margin-top: 12px;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
+            <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">
+              Technical or pilot questions? <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="color: var(--vermilion); font-weight: 600; text-decoration: none;">Open an issue ↗</a>
+            </p>
+          </div>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How is the browser demo different from the physical Jetson unit?</summary>
-            <p>The web simulator runs in your browser for evaluation; the physical Jetson Orin Nano 8GB unit executes speech recognition, rule matching, and 80mm thermal printing completely off-grid with zero outbound network traffic.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How can a rural clinic or local technician repair the hardware?</summary>
-            <p>The two-part OpenSCAD shell opens without proprietary tools, and all core parts—the 7&quot; Waveshare HDMI display, IMX179 USB camera, 80mm thermal printer, and GP167 switch—are off-the-shelf modular components.</p>
-          </details>
-          <details class="faq-item">
-            <summary>What happens when background noise or dialect makes speech unclear?</summary>
-            <p>When speech confidence is low, the terminal asks the citizen to repeat or offers simple visual choices rather than guessing, and routes complex disputes directly to human Legal Aid Fellows.</p>
-          </details>
-          <details class="faq-item">
-            <summary>How are the software, enclosure CAD, and legal rules licensed?</summary>
-            <p>Prototype software is MIT-licensed, the 3D-printable enclosure CAD is CERN-OHL-P-2.0, and the statutory eligibility rules and dialect benchmarks are CC-BY-4.0 for open inspection and community adaptation.</p>
-          </details>
-        </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How is the browser demo different from the physical Jetson unit?</summary>
+              <p>The web simulator runs in your browser for evaluation; the physical Jetson Orin Nano 8GB unit executes speech recognition, rule matching, and 80mm thermal printing completely off-grid with zero outbound network traffic.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How can a rural clinic or local technician repair the hardware?</summary>
+              <p>The two-part OpenSCAD shell opens without proprietary tools, and all core parts—the 7&quot; Waveshare HDMI display, IMX179 USB camera, 80mm thermal printer, and GP167 switch—are off-the-shelf modular components.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens when background noise or dialect makes speech unclear?</summary>
+              <p>When speech confidence is low, the terminal asks the citizen to repeat or offers simple visual choices rather than guessing, and routes complex disputes directly to human Legal Aid Fellows.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How are the software, enclosure CAD, and legal rules licensed?</summary>
+              <p>Prototype software is MIT-licensed, the 3D-printable enclosure CAD is CERN-OHL-P-2.0, and the statutory eligibility rules and dialect benchmarks are CC-BY-4.0 for open inspection and community adaptation.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
