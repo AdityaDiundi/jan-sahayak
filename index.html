@@ -183,84 +183,49 @@
        SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + FLOWING WAVE
        ============================================================ */
     .hero-slab {
+      --mx: 50%;
+      --my: 48%;
       position: relative;
       min-height: 100vh;
       border-radius: 0;
-      background: linear-gradient(180deg, #F6F0E4 0%, #EDE4D1 100%);
+      background:
+        radial-gradient(640px circle at var(--mx) var(--my), rgba(217, 57, 27, 0.11), rgba(235, 168, 120, 0.06) 42%, transparent 72%),
+        radial-gradient(900px circle at 18% 22%, rgba(232, 214, 185, 0.55), transparent 60%),
+        radial-gradient(900px circle at 82% 78%, rgba(226, 200, 174, 0.45), transparent 60%),
+        linear-gradient(180deg, #FBF8F1 0%, #F3ECE0 100%);
       border: none;
-      border-bottom: 1px solid rgba(20, 17, 15, 0.12);
+      border-bottom: 1px solid rgba(20, 17, 15, 0.09);
       overflow: clip;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 84px 44px 86px;
+      padding: 86px 44px 56px;
       color: var(--ink);
     }
 
-    /* Architectural Hairline Grid-Style Lines Behind Hero */
-    .hero-grid-lines {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background-image:
-        linear-gradient(to right, rgba(20, 17, 15, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 17, 15, 0.065) 1px, transparent 1px);
-      background-size: 25% 100%, 100% 33.333%;
-    }
-
     @media (max-height: 840px) and (min-width: 901px) {
-      .hero-slab { justify-content: flex-start; padding: 84px 44px 56px; }
+      .hero-slab { justify-content: flex-start; padding: 84px 44px 44px; }
       .hero-top-crown { margin-bottom: 14px; }
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 68px; }
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 56px; }
     }
 
-    /* Warm Vermilion & Paper Studio Halo Behind Centered 3D Kiosk */
+    /* Soft Center Studio Halo Behind 3D Kiosk */
     .hero-aura {
       position: absolute;
       top: 52%;
       left: 50%;
-      width: 660px;
-      height: 500px;
+      width: 580px;
+      height: 440px;
       transform: translate(-50%, -48%);
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 46% 48%, rgba(217, 57, 27, 0.20) 0%, rgba(217, 57, 27, 0.06) 42%, rgba(0, 0, 0, 0) 70%),
-        radial-gradient(circle at 58% 54%, rgba(200, 122, 91, 0.16) 0%, rgba(0, 0, 0, 0) 66%);
+      background: radial-gradient(circle at 50% 50%, rgba(217, 57, 27, 0.14) 0%, rgba(200, 122, 91, 0.06) 46%, transparent 72%);
       filter: blur(28px);
-      animation: heroAuraDrift 8s ease-in-out infinite alternate;
-    }
-    @keyframes heroAuraDrift {
-      0% { transform: translate(-50%, -48%) scale(0.96); opacity: 0.88; }
-      100% { transform: translate(-50%, -48%) scale(1.04); opacity: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-aura { animation: none !important; }
-    }
-
-    /* Sculpted Warm Stone Wordmark + Bottom Category Ticker (Above Slip Tail) */
-    .hero-watermark {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      text-align: center;
-      font-size: clamp(36px, 6.2vw, 84px);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding-left: 0.06em;
-      line-height: 0.82;
-      color: rgba(107, 99, 84, 0.22);
-      user-select: none;
-      pointer-events: none;
-      z-index: 32;
-      white-space: nowrap;
     }
 
     .hero-webgl-canvas {
@@ -283,43 +248,53 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
+    /* Distinct 3D Sculpted Devanagari Display (Yatra One) */
     .hero-h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(40px, 4.6vw, 58px);
+      font-family: "Yatra One", "Mukta", serif;
+      font-size: clamp(42px, 4.8vw, 64px);
       font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.015em;
-      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #14110F;
+      text-shadow:
+        0 1px 0 #DDD4C3,
+        0 2px 0 #CEC2AE,
+        0 3px 0 #BFB19B,
+        0 12px 26px rgba(20, 17, 15, 0.10);
       margin: 0;
     }
     .hero-h1 em {
-      font-style: italic;
-      color: var(--vermilion);
+      font-style: normal;
+      color: #D9391B;
+      text-shadow:
+        0 1px 0 #B32B12,
+        0 2px 0 #94220D,
+        0 3px 0 #781908,
+        0 12px 26px rgba(217, 57, 27, 0.18);
     }
 
     .hero-triad {
       position: relative;
       z-index: 20;
-      max-width: 1320px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+      grid-template-columns: minmax(200px, 1fr) auto minmax(200px, 1fr);
       gap: 32px;
       align-items: center;
     }
 
     .hero-wing {
-      width: 288px;
+      width: 240px;
       max-width: 100%;
-      padding: 16px 20px;
-      border: 1px solid rgba(20, 17, 15, 0.14);
-      background: #FBF8F1;
-      box-shadow: 0 8px 24px -12px rgba(20, 17, 15, 0.12);
-      border-radius: 10px;
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
     }
     .hero-wing.left { justify-self: start; text-align: left; }
     .hero-wing.right { justify-self: end; text-align: right; }
@@ -328,43 +303,46 @@
       align-items: center;
       gap: 8px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .hero-wing h2 {
-      font-size: clamp(20px, 2vw, 24px);
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
       color: var(--ink);
       margin-bottom: 4px;
     }
-    .hero-wing-sub {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
     .hero-wing p {
-      font-size: 12.5px;
-      line-height: 1.5;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--muted);
       font-weight: 400;
       white-space: normal;
     }
-    @media (max-width: 1080px) {
-      .hero-wing p { white-space: normal; }
-    }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; justify-content: flex-start; padding: 76px 16px 56px; }
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 76px 16px 52px; }
       .hero-top-crown { margin-bottom: 18px; }
       .hero-triad {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 16px 12px;
       }
       .hero-stage { grid-column: 1 / -1; grid-row: 1; min-width: 0; max-width: 100%; }
+      .hero-wing { width: 100%; max-width: 100%; }
+      .hero-wing.left { justify-self: stretch; text-align: center; }
+      .hero-wing.right { justify-self: stretch; text-align: center; }
+      .hero-wing h2 { font-size: 15px; }
+      .hero-wing p { font-size: 11.5px; }
+    }
+    @media (max-width: 680px) {
+      .hero-webgl-canvas.back { display: none; }
+      .hero-triad { gap: 18px 40px; }
+      .hero-wing.left { text-align: left; }
+      .hero-wing.right { text-align: right; }
+    }
+
+    .hero-stage { grid-column: 1 / -1; grid-row: 1; min-width: 0; max-width: 100%; }
       .hero-wing { width: 100%; max-width: 100%; }
       .hero-wing.left { justify-self: stretch; text-align: center; padding-right: 0; }
       .hero-wing.right { justify-self: stretch; text-align: center; padding-left: 0; }
@@ -427,17 +405,17 @@
       gap: 6px;
       text-decoration: none;
       font-size: 13px;
-      font-weight: 500;
-      color: #FFF6EC;
+      font-weight: 600;
+      color: #14110F;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid #14110F;
-      background: #14110F;
+      border: 1px solid rgba(20, 17, 15, 0.24);
+      background: #FFFFFF;
       transition: all 0.16s ease;
     }
     .hero-cta-secondary:hover {
-      background: #2c2723;
-      border-color: #2c2723;
+      border-color: #14110F;
+      background: #FBF8F1;
     }
 
     .hero-cta-primary {
@@ -1771,10 +1749,10 @@
     </a>
 
     <div class="nav-links">
-      <a class="nav-link active" href="#hero-slab">01/ System</a>
-      <a class="nav-link" href="#how-it-works">02/ Experience</a>
-      <a class="nav-link" href="#architecture">03/ Hardware</a>
-      <a class="nav-link" href="./kiosk-web/">04/ Simulator</a>
+      <a class="nav-link active" href="#hero-slab">System</a>
+      <a class="nav-link" href="#how-it-works">Experience</a>
+      <a class="nav-link" href="#architecture">Hardware</a>
+      <a class="nav-link" href="./kiosk-web/">Simulator</a>
     </div>
 
     <div class="nav-actions">
@@ -1783,31 +1761,25 @@
   </nav>
 
   <div class="outer-frame">
-    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + WARM PAPER GRID + FLOWING SLIP -->
+    <!-- SECTION 1: INTERACTIVE GRADIENT HERO + 3D DEVANAGARI HEADLINE + CENTERED KIOSK -->
     <section class="hero-slab" id="hero-slab">
-      <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="hero-aura" aria-hidden="true"></div>
       <canvas class="hero-webgl-canvas back" id="hero-webgl-back" aria-hidden="true"></canvas>
-      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK · <span class="font-hindi-display" style="font-weight:400;">जन सहायक</span></div>
       <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
 
       <header class="hero-top-crown">
-        <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#D9391B;border:1px solid #D9391B;padding:2px 8px;border-radius:3px;margin-bottom:10px;">
-          <span>₹0 फ़ीस · Free Legal Aid</span>
-        </div>
-        <h1 class="hero-h1">Your rights, in your <em>own voice.</em></h1>
-        <p class="font-hindi-display" style="font-size:clamp(18px,2vw,23px);color:#6B6354;margin-top:8px;letter-spacing:0.01em;">अपना हक़, अपनी <span style="color:#D9391B;">ज़ुबान</span> में · Legal information for everyone</p>
+        <h1 class="hero-h1">अपना हक़, अपनी <em>ज़ुबान</em> में</h1>
+        <p style="font-size:15.5px;color:#6B6354;margin-top:8px;letter-spacing:-0.01em;">Free legal information for everyone</p>
       </header>
 
       <div class="hero-triad">
         <div class="hero-wing left">
           <div class="hero-wing-icons" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           </div>
-          <h2><span style="color:#6B6354;font-weight:400;">01 /</span> No internet</h2>
-          <div class="hero-wing-sub">4 LOCAL LANGUAGES</div>
-          <p>Hindi, Maithili, Bhojpuri, and Surjapuri—runs completely off-grid.</p>
+          <h2><span style="color:#6B6354;font-weight:400;">01 /</span> Offline &amp; Local</h2>
+          <p>Runs completely off-grid in local languages.</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
@@ -1938,11 +1910,10 @@
 
         <div class="hero-wing right">
           <div class="hero-wing-icons" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Nothing saved</h2>
-          <div class="hero-wing-sub">VOLATILE RAM ONLY</div>
-          <p>Voice and optional scans clear immediately after your slip prints.</p>
+          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Zero Data Kept</h2>
+          <p>Volatile RAM only. No voice or data is saved.</p>
         </div>
       </div>
 
@@ -3608,6 +3579,34 @@
 
       renderBeat(0);
       startAutoLoop();
+    })();
+
+
+    (function initHeroInteractiveGradient() {
+      const slab = document.getElementById('hero-slab');
+      if (!slab || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let tx = 50, ty = 48, cx = 50, cy = 48, raf = null;
+      function tick() {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        slab.style.setProperty('--mx', cx.toFixed(2) + '%');
+        slab.style.setProperty('--my', cy.toFixed(2) + '%');
+        if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+          raf = requestAnimationFrame(tick);
+        } else {
+          raf = null;
+        }
+      }
+      slab.addEventListener('pointermove', (e) => {
+        const r = slab.getBoundingClientRect();
+        tx = Math.max(10, Math.min(90, ((e.clientX - r.left) / r.width) * 100));
+        ty = Math.max(10, Math.min(90, ((e.clientY - r.top) / r.height) * 100));
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+      slab.addEventListener('pointerleave', () => {
+        tx = 50; ty = 48;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
     })();
 
   </script>
