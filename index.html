@@ -1711,22 +1711,32 @@
     .how-kiosk-ptt.ready {
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
     }
+    .how-slip-mouth {
+      position: absolute;
+      top: calc(100% - 1px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      overflow: hidden;
+      z-index: 5;
+      pointer-events: none;
+      padding-bottom: 14px;
+    }
     .how-printed-slip {
-      width: 112px;
+      width: 104px;
+      margin: 0 auto;
       background: #FFFFFF;
       border: 1px solid rgba(20, 17, 15, 0.16);
-      border-top: none;
+      border-top: 1px solid rgba(20, 17, 15, 0.28);
       border-radius: 0 0 6px 6px;
       padding: 8px 9px 10px;
       font-size: 9px;
       line-height: 1.4;
       color: var(--ink);
-      box-shadow: 0 10px 20px -8px rgba(20, 17, 15, 0.2);
-      margin-top: -12px;
-      z-index: 1;
-      transform: translateY(-48px);
+      box-shadow: 0 10px 18px -8px rgba(20, 17, 15, 0.22);
+      transform: translateY(-108%);
       opacity: 0;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     .how-printed-slip.out {
       transform: translateY(0);
@@ -2015,32 +2025,24 @@
 
         <div class="how-anim-card" id="how-anim-card">
           <div class="how-anim-bar">
-            <div class="how-beat-tabs" role="tablist" aria-label="Walkthrough beats">
-              <button type="button" class="how-beat-btn active" data-beat="0">01 · Press &amp; Speak</button>
-              <button type="button" class="how-beat-btn" data-beat="1">02 · Paper Check</button>
-              <button type="button" class="how-beat-btn" data-beat="2">03 · 80mm Parchi</button>
+            <div class="how-beat-tabs" role="tablist" aria-label="Walkthrough steps">
+              <button type="button" class="how-beat-btn active" data-beat="0">01 Speak</button>
+              <button type="button" class="how-beat-btn" data-beat="1">02 Scan</button>
+              <button type="button" class="how-beat-btn" data-beat="2">03 Slip</button>
             </div>
-            <button type="button" class="how-voice-btn" id="how-voice-play">
-              <span id="how-voice-label">Play with Hindi Voice</span>
-            </button>
-            <audio id="how-anim-audio" preload="none"></audio>
           </div>
 
-          <div class="how-anim-stage">
-            <div class="how-script-col" id="how-script-col">
-              <span class="how-beat-kicker" id="how-beat-kicker">BEAT 01 / 03 · PRESS &amp; SPEAK</span>
-              <h3 class="how-beat-title" id="how-beat-title">Press the terracotta button and speak in Hindi.</h3>
-              <div class="how-dialogue-box" id="how-dialogue-box">
-                <div class="how-dialogue-speaker" id="how-dialogue-speaker">WOMAN SPEAKS · TERRACOTTA BUTTON PRESSED</div>
-                <p class="how-dialogue-hi" id="how-dialogue-hi">“दीदी, ठेकेदार ने दो महीने की मज़दूरी नहीं दी और नोटिस भी दिया है। अब क्या करूँ?”</p>
-                <p class="how-dialogue-en" id="how-dialogue-en">“Didi, the contractor hasn’t paid two months’ wages and sent a notice. What do I do now?”</p>
-              </div>
+          <div class="how-anim-stage" style="padding: 36px 32px 64px;">
+            <div class="how-script-col" id="how-script-col" style="gap: 10px;">
+              <span class="how-beat-kicker" id="how-beat-kicker">01 / 03</span>
+              <h3 class="how-beat-title" id="how-beat-title">Press once and speak.</h3>
+              <p id="how-beat-sub" style="font-size: 15px; color: var(--muted); line-height: 1.55; max-width: 38ch;">Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
             </div>
 
-            <div class="how-kiosk-wrap" aria-label="Animated Jan Sahayak v2 kiosk demonstration">
+            <div class="how-kiosk-wrap" aria-label="Animated Jan Sahayak v2 kiosk">
               <div class="how-notice-card" id="how-notice-card">
                 <strong style="display:block;color:#059669;">✓ Notice Framed</strong>
-                <span>RAM-only · No save</span>
+                <span>RAM-only</span>
               </div>
               <div class="how-kiosk-shell">
                 <div class="how-kiosk-cam" aria-hidden="true"></div>
@@ -2050,17 +2052,18 @@
                   <div class="how-kiosk-slot-wrap">
                     <span class="how-kiosk-wordmark">JAN SAHAYAK</span>
                     <span class="how-kiosk-slot"></span>
+                    <div class="how-slip-mouth">
+                      <div class="how-printed-slip" id="how-printed-slip">
+                        <div style="font-weight:700;border-bottom:1px dashed #ccc;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र</div>
+                        <div>✓ मुफ़्त वकील (15100)</div>
+                        <div style="color:#D9391B;font-weight:700;margin-top:3px;">₹0 फ़ीस</div>
+                      </div>
+                    </div>
                   </div>
                   <div class="how-kiosk-ptt glow" id="how-kiosk-ptt" aria-hidden="true">
                     <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0"/></svg>
                   </div>
                 </div>
-              </div>
-              <div class="how-printed-slip" id="how-printed-slip">
-                <div style="font-weight:700;border-bottom:1px dashed #ccc;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र</div>
-                <div>✓ मुफ़्त वकील (15100)</div>
-                <div>✓ बकाया मज़दूरी अर्ज़ी</div>
-                <div style="color:#D9391B;font-weight:700;margin-top:3px;">₹0 फ़ीस</div>
               </div>
             </div>
           </div>
@@ -3195,6 +3198,192 @@
       document.getElementById('tp-img').src = p.img;
     }
     setPillar(0);
+
+    (function initVoiceSample() {
+      const SAMPLES = {
+        wages: {
+          en: 'Do not worry—this terminal stands outside the Janman Justice Centre. A free government lawyer is your right. If you have a notice or wage slip, hold it straight before the top camera.',
+          langs: {
+            hi: { text: 'घबराएं नहीं दीदी, यह मशीन जनमन न्याय केंद्र के बाहर ही लगी है। मुफ़्त सरकारी वकील आपका हक़ है — अगर नोटिस या कोई काम की पर्ची है, तो ऊपर कैमरे के सामने सीधा दिखाएं।', audio: './kiosk-web/assets/audio/v_550cca54fb.mp3' },
+            mai: { text: 'चिनता नहि करू दीदी, ई मशीन जनमन न्याय केंद्रक बाहर लागल अछि। मुफ़्त वकील अहाँक हक़ अछि — जँ कोनो नोटिस वा मजूरीक कागज अछि तँ ऊपर कैमरा सोझाँ देखाउ।', audio: './kiosk-web/assets/audio/v_8851aea4be.mp3' },
+            bho: { text: 'घबराईं मत दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल बा। मुफ़्त वकील रउआ हक ह — अगर कवनो नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने देखाईं।', audio: './kiosk-web/assets/audio/v_30de956dff.mp3' },
+            sur: { text: 'चिंता नाय कर दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल छे। मुफ़्त वकील तोर हक छे — यदि कोनो नोटिस चाहे कागज छे त ऊपर कैमरा आगू देखा।', audio: './kiosk-web/assets/audio/v_86e40fdab0.mp3' }
+          }
+        },
+        maternity: {
+          en: 'You are eligible for ₹5,000 under Matru Vandana Yojana, and up to ₹25,000 assistance after verifying your Labour Card. Press the green button on screen to print your checklist slip.',
+          langs: {
+            hi: { text: 'आपको मातृ वंदना योजना में पाँच हज़ार रुपये पक्का मिलेंगे, और मज़दूर कार्ड जांच के बाद पच्चीस हज़ार की मदद मिल सकती है। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।', audio: './kiosk-web/assets/audio/v_74e62fe462.mp3' },
+            mai: { text: 'अहाँ केँ मातृ वंदना मे पाँच हजार रुपया पक्का भेटत, आ मजूर कार्ड जाँचक बाद पच्चीस हजार मिलि सकैत अछि। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।', audio: './kiosk-web/assets/audio/v_b9c5232965.mp3' },
+            bho: { text: 'रउआ मातृ वंदना में पाँच हजार रुपया पक्का मिली, आ मज़दूर कार्ड जांच के बाद पच्चीस हजार मिल सकेला। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।', audio: './kiosk-web/assets/audio/v_c160cc7a21.mp3' },
+            sur: { text: 'तोक मातृ वंदना ते पाँच हजार टाका पक्का मिलि, आर मज़दूर कार्ड जांच के बाद पच्चीस हजार मिलि पारि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।', audio: './kiosk-web/assets/audio/v_d31c02b96e.mp3' }
+          }
+        },
+        housing: {
+          en: 'You qualify for housing assistance under Awas Yojana, and your household will be checked in the flood-damage relief list. Press the green button on screen to print your checklist slip.',
+          langs: {
+            hi: { text: 'आपको आवास योजना में घर बनाने के लिए मदद पक्का मिलेगी, और बाढ़ नुकसान की लिस्ट में जांच होगी। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।', audio: './kiosk-web/assets/audio/v_310cdc7333.mp3' },
+            mai: { text: 'अहाँ केँ आवास योजना मे घर बनेबाक मदद पक्का भेटत, आ बाढ़ि लिस्ट मे जाँच होयत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।', audio: './kiosk-web/assets/audio/v_36291cb136.mp3' },
+            bho: { text: 'रउआ आवास योजना में घर बनावे के मदद पक्का मिली, आ बाढ़ लिस्ट में जांच होई। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।', audio: './kiosk-web/assets/audio/v_29d9128cec.mp3' },
+            sur: { text: 'तोक आवास योजना ते घर बनाबा के मदद पक्का मिलि, आर बान्धा लिस्ट ते जांच हबे। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।', audio: './kiosk-web/assets/audio/v_86140dd10c.mp3' }
+          }
+        },
+        safety: {
+          en: 'You are safe here. Nothing is being saved—immediate help is available on 181. Press the green button on screen to print an anonymous slip with no name or address.',
+          langs: {
+            hi: { text: 'आप सुरक्षित हैं दीदी। कोई बात सेव नहीं हो रही है — तुरंत एक सौ इक्यासी पर मदद मिलेगी। बिना नाम वाली सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।', audio: './kiosk-web/assets/audio/v_34ab01d7fc.mp3' },
+            mai: { text: 'अहाँ सुरक्षित छी दीदी। कोनो बात सेव नहि भऽ रहल अछि — तुरंत एक सौ इक्यासी पर मदद भेटत। बिना नाम वला पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।', audio: './kiosk-web/assets/audio/v_6959034b68.mp3' },
+            bho: { text: 'रउआ सुरक्षित बानी दीदी। कवनो बात सेव नइखे हो रहल — तुरंत एक सौ इक्यासी प मदद मिली। बिना नाम वाला पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।', audio: './kiosk-web/assets/audio/v_d6e51efb13.mp3' },
+            sur: { text: 'तुई सुरक्षित छु दीदी। कोनो कथा सेव नाय हय छे — तुरंत एक सौ इक्यासी ते मदद मिलि। बिना नाम वाला पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।', audio: './kiosk-web/assets/audio/v_4f9d9589ab.mp3' }
+          }
+        }
+      };
+      let lang = 'hi', topic = 'wages';
+      const audio = document.getElementById('vs-audio');
+      const playBtn = document.getElementById('vs-play-btn');
+      const statusEl = document.getElementById('vs-audio-status');
+      if (!audio || !playBtn) return;
+
+      function render() {
+        const s = SAMPLES[topic];
+        const l = s.langs[lang];
+        document.getElementById('vs-deva').textContent = l.text;
+        document.getElementById('vs-en').textContent = s.en;
+        if (audio.getAttribute('src') !== l.audio) {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.setAttribute('src', l.audio);
+          playBtn.textContent = 'Play Sample Audio';
+          statusEl.textContent = 'Pre-recorded voice clip · Usable without audio';
+        }
+      }
+
+      document.querySelectorAll('.vs-lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lang = btn.dataset.lang;
+          document.querySelectorAll('.vs-lang-btn').forEach(b => {
+            const active = b === btn;
+            b.style.background = active ? 'var(--ink)' : '#fff';
+            b.style.color = active ? '#fff' : 'var(--ink)';
+            b.style.borderColor = active ? 'var(--ink)' : 'var(--line)';
+          });
+          render();
+        });
+      });
+
+      document.querySelectorAll('.vs-topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          topic = btn.dataset.topic;
+          document.querySelectorAll('.vs-topic-btn').forEach(b => {
+            const active = b === btn;
+            b.style.borderColor = active ? 'var(--ink)' : 'var(--line)';
+            b.style.background = active ? '#f9f8f5' : '#ffffff';
+          });
+          render();
+        });
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          const p = audio.play();
+          if (p && p.then) {
+            p.then(() => {
+              playBtn.textContent = 'Pause Sample Audio';
+              statusEl.textContent = 'Playing recorded ' + lang.toUpperCase() + ' sample…';
+            }).catch(() => {
+              statusEl.textContent = 'Audio playback blocked — full transcript shown above';
+            });
+          }
+        } else {
+          audio.pause();
+          playBtn.textContent = 'Play Sample Audio';
+          statusEl.textContent = 'Paused · Full transcript shown above';
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        playBtn.textContent = 'Play Sample Audio';
+        statusEl.textContent = 'Sample complete · Replay or switch language';
+      });
+
+      render();
+    })();
+
+    (function initHowWalkthroughAnim() {
+      const BEATS = [
+        {
+          kicker: '01 / 03 · SPEAK',
+          title: 'Press once and speak.',
+          sub: 'Hindi, Maithili, Bhojpuri, or Surjapuri.',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● सुन रही हूँ…</div><div style="text-align:center;"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">अपनी बात कहें</div><div class="how-wave"><span></span><span></span><span></span><span></span><span></span></div></div><div style="font-size:9px;color:#6B6354;text-align:center;">Offline · ₹0</div>',
+          ptt: 'glow',
+          notice: false,
+          slip: false,
+          prog: '33.33%'
+        },
+        {
+          kicker: '02 / 03 · OPTIONAL SCAN',
+          title: 'Show a notice if needed.',
+          sub: 'Erased from memory immediately.',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">RAM-only</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Nothing saved</div>',
+          ptt: 'ready',
+          notice: true,
+          slip: false,
+          prog: '66.66%'
+        },
+        {
+          kicker: '03 / 03 · 80MM SLIP',
+          title: 'Take your 80mm checklist.',
+          sub: 'Includes matching schemes and 15100 helpline.',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">✓ पर्ची तैयार है</div><div style="text-align:center;padding:12px 0;"><div style="width:34px;height:34px;border-radius:50%;background:#10B981;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:6px;">✓</div><div style="font-size:13px;font-weight:700;">पर्ची नीचे से लें</div></div><div style="background:#2c6e49;color:#fff;border-radius:5px;padding:5px;font-size:9.5px;text-align:center;font-weight:600;">15100 · ₹0</div>',
+          ptt: 'ready',
+          notice: false,
+          slip: true,
+          prog: '100%'
+        }
+      ];
+
+      let curBeat = 0;
+      let timer = null;
+      const stage = document.getElementById('how-anim-card');
+      if (!stage) return;
+
+      function renderBeat(idx) {
+        curBeat = idx;
+        const b = BEATS[idx];
+        document.querySelectorAll('.how-beat-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        document.getElementById('how-beat-kicker').textContent = b.kicker;
+        document.getElementById('how-beat-title').textContent = b.title;
+        document.getElementById('how-beat-sub').textContent = b.sub;
+        document.getElementById('how-kiosk-screen').innerHTML = b.screen;
+        document.getElementById('how-progress-fill').style.width = b.prog;
+
+        const ptt = document.getElementById('how-kiosk-ptt');
+        ptt.classList.remove('glow', 'ready');
+        ptt.classList.add(b.ptt);
+
+        document.getElementById('how-notice-card').classList.toggle('show', b.notice);
+        document.getElementById('how-printed-slip').classList.toggle('out', b.slip);
+      }
+
+      function startAutoLoop() {
+        clearInterval(timer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(() => {
+          renderBeat((curBeat + 1) % BEATS.length);
+        }, 4200);
+      }
+
+      document.querySelectorAll('.how-beat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderBeat(Number(btn.dataset.beat));
+          startAutoLoop();
+        });
+      });
+
+      renderBeat(0);
+      startAutoLoop();
+    })();
 
     (function initVoiceSample() {
       const SAMPLES = {
