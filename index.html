@@ -3490,7 +3490,8 @@
         document.getElementById('how-beat-title').textContent = b.title;
         document.getElementById('how-beat-sub').textContent = b.sub;
         document.getElementById('how-kiosk-screen').innerHTML = b.screen;
-        document.getElementById('how-progress-fill').style.width = b.prog;
+        const progEl = document.getElementById('how-progress-fill');
+        if (progEl) progEl.style.width = b.prog;
 
         const ptt = document.getElementById('how-kiosk-ptt');
         ptt.classList.remove('glow', 'ready');
@@ -3688,7 +3689,8 @@
         document.getElementById('how-dialogue-hi').textContent = b.hi;
         document.getElementById('how-dialogue-en').textContent = b.en;
         document.getElementById('how-kiosk-screen').innerHTML = b.screen;
-        document.getElementById('how-progress-fill').style.width = b.prog;
+        const progEl = document.getElementById('how-progress-fill');
+        if (progEl) progEl.style.width = b.prog;
 
         const ptt = document.getElementById('how-kiosk-ptt');
         ptt.classList.remove('glow', 'ready');
