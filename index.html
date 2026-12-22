@@ -628,11 +628,11 @@
       max-width: 1180px;
       width: 100%;
       margin: 0 auto;
-      padding: 84px 20px;
+      padding: 104px 20px;
     }
 
     @media (max-width: 720px) {
-      .white-band { padding: 52px 12px; }
+      .white-band { padding: 64px 12px; }
     }
 
     .asym-header {
@@ -1010,10 +1010,10 @@
     .gray-slab {
       border-radius: var(--radius-macro);
       background: var(--stone-bg);
-      padding: 64px 48px;
+      padding: 84px 48px;
     }
     @media (max-width: 820px) {
-      .gray-slab { padding: 36px 18px; }
+      .gray-slab { padding: 48px 18px; }
     }
 
     .tabs-layout {
@@ -1149,10 +1149,10 @@
       border: 1px solid var(--border-light);
       border-radius: 18px;
       background: #ffffff;
-      padding: 24px 22px;
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
     .editorial-box.dark-edge {
       background: #161618;
@@ -1251,13 +1251,22 @@
     }
 
     /* ============================================================
-       FAQ ACCORDION (CLEAN HAIRLINE DETAILS/SUMMARY)
+       FAQ ACCORDION (BALANCED 2-COL EDITORIAL LAYOUT)
        ============================================================ */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+    }
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-width: 860px;
+      gap: 12px;
+      width: 100%;
     }
     details.faq-item {
       border: 1px solid var(--border-light);
@@ -1844,73 +1853,70 @@
       </div>
     </section>
 
-    <!-- SECTION 6: 2-COLUMN SHOWCASE MODULES -->
+    <!-- SECTION 6: MINIMALIST INTERACTIVE DEMOS -->
     <section class="white-band">
-      <div class="asym-header" style="margin-bottom: 28px;">
+      <div class="asym-header" style="margin-bottom: 32px;">
+        <div class="asym-side-note">Interactive Demos</div>
         <div>
-          <div class="asym-side-note">Interactive Demos</div>
-          <div class="sim-notice-pill" style="margin-top: 12px;"><span class="sim-dot"></span>Browser simulation — not connected to physical kiosk</div>
+          <h2 class="asym-h2">Try the voice simulator or inspect the 3D enclosure.</h2>
+          <p style="margin-top: 10px; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 7px;"><span class="sim-dot"></span>Browser simulation — not connected to the physical kiosk</p>
         </div>
-        <h2 class="asym-h2">Try the voice simulator or inspect the 3D enclosure.</h2>
       </div>
 
       <div class="cards-2col">
-        <a class="art-card" href="./kiosk-web/">
+        <a class="art-card" href="./kiosk-web/" style="padding: 28px 26px; min-height: 210px;">
           <div>
-            <div class="art-thumb">
-              <img src="./kiosk-web/assets/sq_mic_speak.jpg" alt="Voice simulator demo" />
-            </div>
-            <div class="art-meta" style="margin-top:12px;">
+            <div class="art-meta">
               <span class="art-badge">Browser Simulator</span>
               <span>4 Languages</span>
             </div>
-            <h3>Kiosk Voice Simulator</h3>
-            <p>Walk through a full voice session, document check, and printed checklist in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
+            <h3 style="font-size: 21px; margin-top: 16px;">Kiosk Voice Simulator</h3>
+            <p style="font-size: 14px; margin-top: 8px;">Walk through a voice session, optional paper check, and printed checklist.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;">Open Simulator →</span>
+          <span style="font-size:13.5px;font-weight:600;color:#141414;margin-top:18px;">Open Simulator →</span>
         </a>
 
-        <a class="art-card" href="./hardware/">
+        <a class="art-card" href="./hardware/" style="padding: 28px 26px; min-height: 210px;">
           <div>
-            <div class="art-thumb">
-              <img src="./kiosk-web/assets/sq_hardware_wall.jpg" alt="3D hardware studio" />
-            </div>
-            <div class="art-meta" style="margin-top:12px;">
+            <div class="art-meta">
               <span class="art-badge">Open Hardware</span>
               <span>3D Explorer</span>
             </div>
-            <h3>3D Enclosure &amp; Parts</h3>
-            <p>Rotate the wall-mount unit, view internal parts in X-ray, and see how the case opens for field repairs.</p>
+            <h3 style="font-size: 21px; margin-top: 16px;">3D Enclosure &amp; Parts</h3>
+            <p style="font-size: 14px; margin-top: 8px;">Rotate the wall-mount unit, inspect X-ray internals, and view the modular shell.</p>
           </div>
-          <span style="font-size:13px;font-weight:600;color:#141414;">Open 3D Studio →</span>
+          <span style="font-size:13.5px;font-weight:600;color:#141414;margin-top:18px;">Open 3D Studio →</span>
         </a>
       </div>
     </section>
 
-    <!-- SECTION 6B: FREQUENTLY ASKED QUESTIONS -->
-    <section class="white-band" id="faq" style="padding-top: 20px;">
-      <div class="asym-header" style="margin-bottom: 28px;">
-        <div class="asym-side-note">Questions &amp; Answers</div>
-        <h2 class="asym-h2">Common questions from reviewers and community partners.</h2>
-      </div>
+    <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
+    <section class="white-band" id="faq" style="padding-top: 24px;">
+      <div class="faq-layout">
+        <div>
+          <div class="asym-side-note">Questions &amp; Answers</div>
+          <h2 class="asym-h2" style="margin-top: 10px;">Common questions.</h2>
+          <p style="margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.55;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
+        </div>
 
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Does this website run offline?</summary>
-          <p>No—this website is an online demo. The offline edge software runs on the physical unit in our planned Purnia pilot.</p>
-        </details>
-        <details class="faq-item">
-          <summary>How are the legal rules checked?</summary>
-          <p>149 entitlements are mapped into 1,213 rules (57 automated tests passing), with 67 entries reviewed twice by lawyers.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Is anything saved from voices or ID photos?</summary>
-          <p>No. Audio and optional scans run in temporary memory only and erase right after printing.</p>
-        </details>
-        <details class="faq-item">
-          <summary>What if someone is in immediate danger?</summary>
-          <p>Jan Sahayak directs emergencies straight to 112, Women Helpline 181, Free Legal Aid 15100, and a human Legal Aid Fellow.</p>
-        </details>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does this website run offline?</summary>
+            <p>No—this website is an online demo. Offline edge processing runs on the physical unit in our planned Purnia pilot.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How are the legal rules checked?</summary>
+            <p>149 entitlements are mapped into 1,213 rules (57 automated tests passing), with 67 entries reviewed twice by lawyers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is anything saved from voices or ID photos?</summary>
+            <p>No. Audio and optional scans run in temporary memory only and erase right after printing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if someone is in immediate danger?</summary>
+            <p>Jan Sahayak directs emergencies straight to 112, Women Helpline 181, Free Legal Aid 15100, and a human Legal Aid Fellow.</p>
+          </details>
+        </div>
       </div>
     </section>
 
