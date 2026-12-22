@@ -8,27 +8,28 @@
   <link rel="icon" type="image/png" href="./assets/logo.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Mukta:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --canvas: #ffffff;
-      --charcoal: #1c1d1f;
-      --charcoal-deep: #131416;
-      --navy: #102338;
-      --navy-mid: #163352;
+      --canvas: #F5EFE2;
+      --charcoal: #14110F;
+      --charcoal-deep: #14110F;
+      --navy: #14110F;
+      --navy-mid: #231E1A;
       --pine: #0f443e;
-      --stone-bg: #f4f3ef;
+      --stone-bg: #EDE4D1;
       --shell: #ebe7df;
       --shell-edge: #dad4c8;
       --pod-edge: #cbc5b8;
-      --ink: #141414;
-      --muted: #71717a;
-      --terracotta: #c87a5b;
+      --ink: #14110F;
+      --muted: #6B6354;
+      --terracotta: #D9391B;
+      --vermilion: #D9391B;
       --amber: #d97706;
-      --border-light: rgba(20, 20, 20, 0.1);
+      --border-light: rgba(20, 17, 15, 0.12);
       --border-dark: rgba(255, 255, 255, 0.16);
-      --radius-macro: 26px;
-      --radius-card: 18px;
+      --radius-macro: 22px;
+      --radius-card: 14px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,7 +37,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-family: "Mukta", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: var(--canvas);
       color: var(--ink);
       line-height: 1.5;
@@ -44,6 +45,11 @@
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
+    }
+
+    .font-hindi-display {
+      font-family: "Yatra One", "Mukta", serif;
+      font-weight: 400;
     }
 
     .outer-frame {
@@ -74,17 +80,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      background: transparent;
-      border: 1px solid transparent;
+      background: rgba(245, 239, 226, 0.85);
+      border: 1px solid rgba(20, 17, 15, 0.10);
+      backdrop-filter: blur(10px);
       transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, top 0.25s ease;
     }
 
     nav.site-nav.scrolled {
       top: 12px;
-      background: rgba(18, 18, 20, 0.86);
+      background: rgba(20, 17, 15, 0.92);
       backdrop-filter: blur(18px);
       border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.35);
     }
 
     .nav-brand {
@@ -92,55 +99,53 @@
       align-items: center;
       gap: 9px;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--ink);
       flex-shrink: 0;
+      transition: color 0.2s ease;
     }
+    nav.site-nav.scrolled .nav-brand { color: #FFF6EC; }
 
     .nav-logo-badge {
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      background: #161616;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #14110F;
+      border: 1px solid rgba(20, 17, 15, 0.16);
       padding: 0;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     .nav-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-brand-text { display: flex; align-items: center; }
-    .nav-brand-text strong { font-size: 13.5px; font-weight: 600; letter-spacing: -0.015em; line-height: 1; }
+    .nav-brand-text { display: flex; align-items: baseline; gap: 7px; }
+    .nav-brand-text strong { font-size: 14px; font-weight: 600; letter-spacing: -0.015em; line-height: 1; }
+    .nav-brand-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--border-light); padding: 2px 6px; border-radius: 4px; }
+    nav.site-nav.scrolled .nav-brand-tag { color: rgba(255,246,236,0.7); border-color: rgba(255,255,255,0.2); }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       flex-wrap: wrap;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    nav.site-nav.scrolled .nav-links {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .nav-link {
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.66);
+      color: var(--muted);
       padding: 5px 11px;
       border-radius: 999px;
       transition: all 0.14s ease;
     }
-    .nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
-    .nav-link.active { color: #ffffff; background: rgba(255, 255, 255, 0.12); font-weight: 600; }
+    .nav-link:hover { color: var(--ink); background: rgba(20, 17, 15, 0.06); }
+    .nav-link.active { color: var(--ink); background: rgba(20, 17, 15, 0.08); font-weight: 600; }
+    nav.site-nav.scrolled .nav-link { color: rgba(255, 246, 236, 0.7); }
+    nav.site-nav.scrolled .nav-link:hover,
+    nav.site-nav.scrolled .nav-link.active { color: #FFF6EC; background: rgba(255, 255, 255, 0.12); }
 
     .nav-actions { display: flex; align-items: center; justify-content: flex-end; min-width: 112px; flex-shrink: 0; }
 
@@ -148,22 +153,24 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--vermilion);
+      background: rgba(217, 57, 27, 0.06);
+      border: 1px solid rgba(217, 57, 27, 0.45);
       padding: 6px 14px;
       border-radius: 999px;
       transition: all 0.18s ease;
       white-space: nowrap;
     }
-    .nav-cta:hover { background: #ffffff; color: #141414; border-color: #ffffff; }
+    .nav-cta:hover { background: var(--vermilion); color: #FFF6EC; border-color: var(--vermilion); }
+    nav.site-nav.scrolled .nav-cta { color: #FFF6EC; border-color: rgba(255, 255, 255, 0.28); background: rgba(255,255,255,0.06); }
+    nav.site-nav.scrolled .nav-cta:hover { background: var(--vermilion); border-color: var(--vermilion); }
 
     @media (max-width: 960px) {
-      nav.site-nav { width: calc(100% - 28px); padding: 8px 14px; }
+      nav.site-nav { width: calc(100% - 28px); max-width: calc(100vw - 28px); padding: 8px 14px; }
       .nav-actions { min-width: auto; }
     }
     @media (max-width: 680px) {
-      .nav-links { display: none; }
+      .nav-links, .nav-brand-tag { display: none; }
     }
 
     /* ============================================================
@@ -173,71 +180,99 @@
       position: relative;
       min-height: calc(100vh - 28px);
       border-radius: var(--radius-macro);
-      background: #121214;
+      background: linear-gradient(180deg, #F6F0E4 0%, #EDE4D1 100%);
+      border: 1px solid rgba(20, 17, 15, 0.12);
       overflow: clip;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 72px 44px 68px;
-      color: #ffffff;
+      padding: 84px 44px 76px;
+      color: var(--ink);
+    }
+
+    /* Architectural Hairline Grid-Style Lines Behind Hero */
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(20, 17, 15, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 17, 15, 0.065) 1px, transparent 1px);
+      background-size: 25% 100%, 100% 33.333%;
     }
 
     @media (max-height: 840px) and (min-width: 901px) {
-      .hero-slab { justify-content: flex-start; padding: 82px 44px 48px; }
-      .hero-top-crown { margin-bottom: 18px; }
+      .hero-slab { justify-content: flex-start; padding: 84px 44px 56px; }
+      .hero-top-crown { margin-bottom: 14px; }
     }
 
     @media (max-width: 900px) {
-      .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 62px; }
+      .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 68px; }
     }
 
-    /* Animated Subtle Terracotta, Amber & Pine-Teal Studio Halo Glow Behind Kiosk */
+    /* Warm Vermilion & Paper Studio Halo Behind Centered 3D Kiosk */
     .hero-aura {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
-      width: 680px;
-      height: 520px;
+      width: 660px;
+      height: 500px;
       transform: translate(-50%, -48%);
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 42% 48%, rgba(200, 122, 91, 0.36) 0%, rgba(200, 122, 91, 0.14) 36%, rgba(0, 0, 0, 0) 68%),
-        radial-gradient(circle at 60% 54%, rgba(15, 118, 110, 0.28) 0%, rgba(15, 118, 110, 0.08) 40%, rgba(0, 0, 0, 0) 70%),
-        radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.16) 0%, rgba(255, 245, 226, 0.08) 38%, rgba(0, 0, 0, 0) 62%);
-      filter: blur(30px);
+        radial-gradient(circle at 46% 48%, rgba(217, 57, 27, 0.20) 0%, rgba(217, 57, 27, 0.06) 42%, rgba(0, 0, 0, 0) 70%),
+        radial-gradient(circle at 58% 54%, rgba(200, 122, 91, 0.16) 0%, rgba(0, 0, 0, 0) 66%);
+      filter: blur(28px);
       animation: heroAuraDrift 8s ease-in-out infinite alternate;
     }
     @keyframes heroAuraDrift {
-      0% { transform: translate(-50%, -48%) scale(0.95); opacity: 0.88; filter: blur(30px) hue-rotate(-6deg); }
-      50% { transform: translate(-48%, -50%) scale(1.07); opacity: 1.0; filter: blur(34px) hue-rotate(8deg); }
-      100% { transform: translate(-52%, -46%) scale(0.98); opacity: 0.92; filter: blur(28px) hue-rotate(-4deg); }
+      0% { transform: translate(-50%, -48%) scale(0.96); opacity: 0.88; }
+      100% { transform: translate(-50%, -48%) scale(1.04); opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       .hero-aura { animation: none !important; }
     }
 
-    /* Sculpted Metallic Wordmark Flush Against Bottom Hero Border (Foreground Over Slip Tail) */
+    /* Sculpted Warm Stone Wordmark + Bottom Category Ticker */
     .hero-watermark {
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -3px;
+      bottom: 24px;
       text-align: center;
-      font-size: clamp(40px, 6.8vw, 94px);
+      font-size: clamp(36px, 6.2vw, 84px);
       font-weight: 800;
-      letter-spacing: 0.08em;
-      padding-left: 0.08em;
-      line-height: 0.78;
-      color: rgba(74, 74, 79, 0.90);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.36) 100%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 28%, rgba(0, 0, 0, 0.36) 100%);
+      letter-spacing: 0.06em;
+      padding-left: 0.06em;
+      line-height: 0.82;
+      color: rgba(107, 99, 84, 0.20);
       user-select: none;
       pointer-events: none;
-      z-index: 30;
+      z-index: 5;
       white-space: nowrap;
+    }
+
+    .hero-ticker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: #F5EFE2;
+      border-top: 1px solid rgba(20, 17, 15, 0.14);
+      padding: 6px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero-webgl-canvas {
@@ -264,21 +299,17 @@
     }
 
     .hero-h1 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(42px, 4.7vw, 60px);
+      font-family: "Yatra One", "Mukta", serif;
+      font-size: clamp(38px, 4.4vw, 56px);
       font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: 0.005em;
-      word-spacing: 0.04em;
-      font-kerning: normal;
-      color: #ffffff;
-      text-shadow: 0 4px 28px rgba(18, 18, 20, 0.85);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--ink);
       margin: 0;
     }
     .hero-h1 em {
-      font-style: italic;
-      color: #efe9dc;
-      padding-left: 0.03em;
+      font-style: normal;
+      color: var(--vermilion);
     }
 
     .hero-triad {
@@ -294,25 +325,36 @@
     }
 
     .hero-wing {
-      width: 280px;
+      width: 260px;
       max-width: 100%;
       text-align: left;
+      padding: 14px 18px;
+      border: 1px solid rgba(20, 17, 15, 0.14);
+      background: rgba(245, 239, 226, 0.78);
+      border-radius: 6px;
     }
-    .hero-wing.left { justify-self: end; padding-right: 12px; text-align: left; }
-    .hero-wing.right { justify-self: start; padding-left: 12px; text-align: right; }
+    .hero-wing.left { justify-self: end; text-align: left; }
+    .hero-wing.right { justify-self: start; text-align: right; }
+    .hero-wing-idx {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
     .hero-wing h2 {
-      font-size: clamp(22px, 2.3vw, 32px);
+      font-size: clamp(19px, 2vw, 24px);
       font-weight: 600;
       letter-spacing: -0.02em;
-      font-kerning: normal;
-      line-height: 1.12;
-      color: #ffffff;
-      margin-bottom: 5px;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
     .hero-wing p {
       font-size: 12px;
       line-height: 1.45;
-      color: rgba(255, 255, 255, 0.56);
+      color: var(--muted);
       font-weight: 400;
       white-space: nowrap;
     }
@@ -390,17 +432,16 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.84);
-      padding: 10px 16px;
+      color: #FFF6EC;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(18, 18, 20, 0.72);
+      border: 1px solid #14110F;
+      background: #14110F;
       transition: all 0.16s ease;
     }
     .hero-cta-secondary:hover {
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.5);
-      background: rgba(255, 255, 255, 0.08);
+      background: #2c2723;
+      border-color: #2c2723;
     }
 
     .hero-cta-primary {
@@ -410,18 +451,18 @@
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 600;
-      color: #121214;
-      background: #ffffff;
-      border: 1px solid #ffffff;
+      color: #FFF6EC;
+      background: var(--vermilion);
+      border: 1px solid var(--vermilion);
       border-radius: 999px;
       padding: 11px 24px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 12px 24px -8px rgba(217, 57, 27, 0.45);
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, box-shadow 0.16s ease;
     }
     .hero-cta-primary:hover {
-      background: #f4f3ef;
+      background: #bf3116;
       transform: translateY(-1px);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 16px 28px -8px rgba(217, 57, 27, 0.55);
     }
 
     /* ============================================================
@@ -1111,8 +1152,8 @@
 
     .art-card {
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      background: #ffffff;
+      border-radius: 14px;
+      background: #FBF8F1;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -1122,7 +1163,7 @@
       color: inherit;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .art-card:hover { transform: translateY(-2px); border-color: rgba(20, 20, 20, 0.28); }
+    .art-card:hover { transform: translateY(-2px); border-color: rgba(20, 17, 15, 0.30); }
     .art-thumb {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -1164,8 +1205,8 @@
     }
     .editorial-box {
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      background: #ffffff;
+      border-radius: 14px;
+      background: #FBF8F1;
       padding: 28px 26px;
       display: flex;
       flex-direction: column;
@@ -1426,39 +1467,47 @@
     <a class="nav-brand" href="./">
       <div class="nav-logo-badge"><img src="./assets/logo.png?v=2" alt="Jan Sahayak logo" /></div>
       <div class="nav-brand-text">
-        <strong>Jan Sahayak</strong>
+        <strong class="font-hindi-display" style="font-size:17px;">जन सहायक</strong>
+        <span class="nav-brand-tag">OFFLINE KIOSK v2.0</span>
       </div>
     </a>
 
     <div class="nav-links">
-      <a class="nav-link active" href="./">Overview</a>
-      <a class="nav-link" href="./kiosk-web/">Kiosk Demo</a>
-      <a class="nav-link" href="./hardware/">3D Hardware</a>
+      <a class="nav-link active" href="#hero-slab">01/ System</a>
+      <a class="nav-link" href="#how-it-works">02/ Experience</a>
+      <a class="nav-link" href="#architecture">03/ Hardware</a>
+      <a class="nav-link" href="./kiosk-web/">04/ Simulator</a>
     </div>
 
     <div class="nav-actions">
-      <a class="nav-cta" href="#architecture">Architecture ↓</a>
+      <a class="nav-cta" href="./kiosk-web/">Try the Kiosk ↗</a>
     </div>
   </nav>
 
   <div class="outer-frame">
-    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + SUBTLE BOTTOM WORDMARK + WRAP-AROUND WAVE -->
+    <!-- SECTION 1: SYMMETRICAL CENTERPIECE HERO + WARM PAPER GRID + FLOWING SLIP -->
     <section class="hero-slab" id="hero-slab">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="hero-aura" aria-hidden="true"></div>
       <canvas class="hero-webgl-canvas back" id="hero-webgl-back" aria-hidden="true"></canvas>
-      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK</div>
+      <div class="hero-watermark" id="hero-watermark" aria-hidden="true">JAN SAHAYAK · <span class="font-hindi-display" style="font-weight:400;">जन सहायक</span></div>
       <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
 
       <header class="hero-top-crown">
-        <p style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:17px;color:#e4ddd0;margin-bottom:6px;letter-spacing:0.01em;">Informed legal aid</p>
-        <h1 class="hero-h1" style="font-size:clamp(34px,3.6vw,48px);">Legal information for <em>everyone</em></h1>
-        <p style="font-size:13px;color:rgba(255,255,255,0.68);margin-top:8px;max-width:680px;line-height:1.45;">Offline, voice-led legal guidance in four local languages—no internet required.</p>
+        <div style="display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6B6354;margin-bottom:8px;">
+          <span>Free legal help, spoken, offline</span>
+          <span style="border:1px solid #D9391B;color:#D9391B;padding:2px 7px;border-radius:3px;transform:rotate(-2deg);font-weight:700;">₹0 फ़ीस · ZERO FEE</span>
+        </div>
+        <h1 class="hero-h1">अपना हक़, अपनी <em>ज़ुबान</em> में</h1>
+        <p style="font-family:'Instrument Serif',Georgia,serif;font-size:clamp(18px,2vw,24px);letter-spacing:0.06em;text-transform:uppercase;color:#14110F;margin-top:6px;">Legal information for everyone</p>
+        <p style="font-size:13.5px;color:#6B6354;margin-top:6px;max-width:680px;line-height:1.45;">Voice-led legal guidance in four local languages — no internet required. Nothing saved.</p>
       </header>
 
       <div class="hero-triad">
         <div class="hero-wing left">
+          <span class="hero-wing-idx">01 /</span>
           <h2>No internet</h2>
-          <p>4 local languages · Spoken clarity</p>
+          <p>100% offline · 4 local languages</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
@@ -1588,6 +1637,7 @@
         </div>
 
         <div class="hero-wing right">
+          <span class="hero-wing-idx">02 /</span>
           <h2>Nothing saved</h2>
           <p>Erased from memory immediately</p>
         </div>
@@ -1599,9 +1649,13 @@
           <span aria-hidden="true">→</span>
         </a>
         <a class="hero-cta-secondary" href="./hardware/">
-          <span>Inspect Hardware</span>
+          <span>Inspect Hardware (3D)</span>
           <span aria-hidden="true">→</span>
         </a>
+      </div>
+
+      <div class="hero-ticker" aria-hidden="true">
+        मातृत्व · मज़दूरी · पेंशन · राशन · सुरक्षा · WORKERS RIGHTS · PENSION · MATERNITY · <span style="color:#D9391B;">₹0 फ़ीस</span> · FREE LEGAL AID 15100
       </div>
     </section>
 
@@ -1688,10 +1742,10 @@
         </div>
 
         <!-- Compact Minimal Interactive Voice Sample -->
-        <div id="voice-sample-box" style="margin-top:28px;background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:24px;">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line);">
+        <div id="voice-sample-box" style="margin-top:28px;background:#FBF8F1;border:1px solid var(--border-light);border-radius:14px;padding:24px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border-light);">
             <div>
-              <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#c86d4f;margin-bottom:4px;">Interactive Voice Sample · Browser Simulation</div>
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#D9391B;margin-bottom:4px;">Interactive Voice Sample · Browser Simulation</div>
               <div style="font-size:16px;font-weight:600;color:var(--ink);">Hear a real recorded response across all four languages</div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;" role="tablist" aria-label="Supported languages">
@@ -1726,7 +1780,7 @@
               <p id="vs-deva" style="font-size:17px;line-height:1.6;color:var(--ink);font-weight:500;margin-bottom:10px;"></p>
               <p id="vs-en" style="font-size:13.5px;line-height:1.55;color:var(--muted);padding-left:12px;border-left:2px solid #c86d4f;margin-bottom:16px;"></p>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-                <button type="button" id="vs-play-btn" style="padding:8px 16px;border-radius:999px;background:#c86d4f;color:#fff;font-size:12.5px;font-weight:600;border:none;cursor:pointer;">Play Sample Audio</button>
+                <button type="button" id="vs-play-btn" style="padding:8px 16px;border-radius:999px;background:#D9391B;color:#FFF6EC;font-size:12.5px;font-weight:600;border:none;cursor:pointer;">Play Sample Audio</button>
                 <span id="vs-audio-status" style="font-size:12px;color:var(--muted);">Pre-recorded voice clip · Usable without audio</span>
                 <audio id="vs-audio" preload="none"></audio>
               </div>
