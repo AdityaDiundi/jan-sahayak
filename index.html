@@ -1478,6 +1478,296 @@
     }
     .footer-bottom a { color: #ffffff; text-decoration: none; font-weight: 500; }
     .footer-bottom a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       ANIMATED 3-BEAT WALKTHROUGH STAGE (#how-anim-stage)
+       ============================================================ */
+    .how-anim-card {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: #FBF8F1;
+      overflow: hidden;
+    }
+    .how-anim-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: #F5EFE2;
+    }
+    .how-beat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .how-beat-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #FBF8F1;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .how-beat-btn.active {
+      background: var(--ink);
+      color: #FFF6EC;
+      border-color: var(--ink);
+    }
+    .how-voice-btn {
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--vermilion);
+      color: #FFF6EC;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .how-voice-btn:hover { background: #bf3116; }
+
+    .how-anim-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 36px 32px 44px;
+      background-image:
+        linear-gradient(to right, rgba(20, 17, 15, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 17, 15, 0.045) 1px, transparent 1px);
+      background-size: 25% 100%, 100% 50%;
+    }
+    @media (max-width: 860px) {
+      .how-anim-stage { grid-template-columns: 1fr; padding: 24px 18px 34px; gap: 24px; }
+    }
+
+    .how-script-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .how-beat-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+    .how-beat-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.08;
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .how-dialogue-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--vermilion);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 24px -14px rgba(20, 17, 15, 0.14);
+      animation: howFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .how-dialogue-speaker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .how-dialogue-hi {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .how-dialogue-en {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    @keyframes howFadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animated Mini v2 Kiosk */
+    .how-kiosk-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 360px;
+    }
+    .how-kiosk-shell {
+      position: relative;
+      width: 236px;
+      background: #EBE7DF;
+      border: 1px solid rgba(20, 17, 15, 0.16);
+      border-radius: 20px;
+      padding: 12px 14px 16px;
+      box-shadow: 0 22px 44px -18px rgba(20, 17, 15, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+    .how-kiosk-cam {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #14110F;
+      border: 2px solid #3A342A;
+      margin-bottom: 9px;
+      position: relative;
+    }
+    .how-kiosk-screen {
+      width: 100%;
+      height: 236px;
+      background: #FBF8F1;
+      border: 7px solid #14110F;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .how-wave {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 44px;
+    }
+    .how-wave span {
+      width: 4px;
+      border-radius: 3px;
+      background: var(--vermilion);
+      animation: howWavePulse 0.9s ease-in-out infinite alternate;
+    }
+    .how-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .how-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .how-wave span:nth-child(4) { animation-delay: 0.1s; }
+    .how-wave span:nth-child(5) { animation-delay: 0.25s; }
+    @keyframes howWavePulse {
+      from { height: 10px; opacity: 0.5; }
+      to { height: 36px; opacity: 1; }
+    }
+    .how-kiosk-chin {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 28px 1fr 32px;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+    .how-kiosk-spk {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+    .how-kiosk-spk span { height: 2px; width: 18px; background: rgba(20, 17, 15, 0.45); border-radius: 2px; }
+    .how-kiosk-slot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      position: relative;
+    }
+    .how-kiosk-wordmark { font-size: 7.5px; font-weight: 700; letter-spacing: 0.14em; color: #6B6354; }
+    .how-kiosk-slot { width: 76px; height: 4px; background: #14110F; border-radius: 3px; }
+    .how-kiosk-ptt {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #D9391B;
+      border: 2px solid #A82810;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF6EC;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .how-kiosk-ptt.glow {
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.35);
+      transform: scale(0.93);
+    }
+    .how-kiosk-ptt.ready {
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+    }
+    .how-printed-slip {
+      width: 112px;
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 17, 15, 0.16);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      padding: 8px 9px 10px;
+      font-size: 9px;
+      line-height: 1.4;
+      color: var(--ink);
+      box-shadow: 0 10px 20px -8px rgba(20, 17, 15, 0.2);
+      margin-top: -12px;
+      z-index: 1;
+      transform: translateY(-48px);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .how-printed-slip.out {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .how-notice-card {
+      position: absolute;
+      top: 18px;
+      right: 12px;
+      width: 96px;
+      background: #FFFFFF;
+      border: 1.5px solid #10B981;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 8.5px;
+      color: var(--ink);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+      z-index: 4;
+      transform: translateY(-14px) scale(0.92);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .how-notice-card.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .how-progress-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(20, 17, 15, 0.08);
+    }
+    .how-progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--vermilion);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .how-wave span { animation: none !important; height: 22px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1723,10 +2013,61 @@
           <h2 class="asym-h2">How it works</h2>
         </div>
 
-        <div style="border: 1px solid var(--border-light); border-radius: 14px; overflow: hidden; background: #FBF8F1;">
-          <video id="how-it-works-video" controls playsinline loop preload="metadata" poster="./assets/vid_poster.jpg" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #F5EFE2;">
-            <source src="./assets/how_it_works_30s.mp4" type="video/mp4" />
-          </video>
+        <div class="how-anim-card" id="how-anim-card">
+          <div class="how-anim-bar">
+            <div class="how-beat-tabs" role="tablist" aria-label="Walkthrough beats">
+              <button type="button" class="how-beat-btn active" data-beat="0">01 · Press &amp; Speak</button>
+              <button type="button" class="how-beat-btn" data-beat="1">02 · Paper Check</button>
+              <button type="button" class="how-beat-btn" data-beat="2">03 · 80mm Parchi</button>
+            </div>
+            <button type="button" class="how-voice-btn" id="how-voice-play">
+              <span id="how-voice-label">Play with Hindi Voice</span>
+            </button>
+            <audio id="how-anim-audio" preload="none"></audio>
+          </div>
+
+          <div class="how-anim-stage">
+            <div class="how-script-col" id="how-script-col">
+              <span class="how-beat-kicker" id="how-beat-kicker">BEAT 01 / 03 · PRESS &amp; SPEAK</span>
+              <h3 class="how-beat-title" id="how-beat-title">Press the terracotta button and speak in Hindi.</h3>
+              <div class="how-dialogue-box" id="how-dialogue-box">
+                <div class="how-dialogue-speaker" id="how-dialogue-speaker">WOMAN SPEAKS · TERRACOTTA BUTTON PRESSED</div>
+                <p class="how-dialogue-hi" id="how-dialogue-hi">“दीदी, ठेकेदार ने दो महीने की मज़दूरी नहीं दी और नोटिस भी दिया है। अब क्या करूँ?”</p>
+                <p class="how-dialogue-en" id="how-dialogue-en">“Didi, the contractor hasn’t paid two months’ wages and sent a notice. What do I do now?”</p>
+              </div>
+            </div>
+
+            <div class="how-kiosk-wrap" aria-label="Animated Jan Sahayak v2 kiosk demonstration">
+              <div class="how-notice-card" id="how-notice-card">
+                <strong style="display:block;color:#059669;">✓ Notice Framed</strong>
+                <span>RAM-only · No save</span>
+              </div>
+              <div class="how-kiosk-shell">
+                <div class="how-kiosk-cam" aria-hidden="true"></div>
+                <div class="how-kiosk-screen" id="how-kiosk-screen"></div>
+                <div class="how-kiosk-chin">
+                  <div class="how-kiosk-spk" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="how-kiosk-slot-wrap">
+                    <span class="how-kiosk-wordmark">JAN SAHAYAK</span>
+                    <span class="how-kiosk-slot"></span>
+                  </div>
+                  <div class="how-kiosk-ptt glow" id="how-kiosk-ptt" aria-hidden="true">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="how-printed-slip" id="how-printed-slip">
+                <div style="font-weight:700;border-bottom:1px dashed #ccc;padding-bottom:3px;margin-bottom:4px;">जनमन न्याय केंद्र</div>
+                <div>✓ मुफ़्त वकील (15100)</div>
+                <div>✓ बकाया मज़दूरी अर्ज़ी</div>
+                <div style="color:#D9391B;font-weight:700;margin-top:3px;">₹0 फ़ीस</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="how-progress-track" aria-hidden="true">
+            <div class="how-progress-fill" id="how-progress-fill"></div>
+          </div>
         </div>
 
         <!-- Compact Minimal Interactive Voice Sample -->
@@ -2964,6 +3305,144 @@
 
       render();
     })();
+
+    (function initHowWalkthroughAnim() {
+      const BEATS = [
+        {
+          kicker: 'BEAT 01 / 03 · PRESS & SPEAK',
+          title: 'Press the terracotta button and speak in Hindi.',
+          speaker: 'WOMAN SPEAKS · AMBER LED HALO ACTIVE',
+          hi: '“दीदी, ठेकेदार ने दो महीने की मज़दूरी नहीं दी और नोटिस भी दिया है। अब क्या करूँ?”',
+          en: '“Didi, the contractor hasn’t paid two months’ wages and sent a notice. What do I do now?”',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● सुन रही हूँ… (Offline)</div><div style="text-align:center;"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">अपनी बात कहें</div><div class="how-wave"><span></span><span></span><span></span><span></span><span></span></div></div><div style="font-size:9px;color:#6B6354;text-align:center;">Hindi · Maithili · Bhojpuri · Surjapuri</div>',
+          ptt: 'glow',
+          notice: false,
+          slip: false,
+          prog: '33.33%',
+          audio: './kiosk-web/assets/audio/v_e800147345.mp3'
+        },
+        {
+          kicker: 'BEAT 02 / 03 · CALM FEMALE VOICE & PAPER CHECK',
+          title: 'Kiosk replies in a calm female voice and checks the notice.',
+          speaker: 'KIOSK FEMALE VOICE · OPTIONAL RAM-ONLY SCAN',
+          hi: '“घबराएं नहीं दीदी। मुफ़्त सरकारी वकील आपका हक़ है—अगर नोटिस है, तो ऊपर कैमरे के सामने सीधा दिखाएं।”',
+          en: '“Do not worry, Didi. A free government lawyer is your right—hold your notice before the top camera.”',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया · कुछ सेव नहीं</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">Aadhaar masked in RAM</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Frames wiped immediately</div>',
+          ptt: 'ready',
+          notice: true,
+          slip: false,
+          prog: '66.66%',
+          audio: './kiosk-web/assets/audio/v_550cca54fb.mp3'
+        },
+        {
+          kicker: 'BEAT 03 / 03 · 80MM PARCHI PRINTS',
+          title: 'Walk into the legal-aid clinic prepared with your slip.',
+          speaker: 'KIOSK FEMALE VOICE · SLIP PRINTED BELOW',
+          hi: '“आपकी सहायता पर्ची निकल आई है। इसे लेकर सामने जनमन न्याय केंद्र के अंदर जाइए—आज ही मुफ़्त अर्ज़ी लिखी जाएगी।”',
+          en: '“Your help slip has printed below. Take it inside Janman Justice Centre—your application will be written for free.”',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">✓ पर्ची तैयार है</div><div style="text-align:center;padding:12px 0;"><div style="width:34px;height:34px;border-radius:50%;background:#10B981;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:6px;">✓</div><div style="font-size:13px;font-weight:700;">पर्ची नीचे से लें</div></div><div style="background:#2c6e49;color:#fff;border-radius:5px;padding:5px;font-size:9.5px;text-align:center;font-weight:600;">15100 · ₹0 मुफ़्त मदद</div>',
+          ptt: 'ready',
+          notice: false,
+          slip: true,
+          prog: '100%',
+          audio: './kiosk-web/assets/audio/v_bfa9c55c82.mp3'
+        }
+      ];
+
+      let curBeat = 0;
+      let timer = null;
+      let voicePlaying = false;
+      const audio = document.getElementById('how-anim-audio');
+      const voiceBtn = document.getElementById('how-voice-play');
+      const voiceLbl = document.getElementById('how-voice-label');
+      if (!audio || !voiceBtn) return;
+
+      function renderBeat(idx) {
+        curBeat = idx;
+        const b = BEATS[idx];
+        document.querySelectorAll('.how-beat-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        document.getElementById('how-beat-kicker').textContent = b.kicker;
+        document.getElementById('how-beat-title').textContent = b.title;
+        document.getElementById('how-dialogue-speaker').textContent = b.speaker;
+        document.getElementById('how-dialogue-hi').textContent = b.hi;
+        document.getElementById('how-dialogue-en').textContent = b.en;
+        document.getElementById('how-kiosk-screen').innerHTML = b.screen;
+        document.getElementById('how-progress-fill').style.width = b.prog;
+
+        const ptt = document.getElementById('how-kiosk-ptt');
+        ptt.classList.remove('glow', 'ready');
+        ptt.classList.add(b.ptt);
+
+        document.getElementById('how-notice-card').classList.toggle('show', b.notice);
+        document.getElementById('how-printed-slip').classList.toggle('out', b.slip);
+
+        const box = document.getElementById('how-dialogue-box');
+        box.style.animation = 'none';
+        void box.offsetWidth;
+        box.style.animation = 'howFadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+      }
+
+      function startAutoLoop() {
+        clearInterval(timer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(() => {
+          if (!voicePlaying) renderBeat((curBeat + 1) % BEATS.length);
+        }, 5500);
+      }
+
+      document.querySelectorAll('.how-beat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.beat);
+          voicePlaying = false;
+          audio.pause();
+          voiceLbl.textContent = 'Play with Hindi Voice';
+          renderBeat(idx);
+          startAutoLoop();
+        });
+      });
+
+      function playCurrentBeatAudio() {
+        audio.setAttribute('src', BEATS[curBeat].audio);
+        const p = audio.play();
+        if (p && p.then) {
+          p.then(() => {
+            voicePlaying = true;
+            voiceLbl.textContent = 'Pause Hindi Voice';
+          }).catch(() => {
+            voicePlaying = false;
+            voiceLbl.textContent = 'Play with Hindi Voice';
+          });
+        }
+      }
+
+      voiceBtn.addEventListener('click', () => {
+        if (!voicePlaying) {
+          clearInterval(timer);
+          playCurrentBeatAudio();
+        } else {
+          voicePlaying = false;
+          audio.pause();
+          voiceLbl.textContent = 'Play with Hindi Voice';
+          startAutoLoop();
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        if (!voicePlaying) return;
+        if (curBeat < BEATS.length - 1) {
+          renderBeat(curBeat + 1);
+          playCurrentBeatAudio();
+        } else {
+          voicePlaying = false;
+          voiceLbl.textContent = 'Replay with Hindi Voice';
+          startAutoLoop();
+        }
+      });
+
+      renderBeat(0);
+      startAutoLoop();
+    })();
+
   </script>
 </body>
 </html>
