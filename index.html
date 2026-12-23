@@ -2493,14 +2493,11 @@
     }
 
     /* ============================================================
-       HOW IT WORKS — UNIFIED 12-COL STAGE, WARM-STONE HARDWARE FRAME & SLIM AUDIO BAR
+       HOW IT WORKS — NOVEL VERTICAL STEP RAIL & CLICKABLE KIOSK STAGE
        ============================================================ */
     #how-it-works .how-workbench {
       max-width: 100% !important;
       padding: 0 !important;
-    }
-    #how-it-works .how-underline-tabs {
-      margin-bottom: 36px !important;
     }
     #how-it-works .how-anim-stage {
       display: grid !important;
@@ -2510,34 +2507,100 @@
       padding: 0 !important;
       overflow: visible !important;
     }
-    #how-it-works .how-script-col {
+    #how-it-works .how-step-rail {
       grid-column: span 5;
       display: flex;
       flex-direction: column;
-      gap: 14px !important;
     }
-    #how-it-works .how-beat-title {
-      font-size: clamp(26px, 2.8vw, 34px) !important;
-      line-height: 1.15 !important;
-      letter-spacing: -0.025em !important;
-      margin: 0 !important;
+    .how-step-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(20, 17, 15, 0.12);
+      border-left: 2px solid transparent;
+      padding: 24px 0 24px 20px;
+      cursor: pointer;
+      opacity: 0.48;
+      transition: opacity 0.28s ease, border-left-color 0.28s ease, transform 0.25s ease;
     }
-    #how-it-works #how-beat-sub {
-      font-size: 16px !important;
-      line-height: 1.62 !important;
-      color: var(--muted) !important;
-      max-width: 42ch !important;
-      margin: 0 !important;
+    .how-step-item:last-of-type {
+      border-bottom: 1px solid rgba(20, 17, 15, 0.12);
+    }
+    .how-step-item:hover {
+      opacity: 0.82;
+    }
+    .how-step-item.active {
+      opacity: 1;
+      border-left-color: var(--vermilion);
+    }
+    .how-step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .how-step-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .how-step-item.active .how-step-num {
+      color: var(--vermilion);
+    }
+    .how-step-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .how-step-desc {
+      font-size: 15px;
+      line-height: 1.58;
+      color: var(--muted);
+      padding-left: 30px;
+      margin: 0;
+    }
+    .how-rail-hint {
+      margin-top: 18px;
+      padding-left: 20px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
     }
     #how-it-works .how-kiosk-wrap {
       grid-column: span 7;
+      position: relative;
       background: #EAE2D3;
       border: 1px solid rgba(20, 17, 15, 0.10);
       border-radius: 14px;
-      padding: 36px 28px 138px;
+      padding: 52px 28px 142px;
       min-height: auto;
       overflow: visible;
       justify-content: flex-start;
+    }
+    .how-stage-status {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(20, 17, 15, 0.56);
+    }
+    #how-it-works .how-kiosk-ptt {
+      cursor: pointer;
+      padding: 0;
+    }
+    #how-it-works .how-kiosk-ptt:hover {
+      transform: scale(1.06);
     }
     #how-it-works .how-kiosk-shell {
       width: 312px;
@@ -2632,12 +2695,12 @@
         grid-template-columns: 1fr !important;
         gap: 32px !important;
       }
-      #how-it-works .how-script-col,
+      #how-it-works .how-step-rail,
       #how-it-works .how-kiosk-wrap {
         grid-column: span 1;
       }
       #how-it-works .how-kiosk-wrap {
-        padding: 28px 16px 128px;
+        padding: 48px 16px 132px;
       }
       #how-it-works .how-kiosk-shell {
         width: 284px;
@@ -2682,7 +2745,7 @@
 
       <header class="hero-top-crown">
         <h1 class="hero-h1">अपना हक़, अपनी <em>ज़ुबान</em> में</h1>
-        <p style="font-size:15.5px;color:#6B6354;margin-top:8px;letter-spacing:-0.01em;">Free legal information for everyone</p>
+        <p style="font-size:15.5px;color:#6B6354;margin-top:8px;letter-spacing:-0.01em;">Voice-first legal assistance. No internet required.</p>
       </header>
 
       <div class="hero-triad">
@@ -2692,7 +2755,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           </div>
           <h2><span style="color:#6B6354;font-weight:400;">01 /</span> Offline &amp; Local</h2>
-          <p>Runs completely off-grid in local languages.</p>
+          <p>Spoken guidance in Hindi, Maithili, Bhojpuri, and Surjapuri.</p>
         </div>
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
@@ -2825,8 +2888,8 @@
           <div class="hero-wing-icons" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Zero Data Kept</h2>
-          <p>Volatile RAM only. No voice or data is saved.</p>
+          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Volatile Memory</h2>
+          <p>Processed on-device and cleared after each session.</p>
         </div>
       </div>
 
@@ -2848,8 +2911,8 @@
       <div class="sec-wrap">
         <header class="ed-head" data-reveal>
           <span class="ed-eyebrow">01 · Public Understanding</span>
-          <h2 class="ed-h2">Legal agency without a smartphone</h2>
-          <p class="ed-sub">People with internet access and digital literacy can look up rules before facing an institution. Without them, citizens are left guessing—both in everyday claims and moments of distress. Jan Sahayak puts that same institutional readiness in anyone's hands, offline, even in remote areas.</p>
+          <h2 class="ed-h2">Access to justice shouldn't depend on internet access.</h2>
+          <p class="ed-sub">Legal information can be difficult to access even when the law is clear. Without reliable connectivity, accessible information, or familiarity with government processes, people often struggle to understand which entitlements apply and what steps to take. Jan Sahayak brings essential legal information closer to communities through spoken guidance in familiar languages.</p>
         </header>
 
         <div class="mat-grid-2" data-reveal>
@@ -2872,9 +2935,9 @@
                 <line x1="16" y1="94" x2="208" y2="94" stroke="#14110F" stroke-width="1.1" stroke-opacity="0.35"/>
               </svg>
             </div>
-            <span class="mat-kicker">Without access</span>
-            <h3>Locked out of institutional information</h3>
-            <p>Without connectivity or digital literacy, citizens rely on middlemen or lose daily wages across repeat visits—unsure which rule applies.</p>
+            <span class="mat-kicker">When information is out of reach</span>
+            <h3>Navigating public offices without clear guidance</h3>
+            <p>Without reliable connectivity or accessible information, people often lose daily wages across repeat visits—unsure which entitlement applies or what documents to bring.</p>
           </article>
           <article class="mat-card accent-top">
             <div class="ed-lineart-wrap" aria-hidden="true">
@@ -2887,7 +2950,7 @@
                 <!-- Sound waves from voice interaction -->
                 <path d="M77 42 Q84 48 77 54" stroke="#D9391B" stroke-width="1.4" stroke-linecap="round"/>
                 <path d="M84 37 Q93 48 84 59" stroke="#D9391B" stroke-width="1.4" stroke-linecap="round"/>
-                <!-- Citizen standing upright with printed slip & agency -->
+                <!-- Citizen standing upright with printed slip -->
                 <circle cx="136" cy="34" r="10" stroke="#14110F" stroke-width="1.5"/>
                 <path d="M116 94 C116 64, 156 64, 156 94" stroke="#14110F" stroke-width="1.5" stroke-linecap="round"/>
                 <!-- Printed checklist slip held in hand -->
@@ -2898,9 +2961,9 @@
                 <line x1="16" y1="94" x2="208" y2="94" stroke="#14110F" stroke-width="1.1" stroke-opacity="0.35"/>
               </svg>
             </div>
-            <span class="mat-kicker accent">With Jan Sahayak</span>
-            <h3>Legal agency before you step up to the counter</h3>
-            <p>Speak in your own language and walk away with legal awareness—knowing your rights, required papers, and where to file.</p>
+            <span class="mat-kicker accent">When guidance is accessible</span>
+            <h3>Understand your next step before the counter</h3>
+            <p>Visitors speak in their own language and leave with clear legal information—knowing relevant provisions, required documents, and where to seek help.</p>
           </article>
         </div>
 
@@ -2912,8 +2975,8 @@
               <circle cx="24" cy="8" r="2.5" stroke="#D9391B" stroke-width="1.4"/>
               <line x1="21.5" y1="10.5" x2="26.5" y2="5.5" stroke="#D9391B" stroke-width="1.4"/>
             </svg>
-            <h4>Works in remote areas</h4>
-            <p>Runs offline on local compute—built for flood-prone panchayats and blocks with zero signal.</p>
+            <h4>Works without connectivity</h4>
+            <p>Runs locally on on-device hardware, supporting communities in low-connectivity settlements and block offices.</p>
           </div>
           <div class="agency-pillar">
             <svg class="agency-pillar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -2922,8 +2985,8 @@
               <line x1="11" y1="16" x2="21" y2="16" stroke="#14110F" stroke-width="1.3"/>
               <line x1="11" y1="21" x2="17" y2="21" stroke="#14110F" stroke-width="1.3"/>
             </svg>
-            <h4>Everyday claims &amp; urgent distress</h4>
-            <p>Covers daily claims—wages, pensions, ration, maternity—alongside immediate crisis escalation.</p>
+            <h4>Everyday rights and urgent assistance</h4>
+            <p>Covers routine entitlements—wages, pensions, ration, housing, maternity—alongside clear routing when urgent help is needed.</p>
           </div>
           <div class="agency-pillar">
             <svg class="agency-pillar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -2931,8 +2994,8 @@
               <path d="M5 26 C5 20, 21 20, 21 26" stroke="#14110F" stroke-width="1.5" stroke-linecap="round"/>
               <path d="M22 13 L25 16 L29 10" stroke="#D9391B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h4>Supplicant to claimant</h4>
-            <p>Citizens leave knowing what the law entitles them to, turning hesitation into informed action.</p>
+            <h4>From uncertainty to informed action</h4>
+            <p>Helps people prepare with verified legal information before approaching an office counter or legal aid fellow.</p>
           </div>
         </div>
       </div>
@@ -2944,23 +3007,41 @@
         <header class="ed-head" data-reveal>
           <span class="ed-eyebrow">02 · User Experience</span>
           <h2 class="ed-h2">How it works</h2>
-          <p class="ed-sub">One button, spoken guidance, optional paper check, and an 80mm printed slip.</p>
+          <p class="ed-sub">No forms to fill. No screens to navigate. Just speak, listen, and take the information with you.</p>
         </header>
 
         <div class="how-workbench" id="how-anim-card" data-reveal>
-          <div class="how-underline-tabs" role="tablist" aria-label="Walkthrough steps">
-            <button type="button" class="how-beat-btn active" data-beat="0">01 Speak</button>
-            <button type="button" class="how-beat-btn" data-beat="1">02 Scan</button>
-            <button type="button" class="how-beat-btn" data-beat="2">03 Slip</button>
-          </div>
-
           <div class="how-anim-stage">
-            <div class="how-script-col" id="how-script-col">
-              <h3 class="how-beat-title" id="how-beat-title">Press once and speak.</h3>
-              <p id="how-beat-sub">Hold the terracotta button and describe your problem naturally in Hindi, Maithili, Bhojpuri, or Surjapuri—no reading or typing required.</p>
+            <div class="how-step-rail" role="tablist" aria-label="Walkthrough steps">
+              <button type="button" class="how-step-item active" data-beat="0">
+                <div class="how-step-head">
+                  <span class="how-step-num">01</span>
+                  <span class="how-step-title">Speak naturally</span>
+                </div>
+                <p class="how-step-desc">Press and hold the microphone button. Describe your concern in Hindi, Maithili, Bhojpuri, or Surjapuri, just as you would explain it to another person.</p>
+              </button>
+
+              <button type="button" class="how-step-item" data-beat="1">
+                <div class="how-step-head">
+                  <span class="how-step-num">02</span>
+                  <span class="how-step-title">Get spoken guidance</span>
+                </div>
+                <p class="how-step-desc">Jan Sahayak processes your query locally and explains relevant rights, entitlements, and next steps. You can also present a document for assistance understanding its contents.</p>
+              </button>
+
+              <button type="button" class="how-step-item" data-beat="2">
+                <div class="how-step-head">
+                  <span class="how-step-num">03</span>
+                  <span class="how-step-title">Take your checklist</span>
+                </div>
+                <p class="how-step-desc">Receive an 80mm printed summary with relevant entitlements, required documents, and appropriate assistance channels to take to the concerned office or legal aid fellow.</p>
+              </button>
+
+              <div class="how-rail-hint">Click any step or press the red mic button on the kiosk →</div>
             </div>
 
-            <div class="how-kiosk-wrap" data-parallax="0.03" aria-label="Animated Jan Sahayak v2 kiosk">
+            <div class="how-kiosk-wrap" data-parallax="0.03" aria-label="Interactive Jan Sahayak v2 kiosk">
+              <span class="how-stage-status" id="how-stage-status">OFFLINE EDGE · 1.2S RESPONSE</span>
               <div class="how-kiosk-shell">
                 <div class="how-kiosk-cam" aria-hidden="true"></div>
                 <div class="how-kiosk-screen" id="how-kiosk-screen"></div>
@@ -2986,9 +3067,9 @@
                       </div>
                     </div>
                   </div>
-                  <div class="how-kiosk-ptt glow" id="how-kiosk-ptt" aria-hidden="true">
+                  <button type="button" class="how-kiosk-ptt glow" id="how-kiosk-ptt" title="Press to step through kiosk flow" aria-label="Press kiosk microphone button to advance walkthrough">
                     <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0014 0"/></svg>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -3003,25 +3084,26 @@
         <header class="ed-head" data-reveal>
           <span class="ed-eyebrow">03 · Trust</span>
           <h2 class="ed-h2">Privacy by design &amp; responsible AI</h2>
+          <p class="ed-sub">Access to legal information requires more than an answer. It requires knowing where that answer comes from, what happens to personal information, and when human assistance is necessary.</p>
         </header>
 
         <div class="mat-grid-3" data-reveal>
           <article class="mat-card">
-            <span class="mat-kicker">Data Lifecycle</span>
-            <h3>Volatile RAM only</h3>
-            <p>Voice and scans stay on-device, Aadhaar digits mask in memory, and all inputs wipe at session end.</p>
+            <span class="mat-kicker">Data Handling</span>
+            <h3>Processed locally. Cleared after each session.</h3>
+            <p>Voice inputs and document images are processed on the device using volatile memory, masked during lookup, and cleared at the end of the interaction.</p>
           </article>
 
           <article class="mat-card accent-top">
-            <span class="mat-kicker accent">Responsible AI</span>
-            <h3>Deterministic &amp; honest</h3>
-            <p>Answers come strictly from audited rules—never guessed payouts. Unmapped cases route to Legal Aid Fellows.</p>
+            <span class="mat-kicker accent">Verified Information</span>
+            <h3>Grounded in reviewed legal rules.</h3>
+            <p>Responses come from an audited knowledge base of legal provisions and entitlements. Unmapped queries direct users toward human assistance instead of inventing an answer.</p>
           </article>
 
           <article class="mat-card">
             <span class="mat-kicker">Emergency &amp; Scope</span>
-            <h3>Urgent help first</h3>
-            <p>Active danger escalates straight to helplines. Printed slips offer preliminary info, not legal counsel.</p>
+            <h3>Guidance when possible. Human assistance when necessary.</h3>
+            <p>Jan Sahayak provides preliminary legal information, not legal representation. Situations involving immediate danger are directed to emergency services.</p>
             <div style="margin-top:8px;padding-top:10px;border-top:1px solid rgba(20,17,15,0.08);font-size:13px;color:var(--ink);">
               <strong>112</strong> Emergency · <strong>181</strong> Women · <strong>15100</strong> Legal Aid
             </div>
@@ -3036,19 +3118,19 @@
         <header class="ed-head" data-reveal>
           <span class="ed-eyebrow">04 · Community</span>
           <h2 class="ed-h2">Built alongside Janman People's Foundation in Purnia, Bihar</h2>
-          <p class="ed-sub">Grounded in existing grassroots paralegal work across 12 Seemanchal settlements.</p>
+          <p class="ed-sub">Jan Sahayak builds on grassroots legal assistance and community engagement in the Seemanchal region of Bihar, shaped by the issues people encounter when claiming entitlements and seeking legal support.</p>
         </header>
 
         <div class="mat-grid-4" data-reveal>
           <div class="mat-card">
             <div class="mat-kpi-num">149</div>
-            <h3>Entitlements mapped</h3>
-            <p>Central &amp; Bihar entitlements mapped across 1,213 statutory rules.</p>
+            <h3>Entitlements documented</h3>
+            <p>Documented across central and Bihar government provisions.</p>
           </div>
           <div class="mat-card">
             <div class="mat-kpi-num">67</div>
-            <h3>Reviewed by lawyers</h3>
-            <p>Entitlement entries reviewed twice by independent legal fellows.</p>
+            <h3>Reviewed by legal fellows</h3>
+            <p>Entitlement entries reviewed by independent legal fellows.</p>
           </div>
           <div class="mat-card">
             <div class="mat-kpi-num">549</div>
@@ -3058,7 +3140,7 @@
           <div class="mat-card accent-top">
             <div class="mat-kpi-num accent">227</div>
             <h3>Legal cases filed</h3>
-            <p>Community legal cases filed and tracked (2024–2026).</p>
+            <p>Community legal cases filed and tracked between 2024 and 2026.</p>
           </div>
         </div>
 
@@ -3068,30 +3150,30 @@
 
         <div class="community-photo-grid" data-reveal>
           <figure class="community-photo-card">
-            <div class="community-photo-frame">
-              <img src="kiosk-web/assets/helper_awas_flood.jpg" alt="Community paralegal reviewing housing and flood-relief documents with residents in Purnia" loading="lazy">
+            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
+              <img src="assets/illus_remote_settlements.jpg" alt="Editorial illustration of a community legal worker and two rural Bihar residents reviewing a document outside a village home" style="object-position: center center;" loading="lazy">
             </div>
             <figcaption>
-              <div class="community-photo-kicker">Remote Settlements · Purnia</div>
-              <p class="community-photo-caption">Built for offline panchayats and flood-affected villages where mobile networks cannot be relied on.</p>
+              <div class="community-photo-kicker">Working in remote settlements</div>
+              <p class="community-photo-caption">Supporting communities where reliable connectivity cannot be assumed.</p>
             </figcaption>
           </figure>
           <figure class="community-photo-card">
-            <div class="community-photo-frame">
-              <img src="kiosk-web/assets/journey_3.jpg" alt="Citizen holding a printed checklist beside a community paralegal at an RTPS block counter" loading="lazy">
+            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
+              <img src="assets/illus_preparing_services.jpg" alt="Editorial illustration of a woman holding a printed checklist slip at a public service counter window" style="object-position: center center;" loading="lazy">
             </div>
             <figcaption>
-              <div class="community-photo-kicker">At the RTPS Counter</div>
-              <p class="community-photo-caption">Stepping up to the block counter with clear legal awareness—knowing what to ask for and which papers apply.</p>
+              <div class="community-photo-kicker">Preparing for public services</div>
+              <p class="community-photo-caption">Helping residents understand documents and procedures before approaching government offices.</p>
             </figcaption>
           </figure>
           <figure class="community-photo-card">
-            <div class="community-photo-frame">
-              <img src="kiosk-web/assets/helper_anganwadi.jpg" alt="Community health worker explaining maternal entitlements with a resident" loading="lazy">
+            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
+              <img src="assets/illus_everyday_entitlements.jpg" alt="Editorial illustration of two women reviewing an open booklet about everyday entitlements at a wooden table" style="object-position: center center;" loading="lazy">
             </div>
             <figcaption>
-              <div class="community-photo-kicker">Everyday Entitlements</div>
-              <p class="community-photo-caption">Supporting routine claims—maternity, pension, ration, and wages—before a problem turns into a crisis.</p>
+              <div class="community-photo-kicker">Everyday entitlements</div>
+              <p class="community-photo-caption">Making information about pensions, ration, wages, and maternity benefits easier to access.</p>
             </figcaption>
           </figure>
         </div>
@@ -3104,6 +3186,7 @@
         <header class="ed-head" data-reveal>
           <span class="ed-eyebrow">05 · Participation</span>
           <h2 class="ed-h2">Explore, inspect, and contribute</h2>
+          <p class="ed-sub">Jan Sahayak is designed as open infrastructure. Explore the experience, inspect the hardware and software, or contribute to making the system more useful, accessible, and maintainable.</p>
         </header>
 
       <div class="cards-3col">
@@ -3113,8 +3196,8 @@
               <span class="art-badge">Browser Simulation</span>
               <span>4 Languages</span>
             </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Kiosk Voice Simulator</h3>
-            <p style="margin-top: 10px;">Try spoken guidance, paper checks, and the 80mm checklist online.</p>
+            <h3 style="font-size: 19px; margin-top: 14px;">Browser simulator</h3>
+            <p style="margin-top: 10px;">Experience how voice-based legal guidance works, explore supported languages, and see how an interaction becomes a printed checklist.</p>
           </div>
           <span style="font-size:13.5px;font-weight:600;color:#D9391B;margin-top:14px;">Open Simulator →</span>
         </a>
@@ -3125,8 +3208,8 @@
               <span class="art-badge">Open Hardware</span>
               <span>CERN-OHL-P-2.0</span>
             </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">3D Enclosure &amp; CAD</h3>
-            <p style="margin-top: 10px;">Rotate the stepped chassis, inspect internals, and view OpenSCAD files.</p>
+            <h3 style="font-size: 19px; margin-top: 14px;">Hardware and CAD</h3>
+            <p style="margin-top: 10px;">Explore the physical architecture, inspect components, and access the enclosure design files.</p>
           </div>
           <span style="font-size:13.5px;font-weight:600;color:#14110F;margin-top:14px;">Open 3D Studio →</span>
         </a>
@@ -3137,8 +3220,8 @@
               <span class="art-badge">Repository</span>
               <span>MIT · CC-BY-4.0</span>
             </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Docs &amp; Collaboration</h3>
-            <p style="margin-top: 10px;">Read architecture notes, inspect open rules, or join field pilots.</p>
+            <h3 style="font-size: 19px; margin-top: 14px;">Repository</h3>
+            <p style="margin-top: 10px;">Review the software, legal knowledge architecture, and technical documentation, or contribute to future field deployments.</p>
           </div>
           <span style="font-size:13.5px;font-weight:600;color:#14110F;margin-top:14px;">View GitHub ↗</span>
         </a>
@@ -3161,24 +3244,36 @@
 
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>How is the browser demo different from the physical Jetson unit?</summary>
-              <p>The web simulator runs in your browser for evaluation; the physical Jetson Orin Nano 8GB unit executes speech recognition, rule matching, and 80mm thermal printing completely off-grid with zero outbound network traffic.</p>
+              <summary>What happens when the kiosk has no internet connection?</summary>
+              <p>Speech recognition, document reading, and entitlement lookup run locally on the kiosk hardware, so it works without cellular signal or broadband. The online demo on this website is a browser simulation; field deployments run on the physical unit.</p>
             </details>
             <details class="faq-item">
-              <summary>Why an offline unit instead of a cloud-connected tablet, and how is it maintained?</summary>
-              <p>Sensitive legal disclosures and ID scans should never depend on cloud servers or mobile signal. Running locally ensures nothing ever leaves the device, delivers consistent 1–2s responses in remote settlements, and uses deterministic lawyer-reviewed rules instead of cloud AI guesses. Field maintenance stays simple: the modular legal knowledge engine updates offline when laws change, and the printer only needs a standard 80mm thermal paper roll swap.</p>
+              <summary>How does Jan Sahayak understand different languages and dialects?</summary>
+              <p>It uses local speech recognition tuned for Hindi, Maithili, Bhojpuri, and Surjapuri, allowing people to speak naturally without typing or navigating menus. When speech confidence is low, it asks the visitor to repeat or offers simple choices rather than guessing.</p>
             </details>
             <details class="faq-item">
-              <summary>How can a rural clinic or local technician repair the hardware?</summary>
-              <p>The two-part OpenSCAD shell opens without proprietary tools, and all core parts—the 7&quot; Waveshare HDMI display, IMX179 USB camera, 80mm thermal printer, and GP167 switch—are off-the-shelf modular components.</p>
+              <summary>Does the kiosk store voice recordings or personal information?</summary>
+              <p>Voice inputs and optional document scans are processed in volatile memory during the session, with sensitive numbers masked during lookup. Session data is cleared once the interaction ends.</p>
             </details>
             <details class="faq-item">
-              <summary>What happens when background noise or dialect makes speech unclear?</summary>
-              <p>When speech confidence is low, the terminal asks the citizen to repeat or offers simple visual choices rather than guessing, and routes complex disputes directly to human Legal Aid Fellows.</p>
+              <summary>How reliable are its legal answers?</summary>
+              <p>Responses are matched against a reviewed knowledge base of 149 central and Bihar provisions rather than open-ended AI generation. When a question falls outside mapped rules, the kiosk directs the visitor to a human legal aid fellow.</p>
             </details>
             <details class="faq-item">
-              <summary>How are the software, enclosure CAD, and legal rules licensed?</summary>
-              <p>Prototype software is MIT-licensed, the 3D-printable enclosure CAD is CERN-OHL-P-2.0, and the statutory eligibility rules and dialect benchmarks are CC-BY-4.0 for open inspection and community adaptation.</p>
+              <summary>Why use a dedicated kiosk instead of a smartphone or tablet?</summary>
+              <p>Many people do not own a smartphone or prefer not to speak about sensitive disputes over cloud apps. A shared community kiosk with one physical button, local processing, and a printed 80mm checklist removes device, literacy, and connectivity barriers.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens when someone needs a lawyer?</summary>
+              <p>Jan Sahayak provides preliminary legal information, not representation. It prints the relevant documents and helpline numbers (including 15100 for free legal aid) so visitors can meet a legal aid fellow or visit an office counter prepared.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can local technicians maintain and repair the hardware?</summary>
+              <p>Yes. The OpenSCAD enclosure opens with standard screws, and the core parts—7-inch display, USB camera, 80mm thermal printer, and push button—are off-the-shelf components that can be swapped locally, alongside offline rule-pack updates.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can other communities adapt or deploy Jan Sahayak?</summary>
+              <p>Yes. Software is MIT-licensed, enclosure CAD files use CERN-OHL-P-2.0, and the legal rules and evaluation datasets are published under CC-BY-4.0 so other legal-aid groups can inspect and adapt them.</p>
             </details>
           </div>
         </div>
@@ -3194,8 +3289,8 @@
 
         <div class="sticky-top-bar">
           <div class="sticky-heading">
-            <h2 id="st-title">01 · Offline Dialect Voice Stack</h2>
-            <p id="st-sub">Built for flood-prone block offices with zero outbound internet dependency.</p>
+            <h2 id="st-title">Legal information, spoken in familiar languages.</h2>
+            <p id="st-sub">Jan Sahayak uses locally running speech recognition to understand everyday spoken queries, including regional language variations.</p>
           </div>
           <div class="stage-switcher" role="tablist" aria-label="Architecture Layers">
             <button class="st-pill active" onclick="setStickyStage(0, true)">01 Voice AI</button>
@@ -3963,17 +4058,17 @@
     // Sticky 3-Stage Scroll Showcase Logic
     const STAGES = [
       {
-        title: '01 · Local Voice in Four Languages',
-        sub: 'Built with rural communities so nobody needs internet access or cloud accounts.',
+        title: 'Legal information, spoken in familiar languages.',
+        sub: 'Jan Sahayak uses locally running speech recognition to understand everyday spoken queries, including regional language variations.',
         bullets: [
-          'Open Hindi speech recognition (IndicConformer, MIT) tuned for noisy clinic rooms',
+          'IndicConformer-based speech recognition (MIT) tuned for noisy clinic rooms',
           'Supports Hindi, Maithili, Bhojpuri, and Surjapuri in everyday speech',
-          'Completes an intake screening turn in 1–2 seconds—down from over 10 minutes'
+          'Offline inference on local hardware with a measured 10.9% Hindi ASR WER (prototype)'
         ],
         specs: [
-          { k: 'Hindi ASR WER', v: '10.9%', wide: false },
-          { k: 'Intake Turn', v: '1–2s', wide: false },
-          { k: 'Internet Data Sent', v: '0 Bytes', wide: true }
+          { k: 'Measured Hindi WER', v: '10.9%', wide: false },
+          { k: 'Languages', v: '4 Local', wide: false },
+          { k: 'Network Mode', v: 'Offline Edge', wide: true }
         ],
         xray: false, cam: false, slip: false, rot: 'rotateX(-6deg) rotateY(-22deg)',
         screen: `
@@ -3986,17 +4081,17 @@
           <div class="lcd-foot">बोलने के लिए नीचे बटन दबाएं</div>`
       },
       {
-        title: '02 · Optional Scan & Verified Rules',
-        sub: 'Privacy by design with zero AI-invented rupee figures.',
+        title: 'Understand documents without retaining them.',
+        sub: 'Documents can be presented for on-device text extraction and explanation, with session data cleared according to the device lifecycle.',
         bullets: [
-          'Scans cards or paper notices only when the visitor chooses',
-          'Masks Aadhaar digits in temporary memory and deletes images immediately',
-          'Matches speech to written statutory rules with 57 automated safety tests passing'
+          'Local document processing on-device when a visitor chooses to scan',
+          'Sensitive information masking for Aadhaar digits during lookup',
+          'Session-based data handling with 57 automated safety tests passing'
         ],
         specs: [
           { k: 'Safety Tests', v: '57 / 57', wide: false },
-          { k: 'Saved Logs', v: '0', wide: false },
-          { k: 'AI-Guessed Payouts', v: '0%', wide: true }
+          { k: 'Processing', v: 'Volatile RAM', wide: false },
+          { k: 'Rule Matching', v: 'Reviewed Rules', wide: true }
         ],
         xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
         screen: `
@@ -4009,17 +4104,17 @@
           <div class="lcd-foot">पर्ची प्रिंट तैयार हो रही है</div>`
       },
       {
-        title: '03 · Locally Repairable Hardware',
-        sub: 'Standard thermal paper, offline 25W edge power, and quick field service.',
+        title: 'Infrastructure that can be inspected and repaired.',
+        sub: 'The physical kiosk is built around accessible, replaceable components rather than a sealed proprietary system.',
         bullets: [
-          'Runs completely offline on a 25W edge unit—no cloud fees or cell signal needed',
-          'Prints clear checklists on standard 80mm thermal paper rolls available in any town',
-          'Opens with two bottom screws in 10 seconds so local technicians can swap paper or buttons'
+          'Jetson Orin Nano 8GB compute module running locally on 25W power',
+          'Integrated 7-inch touchscreen and standard 80mm thermal printer',
+          'Open OpenSCAD enclosure CAD and hardware documentation (CERN-OHL-P-2.0)'
         ],
         specs: [
-          { k: 'Power Use', v: '25 W', wide: false },
+          { k: 'Compute', v: 'Jetson 8GB', wide: false },
           { k: 'Thermal Paper', v: '80 mm', wide: false },
-          { k: 'Field Service Access', v: '10 sec', wide: true }
+          { k: 'Enclosure Access', v: 'Open CAD', wide: true }
         ],
         xray: true, cam: false, slip: true, rot: 'rotateX(-10deg) rotateY(-32deg)',
         screen: `
@@ -4214,28 +4309,22 @@
     (function initHowWalkthroughAnim() {
       const BEATS = [
         {
-          title: 'Press once and speak.',
-          sub: 'Hold the terracotta button and describe your problem naturally in Hindi, Maithili, Bhojpuri, or Surjapuri—no reading or typing required.',
+          status: 'OFFLINE EDGE · 1.2S RESPONSE',
           screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● सुन रही हूँ…</div><div style="text-align:center;"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">अपनी बात कहें</div><div class="how-wave"><span></span><span></span><span></span><span></span><span></span></div></div><div style="font-size:9px;color:#6B6354;text-align:center;">Offline · ₹0</div>',
           ptt: 'glow',
-          slip: false,
-          prog: '33.33%'
+          slip: false
         },
         {
-          title: 'Show a notice if needed.',
-          sub: 'Have a wage slip, ration card, or court notice you cannot read? Hold it before the camera—the kiosk reads it aloud in your language and clears it from RAM.',
+          status: 'IMX179 CAMERA · RAM-ONLY',
           screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">RAM-only</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Processed in RAM · Nothing saved</div>',
           ptt: 'ready',
-          slip: false,
-          prog: '66.66%'
+          slip: false
         },
         {
-          title: 'Take your 80mm checklist.',
-          sub: 'Walk away with a printed checklist of matching entitlements, required documents, and free legal-aid helplines (15100) before stepping up to the counter.',
+          status: '80MM THERMAL · ₹0 FEE',
           screen: '<div style="font-size:9px;color:#059669;font-weight:700;">✓ पर्ची तैयार है</div><div style="text-align:center;padding:12px 0;"><div style="width:34px;height:34px;border-radius:50%;background:#10B981;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:6px;">✓</div><div style="font-size:13px;font-weight:700;">पर्ची नीचे से लें</div></div><div style="background:#2c6e49;color:#fff;border-radius:5px;padding:5px;font-size:9.5px;text-align:center;font-weight:600;">15100 · ₹0</div>',
           ptt: 'ready',
-          slip: true,
-          prog: '100%'
+          slip: true
         }
       ];
 
@@ -4247,21 +4336,15 @@
       function renderBeat(idx) {
         curBeat = idx;
         const b = BEATS[idx];
-        document.querySelectorAll('.how-beat-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
-        const kickerEl = document.getElementById('how-beat-kicker');
-        if (kickerEl && b.kicker) kickerEl.textContent = b.kicker;
-        document.getElementById('how-beat-title').textContent = b.title;
-        document.getElementById('how-beat-sub').textContent = b.sub;
+        document.querySelectorAll('.how-step-item').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        const statusEl = document.getElementById('how-stage-status');
+        if (statusEl) statusEl.textContent = b.status;
         document.getElementById('how-kiosk-screen').innerHTML = b.screen;
-        const progEl = document.getElementById('how-progress-fill');
-        if (progEl) progEl.style.width = b.prog;
 
         const ptt = document.getElementById('how-kiosk-ptt');
         ptt.classList.remove('glow', 'ready');
         ptt.classList.add(b.ptt);
 
-        const noticeEl = document.getElementById('how-notice-card');
-        if (noticeEl) noticeEl.classList.toggle('show', !!b.notice);
         document.getElementById('how-printed-slip').classList.toggle('out', b.slip);
       }
 
@@ -4273,12 +4356,20 @@
         }, 4200);
       }
 
-      document.querySelectorAll('.how-beat-btn').forEach((btn) => {
+      document.querySelectorAll('.how-step-item').forEach((btn) => {
         btn.addEventListener('click', () => {
           renderBeat(Number(btn.dataset.beat));
           startAutoLoop();
         });
       });
+
+      const pttBtn = document.getElementById('how-kiosk-ptt');
+      if (pttBtn) {
+        pttBtn.addEventListener('click', () => {
+          renderBeat((curBeat + 1) % BEATS.length);
+          startAutoLoop();
+        });
+      }
 
       renderBeat(0);
       startAutoLoop();
