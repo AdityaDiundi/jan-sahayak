@@ -3966,14 +3966,82 @@
       position: relative;
       z-index: 2;
     }
+    #why-jan-sahayak,
+    #how-it-works,
+    #safeguards,
+    #architecture,
+    #groundwork,
+    #faq {
+      scroll-margin-top: 64px;
+    }
+
     @media (max-width: 900px) {
       #architecture .sticky-viewport::after,
-      #architecture .sticky-center-device::before {
-        display: none;
+      #architecture .sticky-center-device::before,
+      #architecture .sticky-progress-rail,
+      #architecture .sticky-body::after {
+        display: none !important;
+      }
+      #architecture .sticky-viewport {
+        padding: 72px 20px 64px !important;
+        gap: 0 !important;
+      }
+      #architecture .sticky-top-bar {
+        padding-bottom: 24px !important;
+        gap: 20px !important;
+      }
+      #architecture .stage-switcher {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        padding: 3px !important;
+        border-radius: 999px !important;
+        gap: 2px !important;
+      }
+      #architecture .stage-switcher .st-pill {
+        flex: 1 1 0 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        font-size: 10.5px !important;
+        padding: 7px 6px !important;
+        letter-spacing: -0.015em !important;
       }
       #architecture .sticky-body {
-        padding-top: 32px !important;
-        padding-bottom: 32px !important;
+        padding-top: 28px !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+        gap: 24px !important;
+      }
+      #architecture .sticky-center-device {
+        height: 360px !important;
+      }
+      #architecture .scale-sticky {
+        transform: scale(0.70) !important;
+      }
+      #how-it-works .how-kiosk-wrap {
+        padding: 8px 0 88px !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .footer-slab .footer-rows {
+        grid-template-columns: 1fr !important;
+        gap: 0 !important;
+      }
+      .footer-slab .f-action-row {
+        border-top: 1px solid rgba(245, 245, 244, 0.16) !important;
+        border-bottom: none !important;
+      }
+      .footer-slab .f-action-row:last-child {
+        border-top: 1px solid rgba(245, 245, 244, 0.16) !important;
+        border-bottom: 1px solid rgba(245, 245, 244, 0.16) !important;
+      }
+      .footer-slab .footer-bottom {
+        font-size: 11.5px !important;
+        line-height: 1.75 !important;
+      }
+      .footer-slab .footer-bottom a {
+        white-space: nowrap;
       }
     }
 
@@ -4334,17 +4402,17 @@
 
           <!-- 1.2s · Minimal orbital ring -->
           <div class="insight-sq">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
               <span class="insight-kicker">Response</span>
-              <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+              <span class="insight-stat" style="font-size:32px;">1.2s</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true" style="margin-bottom:10px;display:block;">
                 <circle cx="22" cy="22" r="16" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
                 <path d="M22 6 A16 16 0 0 1 36.8 28.2" fill="none" stroke="#22262B" stroke-width="2.2"/>
                 <circle cx="36.8" cy="28.2" r="2.5" fill="#22262B"/>
               </svg>
-            </div>
-            <div>
-              <div class="insight-stat" style="font-size:32px;margin-bottom:8px;">1.2s</div>
-              <p class="insight-desc" style="margin-top:0;padding-top:10px;">Consistent local speed without cellular signal or cloud wait.</p>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">Consistent local speed without cellular signal or cloud wait.</p>
             </div>
           </div>
         </div>
