@@ -32,6 +32,8 @@
       --border-dark: rgba(245, 245, 244, 0.16);
       --radius-macro: 22px;
       --radius-card: 14px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,7 +48,7 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .font-hindi-display {
@@ -143,7 +145,7 @@
       color: var(--muted);
       padding: 5px 11px;
       border-radius: 999px;
-      transition: all 0.14s ease;
+      transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
     }
     .nav-link:hover { color: var(--ink); background: rgba(20, 17, 15, 0.06); }
     .nav-link.active { color: var(--ink); background: rgba(20, 17, 15, 0.08); font-weight: 600; }
@@ -166,7 +168,7 @@
       padding: 6px 14px;
       border-radius: 999px;
       line-height: 1.2;
-      transition: all 0.18s ease;
+      transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out), opacity 220ms var(--ease-out);
       white-space: nowrap;
     }
     .nav-cta:hover { background: var(--vermilion); color: #FFF6EC; border-color: var(--vermilion); }
@@ -396,13 +398,19 @@
       color: #14110F;
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(20, 17, 15, 0.24);
+      border: 1px solid rgba(34, 38, 43, 0.22);
       background: #FFFFFF;
-      transition: all 0.16s ease;
+      box-shadow: 0 1px 2px rgba(34, 38, 43, 0.05);
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
     .hero-cta-secondary:hover {
-      border-color: #14110F;
-      background: #FBF8F1;
+      border-color: #22262B;
+      background: #FAF8F4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -4px rgba(34, 38, 43, 0.14);
+    }
+    .hero-cta-secondary:active {
+      transform: scale(0.97);
     }
 
     .hero-cta-primary {
@@ -417,13 +425,22 @@
       border: 1px solid var(--vermilion);
       border-radius: 999px;
       padding: 11px 24px;
-      box-shadow: 0 12px 24px -8px rgba(217, 57, 27, 0.45);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, box-shadow 0.16s ease;
+      box-shadow:
+        0 2px 4px rgba(191, 75, 53, 0.22),
+        0 10px 24px -8px rgba(191, 75, 53, 0.42);
+      transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
     }
     .hero-cta-primary:hover {
-      background: #bf3116;
+      background: #A93E2A;
+      border-color: #A93E2A;
       transform: translateY(-1px);
-      box-shadow: 0 16px 28px -8px rgba(217, 57, 27, 0.55);
+      box-shadow:
+        0 3px 6px rgba(191, 75, 53, 0.24),
+        0 14px 28px -8px rgba(191, 75, 53, 0.5);
+    }
+    .hero-cta-primary:active {
+      transform: scale(0.97);
+      box-shadow: 0 1px 3px rgba(191, 75, 53, 0.28);
     }
 
     /* ============================================================
@@ -469,7 +486,7 @@
       box-shadow: 0 2px 5px rgba(20,20,20,0.22), inset 0 1px 1px rgba(255,255,255,0.15);
       display: flex; align-items: center; justify-content: center;
     }
-    .cam-pin-led { position: absolute; top: 3.5px; right: 3.5px; width: 3px; height: 3px; border-radius: 50%; background: #2f3136; transition: all 0.2s ease; }
+    .cam-pin-led { position: absolute; top: 3.5px; right: 3.5px; width: 3px; height: 3px; border-radius: 50%; background: #2f3136; transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
     .arducam-bezel.cam-active { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55), 0 0 10px rgba(16, 185, 129, 0.7); }
     .arducam-bezel.cam-active .cam-pin-led { background: #10b981; box-shadow: 0 0 6px #10b981; }
     .m12-lens {
@@ -691,9 +708,10 @@
       justify-content: center;
       cursor: pointer;
       font-size: 15px;
-      transition: all 0.14s ease;
+      transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 140ms var(--ease-out);
     }
     .circle-btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .circle-btn:active { transform: scale(0.95); }
 
     /* ============================================================
        SECTION 2: NUMBERED PHOTO SLIDER (01-04) + TWO-TONE OFFSET COPY
@@ -875,8 +893,9 @@
       border-radius: 999px;
       cursor: pointer;
       font-family: inherit;
-      transition: all 0.14s ease;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
     }
+    .st-pill:active { transform: scale(0.96); }
     .st-pill.active { background: #ffffff; color: #141414; }
 
     .sticky-body {
@@ -961,9 +980,10 @@
     .btn-ghost-pill {
       text-decoration: none; font-size: 13px; font-weight: 500; color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.34); padding: 10px 20px; border-radius: 999px;
-      transition: all 0.14s ease;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
     }
     .btn-ghost-pill:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn-ghost-pill:active { transform: scale(0.97); }
 
     @media (max-width: 1020px) {
       .sticky-track { height: auto; }
@@ -1080,7 +1100,7 @@
     }
     .v-tab:hover { color: var(--ink); }
     .v-tab.active { color: var(--ink); font-weight: 600; }
-    .v-tab .arr { opacity: 0; transform: translateX(-4px); transition: all 0.14s ease; color: var(--terracotta); }
+    .v-tab .arr { opacity: 0; transform: translateX(-4px); transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); color: var(--terracotta); }
     .v-tab.active .arr { opacity: 1; transform: translateX(0); }
 
     .tab-panel-card {
@@ -1458,8 +1478,9 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out);
     }
+    .how-beat-btn:active { transform: scale(0.96); }
     .how-beat-btn.active {
       background: var(--ink);
       color: #FFF6EC;
@@ -1703,7 +1724,7 @@
       z-index: 4;
       transform: translateY(-14px) scale(0.92);
       opacity: 0;
-      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 320ms var(--ease-out), opacity 260ms var(--ease-out);
     }
     .how-notice-card.show {
       transform: translateY(0) scale(1);
@@ -1968,8 +1989,8 @@
     /* Scroll Reveal & Parallax Microinteractions */
     [data-reveal] {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(12px);
+      transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
     }
     [data-reveal].in {
       opacity: 1;
@@ -2465,8 +2486,7 @@
       line-height: 1.06 !important;
     }
     .hero-wing.left,
-    .hero-wing.right,
-    .hero-cta-secondary {
+    .hero-wing.right {
       display: none !important;
     }
     .hero-slab {
@@ -2729,14 +2749,45 @@
     nav.site-nav.scrolled .nav-dot-sep {
       color: rgba(34, 38, 43, 0.25) !important;
     }
+    nav.site-nav .nav-cta {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+    }
+    nav.site-nav.show-cta .nav-cta,
+    nav.site-nav .nav-cta:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
     nav.site-nav.scrolled .nav-cta {
       border-color: rgba(34, 38, 43, 0.22) !important;
       background: transparent !important;
     }
-    nav.site-nav.scrolled .nav-cta:hover {
+    nav.site-nav .nav-cta:hover,
+    nav.site-nav .nav-cta:focus-visible,
+    nav.site-nav.scrolled .nav-cta:hover,
+    nav.site-nav.scrolled .nav-cta:focus-visible {
       background: #BF4B35 !important;
       border-color: #BF4B35 !important;
       color: #FFFFFF !important;
+    }
+    nav.site-nav.show-cta .nav-cta:active {
+      transform: scale(0.96);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cta-primary,
+      .hero-cta-secondary,
+      .nav-cta,
+      .how-step-item,
+      #how-it-works .how-kiosk-ptt,
+      .circle-btn,
+      .st-pill,
+      .btn-ghost-pill,
+      .how-beat-btn {
+        transition: none !important;
+        transform: none !important;
+      }
     }
 
     /* ============================================================
@@ -3366,7 +3417,10 @@
       padding: 24px 0 24px 20px;
       cursor: pointer;
       opacity: 0.48;
-      transition: opacity 0.28s ease, border-left-color 0.28s ease, transform 0.25s ease;
+      transition: opacity 200ms var(--ease-out), border-left-color 200ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .how-step-item:active {
+      transform: scale(0.99);
     }
     .how-step-item:last-of-type {
       border-bottom: 1px solid rgba(20, 17, 15, 0.12);
@@ -3437,9 +3491,13 @@
     #how-it-works .how-kiosk-ptt {
       cursor: pointer;
       padding: 0;
+      transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
     }
     #how-it-works .how-kiosk-ptt:hover {
-      transform: scale(1.06);
+      transform: scale(1.05);
+    }
+    #how-it-works .how-kiosk-ptt:active {
+      transform: scale(0.93);
     }
     #how-it-works .how-kiosk-shell {
       width: 352px;
@@ -3448,8 +3506,8 @@
       border-radius: 28px;
       padding: 18px 20px 24px;
       box-shadow:
-        0 32px 60px -24px rgba(34, 38, 43, 0.24),
-        0 2px 8px rgba(34, 38, 43, 0.06),
+        0 2px 6px rgba(34, 38, 43, 0.08),
+        0 26px 48px -20px rgba(34, 38, 43, 0.22),
         inset 0 2px 0 rgba(255, 255, 255, 0.85);
     }
     #how-it-works .how-kiosk-cam {
@@ -3550,6 +3608,375 @@
       }
     }
 
+    /* ============================================================
+       VIEWPORT PACING (FIRST 4 SECTIONS) + EDITORIAL MOTION & REVEALS
+       ============================================================ */
+    @media (min-width: 821px) {
+      #hero-slab {
+        min-height: 100svh !important;
+        overflow: clip !important;
+      }
+      #why-jan-sahayak,
+      #how-it-works,
+      #safeguards {
+        min-height: 100svh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding-top: 96px !important;
+        padding-bottom: 84px !important;
+      }
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 820ms var(--ease-editorial), transform 820ms var(--ease-editorial);
+    }
+
+    .scroll-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: #BF4B35;
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-editorial);
+      z-index: 60;
+    }
+    nav.site-nav.scrolled .scroll-progress-bar {
+      opacity: 1;
+    }
+
+    @keyframes heroRise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    @keyframes heroKioskEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+    .hero-top-crown .hero-h1 {
+      animation: heroRise 900ms var(--ease-editorial) both;
+    }
+    .hero-top-crown p {
+      animation: heroRise 900ms var(--ease-editorial) 110ms both;
+    }
+    .hero-orbit-vp {
+      cursor: grab;
+      animation: heroKioskEnter 1050ms var(--ease-editorial) 150ms both;
+    }
+    .hero-orbit-vp:active {
+      cursor: grabbing;
+    }
+    .hero-bottom-dock > a {
+      animation: heroRise 860ms var(--ease-editorial) 260ms backwards;
+    }
+    .hero-bottom-dock > a:nth-child(2) {
+      animation-delay: 340ms;
+    }
+
+    /* Smooth GPU-composited scroll parallax targets */
+    .hero-top-crown,
+    .hero-stage,
+    .hero-bottom-dock {
+      will-change: transform, opacity;
+    }
+    #hero-device-3d {
+      will-change: transform;
+    }
+    #why-jan-sahayak .community-photo-frame {
+      overflow: hidden;
+      transition: transform 340ms var(--ease-editorial), border-color 300ms var(--ease-editorial), box-shadow 340ms var(--ease-editorial);
+    }
+    #why-jan-sahayak .community-photo-frame img {
+      transform: scale(1.06) translate3d(0, var(--img-py, 0px), 0);
+      will-change: transform;
+      transition: transform 520ms var(--ease-editorial);
+    }
+    #why-jan-sahayak .mat-card:hover .community-photo-frame {
+      transform: translateY(-3px);
+      border-color: rgba(34, 38, 43, 0.18) !important;
+      box-shadow: 0 14px 32px -18px rgba(34, 38, 43, 0.22);
+    }
+    #why-jan-sahayak .mat-card.accent-top:hover .community-photo-frame {
+      border-color: rgba(191, 75, 53, 0.34) !important;
+    }
+    #why-jan-sahayak .mat-card:hover .community-photo-frame img {
+      transform: scale(1.085) translate3d(0, var(--img-py, 0px), 0);
+    }
+
+    /* Staggered child reveals (calm editorial settle) */
+    .mat-grid-2[data-reveal],
+    .safeguards-swiss-grid[data-reveal],
+    .pilot-story-list[data-reveal],
+    .faq-balanced-grid[data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .mat-grid-2 > .mat-card,
+    .safeguards-swiss-grid > .insight-sq,
+    .pilot-story-list > .pilot-story-row,
+    .faq-balanced-grid details.faq-item {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition:
+        opacity 820ms var(--ease-editorial),
+        transform 820ms var(--ease-editorial),
+        border-color 280ms var(--ease-editorial),
+        box-shadow 280ms var(--ease-editorial),
+        background-color 280ms var(--ease-editorial),
+        padding-left 280ms var(--ease-editorial);
+    }
+    .mat-grid-2.in > .mat-card,
+    .safeguards-swiss-grid.in > .insight-sq,
+    .pilot-story-list.in > .pilot-story-row,
+    .faq-balanced-grid.in details.faq-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .mat-grid-2.in > .mat-card:nth-child(2) { transition-delay: 140ms; }
+    .safeguards-swiss-grid.in > .insight-sq:nth-child(2) { transition-delay: 120ms; }
+    .safeguards-swiss-grid.in > .insight-sq:nth-child(3) { transition-delay: 240ms; }
+    .pilot-story-list.in > .pilot-story-row:nth-child(2) { transition-delay: 120ms; }
+    .pilot-story-list.in > .pilot-story-row:nth-child(3) { transition-delay: 240ms; }
+    .faq-balanced-grid.in .faq-col details.faq-item:nth-child(2) { transition-delay: 80ms; }
+    .faq-balanced-grid.in .faq-col details.faq-item:nth-child(3) { transition-delay: 160ms; }
+    .faq-balanced-grid.in .faq-col details.faq-item:nth-child(4) { transition-delay: 240ms; }
+
+    /* Interactive hover lifts on cards, pilot rows, and FAQ */
+    .safeguards-swiss-grid.in > .insight-sq:hover {
+      transform: translate3d(0, -4px, 0);
+      border-color: rgba(34, 38, 43, 0.16) !important;
+      border-top-color: #BF4B35 !important;
+      box-shadow: 0 18px 36px -22px rgba(34, 38, 43, 0.24) !important;
+      transition-delay: 0ms !important;
+    }
+    .pilot-story-list.in > .pilot-story-row:hover {
+      padding-left: 12px;
+      transition-delay: 0ms !important;
+    }
+    .pilot-story-row .pilot-stage-tag {
+      transition: color 240ms var(--ease-editorial);
+    }
+    .pilot-story-row:hover .pilot-stage-tag {
+      color: #BF4B35;
+    }
+
+    details.faq-item summary::after {
+      display: inline-block;
+      transition: transform 280ms var(--ease-editorial), color 240ms var(--ease-editorial);
+    }
+    details.faq-item[open] summary::after {
+      transform: rotate(45deg);
+      color: #BF4B35;
+    }
+    @keyframes faqReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    details.faq-item[open] p {
+      animation: faqReveal 320ms var(--ease-editorial) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-top-crown .hero-h1,
+      .hero-top-crown p,
+      .hero-orbit-vp,
+      .hero-bottom-dock,
+      details.faq-item[open] p {
+        animation: none !important;
+      }
+      .mat-grid-2 > .mat-card,
+      .safeguards-swiss-grid > .insight-sq,
+      .pilot-story-list > .pilot-story-row,
+      .faq-balanced-grid details.faq-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      #why-jan-sahayak .community-photo-frame img {
+        transform: none !important;
+      }
+      .scroll-progress-bar {
+        display: none !important;
+      }
+    }
+
+    /* ============================================================
+       #architecture: FULL VIEWPORT + ARCHITECTURAL DRAFTING LINE THEME
+       ============================================================ */
+    #architecture {
+      background-color: #22262B !important;
+      position: relative;
+      overflow: visible !important;
+    }
+    #architecture .sticky-viewport {
+      background-color: #22262B !important;
+      position: relative;
+      overflow: hidden !important;
+    }
+    #architecture .sticky-viewport {
+      background-image:
+        linear-gradient(to right, rgba(245, 245, 244, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 245, 244, 0.055) 1px, transparent 1px) !important;
+      background-size: 64px 64px !important;
+      background-position: center center !important;
+    }
+    /* Subtle vignette fade so drafting grid feels anchored around the 960px plate */
+    #architecture .sticky-viewport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 82% 76% at 50% 50%, transparent 42%, rgba(24, 27, 31, 0.58) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Framing vertical hairline rails aligned to the 960px editorial column */
+    #architecture .sticky-viewport::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(1040px, calc(100% - 40px));
+      transform: translateX(-50%);
+      border-left: 1px solid rgba(245, 245, 244, 0.09);
+      border-right: 1px solid rgba(245, 245, 244, 0.09);
+      pointer-events: none;
+      z-index: 0;
+    }
+    @media (min-width: 901px) {
+      #architecture {
+        height: 280vh !important;
+        min-height: 280vh !important;
+      }
+      #architecture .stage-switcher {
+        width: auto !important;
+        flex-shrink: 0 !important;
+      }
+      #architecture .sticky-viewport {
+        position: sticky !important;
+        top: 0 !important;
+        height: 100svh !important;
+        min-height: 100svh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding: 104px 36px 92px !important;
+        gap: 0 !important;
+      }
+    }
+    #sticky-device-3d {
+      transition: transform 680ms var(--ease-editorial) !important;
+    }
+    @keyframes stFadeUp {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    #architecture .stage-fade {
+      animation: stFadeUp 380ms var(--ease-editorial) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #architecture .stage-fade { animation: none !important; }
+      #sticky-device-3d { transition: none !important; }
+    }
+    #architecture .sticky-top-bar,
+    #architecture .sticky-body {
+      position: relative;
+      z-index: 2;
+    }
+    #architecture .sticky-top-bar {
+      padding-bottom: 36px !important;
+    }
+    #architecture .sticky-body {
+      position: relative;
+      padding-top: 44px !important;
+      padding-bottom: 44px !important;
+      border-top: 1px solid rgba(245, 245, 244, 0.14);
+      border-bottom: 1px solid rgba(245, 245, 244, 0.14);
+    }
+    /* Crisp Oxide Red datum notch on the top drafting rule */
+    #architecture .sticky-body::before {
+      content: "";
+      position: absolute;
+      top: -1.5px;
+      left: 0;
+      width: 56px;
+      height: 2px;
+      background: #BF4B35;
+      pointer-events: none;
+    }
+    /* Subtle architectural corner crosshair tick at bottom-right of the plate */
+    #architecture .sticky-body::after {
+      content: "+";
+      position: absolute;
+      right: -6px;
+      bottom: -10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1;
+      color: rgba(245, 245, 244, 0.38);
+      pointer-events: none;
+    }
+    /* Technical drafting circle & axis crosshairs behind the 3D hardware kiosk */
+    #architecture .sticky-center-device {
+      position: relative;
+    }
+    #architecture .sticky-center-device::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      width: 348px;
+      height: 348px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 245, 244, 0.13);
+      background-image:
+        linear-gradient(to right, transparent calc(50% - 0.5px), rgba(245, 245, 244, 0.08) calc(50% - 0.5px), rgba(245, 245, 244, 0.08) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(50% - 0.5px), rgba(245, 245, 244, 0.08) calc(50% - 0.5px), rgba(245, 245, 244, 0.08) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+      pointer-events: none;
+      z-index: 0;
+    }
+    #architecture .scale-sticky {
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 900px) {
+      #architecture .sticky-viewport::after,
+      #architecture .sticky-center-device::before {
+        display: none;
+      }
+      #architecture .sticky-body {
+        padding-top: 32px !important;
+        padding-bottom: 32px !important;
+      }
+    }
+
   </style>
   <!-- Privacy-first Vercel Web Analytics (zero cookies, loads only on deployed host) -->
   <script>
@@ -3564,6 +3991,7 @@
 </head>
 <body>
   <nav class="site-nav" id="main-nav" aria-label="Primary Navigation">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
     <a class="nav-brand" href="./">
       <div class="nav-logo-badge"><img src="./assets/logo.png?v=2" alt="Jan Sahayak logo" /></div>
       <div class="nav-brand-text">
@@ -3572,13 +4000,15 @@
     </a>
 
     <div class="nav-links">
-      <a class="nav-link active" href="#hero-slab">System</a>
+      <a class="nav-link" href="#why-jan-sahayak">Why</a>
       <span class="nav-dot-sep" aria-hidden="true">·</span>
-      <a class="nav-link" href="#how-it-works">Experience</a>
+      <a class="nav-link" href="#how-it-works">How It Works</a>
       <span class="nav-dot-sep" aria-hidden="true">·</span>
       <a class="nav-link" href="#architecture">Hardware</a>
       <span class="nav-dot-sep" aria-hidden="true">·</span>
-      <a class="nav-link" href="./kiosk-web/">Simulator</a>
+      <a class="nav-link" href="#groundwork">Pilot</a>
+      <span class="nav-dot-sep" aria-hidden="true">·</span>
+      <a class="nav-link" href="#faq">FAQ</a>
     </div>
 
     <div class="nav-actions">
@@ -3749,7 +4179,7 @@
           <span aria-hidden="true">→</span>
         </a>
         <a class="hero-cta-secondary" href="./hardware/">
-          <span>Inspect Hardware (3D)</span>
+          <span>Inspect Hardware</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
@@ -3825,7 +4255,7 @@
               <div class="how-rail-hint">Click any step or press the red mic button →</div>
             </div>
 
-            <div class="how-kiosk-wrap" data-parallax="0.03" aria-label="Interactive Jan Sahayak v2 kiosk">
+            <div class="how-kiosk-wrap" data-parallax="0.22" aria-label="Interactive Jan Sahayak v2 kiosk">
               <span class="how-stage-status" id="how-stage-status">OFFLINE EDGE · 1.2S RESPONSE</span>
               <div class="how-kiosk-shell">
                 <div class="how-kiosk-cam" aria-hidden="true"></div>
@@ -4157,10 +4587,10 @@
         <div class="footer-bottom">
           <div>Jan Sahayak · MIT (Software) · CERN-OHL-P-2.0 (Hardware) · Partner: Janman People's Foundation</div>
           <div>
-            <a href="#hero-slab">System</a> ·
-            <a href="#how-it-works">Experience</a> ·
+            <a href="#why-jan-sahayak">Why</a> ·
+            <a href="#how-it-works">How It Works</a> ·
             <a href="#architecture">Hardware</a> ·
-            <a href="#groundwork">Field Proof</a> ·
+            <a href="#groundwork">Pilot</a> ·
             <a href="#faq">FAQ</a> ·
             <a href="./kiosk-web/">Simulator</a>
           </div>
@@ -4172,41 +4602,117 @@
 
   <script src="./assets/three.min.js"></script>
   <script>
-    // Minimal Sticky Navbar Transition (reveals subtle Launch Kiosk action on scroll)
+    // Minimal Sticky Navbar Transition + reveal top-right CTA only after hero CTAs leave view
     const navEl = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-      navEl.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
+    const heroDockEl = document.querySelector('.hero-bottom-dock');
+    const navLinks = Array.from(document.querySelectorAll('#main-nav .nav-link[href^="#"]'));
+    const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
-    // Hero Interactive Kiosk: Locked to Gentle Horizontal Left/Right Pan + Tactile Retrieve / Restart Wave
+    function syncNavState() {
+      const sy = window.scrollY || 0;
+      navEl.classList.toggle('scrolled', sy > 40);
+      if (heroDockEl) {
+        const rect = heroDockEl.getBoundingClientRect();
+        navEl.classList.toggle('show-cta', rect.bottom < 72);
+      } else {
+        navEl.classList.toggle('show-cta', sy > 420);
+      }
+      let activeId = '';
+      const probe = sy + Math.min(260, window.innerHeight * 0.35);
+      for (const sec of navSections) {
+        if (sec.offsetTop <= probe) activeId = sec.id;
+      }
+      navLinks.forEach((a) => {
+        a.classList.toggle('active', activeId && a.getAttribute('href') === '#' + activeId);
+      });
+    }
+    window.addEventListener('scroll', syncNavState, { passive: true });
+    window.addEventListener('resize', syncNavState, { passive: true });
+    syncNavState();
+
+    // Hero Interactive Kiosk: Unified Drag + Cursor 3D Tilt + Scroll-Driven 3D Rotation
     const heroSlab = document.getElementById('hero-slab');
     const heroDev = document.getElementById('hero-device-3d');
     const heroVp = document.getElementById('hero-orbit');
     const heroPttBtn = document.getElementById('hero-ptt-btn');
     const heroLcdPill = document.getElementById('hero-lcd-pill');
     const heroLcdFoot = document.getElementById('hero-lcd-foot');
+    const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     let hry = 0, hDrag = false, hlx = 0;
+    let targetHoverY = 0, targetHoverX = 0;
+    let curY = 0, curX = 0;
+    let scrollPoseY = 0, scrollPoseX = 0;
+    let heroPoseRaf = null;
 
-    function applyHeroRot(instant) {
-      heroDev.classList.toggle('dragging', !!instant);
-      heroDev.style.transform = `rotateX(0deg) rotateY(${hry}deg)`;
+    function tickHeroPose() {
+      const ty = hry + targetHoverY + scrollPoseY;
+      const tx = targetHoverX + scrollPoseX;
+      const k = hDrag ? 0.50 : 0.28;
+      curY += (ty - curY) * k;
+      curX += (tx - curX) * k;
+      if (heroDev) {
+        heroDev.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+      }
+      if (Math.abs(ty - curY) > 0.04 || Math.abs(tx - curX) > 0.04) {
+        heroPoseRaf = requestAnimationFrame(tickHeroPose);
+      } else {
+        curY = ty; curX = tx;
+        if (heroDev) {
+          heroDev.style.transform = `rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+        }
+        heroPoseRaf = null;
+      }
+    }
+
+    function requestHeroPose() {
+      if (heroReducedMotion) return;
+      if (!heroPoseRaf) heroPoseRaf = requestAnimationFrame(tickHeroPose);
+    }
+
+    window.__setHeroScrollPose = function(rx, ry) {
+      scrollPoseX = rx;
+      scrollPoseY = ry;
+      requestHeroPose();
+    };
+
+    if (heroDev && !heroReducedMotion) {
+      heroDev.style.transition = 'none';
     }
 
     heroVp.addEventListener('pointerdown', (e) => {
       if (e.target.closest('#hero-ptt-btn, #hero-printer-bezel')) return;
       hDrag = true;
       hlx = e.clientX;
+      heroDev.classList.add('dragging');
       heroVp.setPointerCapture(e.pointerId);
     });
     heroVp.addEventListener('pointermove', (e) => {
       if (!hDrag) return;
-      hry = Math.max(-18, Math.min(18, hry + (e.clientX - hlx) * 0.25));
+      hry = Math.max(-26, Math.min(26, hry + (e.clientX - hlx) * 0.28));
       hlx = e.clientX;
-      applyHeroRot(true);
+      requestHeroPose();
     });
-    heroVp.addEventListener('pointerup', () => { hDrag = false; });
-    heroVp.addEventListener('pointercancel', () => { hDrag = false; });
+    heroVp.addEventListener('pointerup', () => { hDrag = false; heroDev.classList.remove('dragging'); });
+    heroVp.addEventListener('pointercancel', () => { hDrag = false; heroDev.classList.remove('dragging'); });
+    heroVp.addEventListener('dblclick', () => { hry = 0; requestHeroPose(); });
+
+    if (heroSlab && !heroReducedMotion) {
+      heroSlab.addEventListener('pointermove', (e) => {
+        if (hDrag || e.pointerType === 'touch') return;
+        const r = heroSlab.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        targetHoverY = Math.max(-1, Math.min(1, nx)) * 12;
+        targetHoverX = -Math.max(-1, Math.min(1, ny)) * 7;
+        requestHeroPose();
+      }, { passive: true });
+      heroSlab.addEventListener('pointerleave', () => {
+        targetHoverY = 0;
+        targetHoverX = 0;
+        requestHeroPose();
+      });
+    }
 
     function triggerHeroReceiptWave() {
       if (heroPttBtn) {
@@ -4241,6 +4747,7 @@
       const frontCanvas = document.getElementById('hero-webgl-front');
       const backCanvas = document.getElementById('hero-webgl-back');
       const slotCenterEl = document.getElementById('slot-anchor-center');
+      const slotRightEl = document.getElementById('slot-anchor-right');
       const watermarkEl = document.getElementById('hero-watermark');
 
       if (!window.THREE || !frontCanvas || !backCanvas || !slotCenterEl) {
@@ -4587,23 +5094,36 @@
       function getSlotAnchor() {
         const slabRect = heroSlab.getBoundingClientRect();
         const cRect = slotCenterEl.getBoundingClientRect();
-        const kScale = viewW <= 620 ? 0.78 : 0.92;
-        const radY = hry * Math.PI / 180;
-        const cosY = Math.cos(radY);
-        const sinY = Math.sin(radY);
-        const slotZ = 68 * kScale * cosY;
-
         const cx = (cRect.left + cRect.width * 0.5) - slabRect.left;
         const cy = (cRect.top + cRect.height * 0.5) - slabRect.top;
-        const fC = (camZ - slotZ) / camZ;
-        const sx = (cx - viewW * 0.5) * fC;
-        const sy = (viewH * 0.5 - cy) * fC;
 
-        const rv = new THREE.Vector3(cosY, 0, sinY).normalize();
-        const outDir = new THREE.Vector3(sinY, 0, cosY).normalize();
-        const halfW = 40 * kScale;
+        // Exact z=0 screen-space world coordinates (1:1 pixel match with getBoundingClientRect)
+        const sx = cx - viewW * 0.5;
+        const sy = viewH * 0.5 - cy;
 
-        return { pos: new THREE.Vector3(sx, sy, slotZ), rightDir: rv, outDir, halfW, kScale };
+        // Derive true projected slit angle & half-width directly from center -> right anchor
+        let rv = new THREE.Vector3(1, 0, 0);
+        let slotHalfDist = viewW <= 620 ? 44 : 56;
+        if (slotRightEl) {
+          const rRect = slotRightEl.getBoundingClientRect();
+          const rx = (rRect.left + rRect.width * 0.5) - slabRect.left;
+          const ry = (rRect.top + rRect.height * 0.5) - slabRect.top;
+          const dx = rx - cx;
+          const dy = -(ry - cy); // flip Y into Three.js world space
+          const len = Math.hypot(dx, dy);
+          if (len > 4) {
+            rv.set(dx / len, dy / len, 0);
+            slotHalfDist = len;
+          }
+        }
+        // Downward feed normal perpendicular to the projected slit edge
+        const feedDir = new THREE.Vector3(rv.y, -rv.x, 0).normalize();
+        // Keep slip neatly seated inside the dark slit mouth with even side margins
+        const halfW = Math.max(24, Math.min(44, slotHalfDist * 0.72));
+        // Subtle inner-lip offset so the paper originates inside the dark slot, never above the bezel
+        const pos = new THREE.Vector3(sx, sy - 0.5, 0);
+
+        return { pos, rightDir: rv, outDir: feedDir, halfW, kScale: slotHalfDist / 56 };
       }
 
       state.mode = reducedMotionQuery.matches ? 'retracted' : 'eject';
@@ -4669,23 +5189,28 @@
           feedPx: frontRatio > 0.02 ? feedPx : 0,
           sampleFn: (s, _d, out) => {
             const distDown = s * activeFrontLen;
-            const y = anchor.pos.y - distDown;
-            const progressY = distDown / totalDropLen;
-            const xSway = rippleAmp > 0.01 ? Math.sin(tFlow * 0.9 - progressY * 6.5) * 3.5 * rippleAmp * smoothstep(0.08, 0.55, s) : 0;
-            const x = anchor.pos.x + anchor.outDir.x * (s * 4) + xSway;
-            // Emerges forward from printer slot lip, clears behind Launch Kiosk -> and JAN SAHAYAK cleanly
-            const zSlotCurl = Math.sin(progressY * Math.PI * 0.72) * 18 * smoothstep(0.0, 0.14, progressY);
-            const zBreeze = rippleAmp > 0.01 ? Math.cos(tFlow * 1.15 - progressY * 7.2) * 5.0 * rippleAmp * smoothstep(0.10, 0.60, s) : 0;
-            const z = anchor.pos.z - progressY * 42 + zSlotCurl + zBreeze;
+            const progressY = distDown / Math.max(1, totalDropLen);
+            // At the slit mouth (s=0), feed perpendicular to the tilted slit; ease smoothly into straight vertical gravity
+            const gravBlend = smoothstep(0.0, 0.18, s);
+            const fx = lerp(anchor.outDir.x, 0, gravBlend);
+            const fy = lerp(anchor.outDir.y, -1, gravBlend);
+            const xSway = rippleAmp > 0.01 ? Math.sin(tFlow * 0.9 - progressY * 6.5) * 3.0 * rippleAmp * smoothstep(0.10, 0.58, s) : 0;
+            const x = anchor.pos.x + fx * distDown + xSway;
+            const y = anchor.pos.y + fy * distDown;
+            // Start strictly at z=0 inside the slit mouth so top edge never shifts relative to HTML slot pixels
+            const zCurl = Math.sin(progressY * Math.PI * 0.65) * 14 * smoothstep(0.03, 0.20, s);
+            const zBreeze = rippleAmp > 0.01 ? Math.cos(tFlow * 1.15 - progressY * 7.0) * 4.2 * rippleAmp * smoothstep(0.14, 0.62, s) : 0;
+            const z = anchor.pos.z - progressY * 36 + zCurl + zBreeze;
             out.set(x, y, z);
           },
-          rollFn: (s) => rippleAmp * 0.07 * Math.sin(tFlow * 0.8 - s * 4.2) * smoothstep(0.15, 0.85, s),
+          rollFn: (s) => rippleAmp * 0.055 * Math.sin(tFlow * 0.8 - s * 4.2) * smoothstep(0.18, 0.85, s),
           halfWFn: () => anchor.halfW,
-          cupFn: (s) => (activeFrontLen < 24 ? 0.45 : lerp(1.0, 2.2, smoothstep(0.0, 0.18, s))),
+          cupFn: (s) => (activeFrontLen < 20 ? 0 : lerp(0, 1.8, smoothstep(0.03, 0.22, s))),
           shadeFn: (s, d) => {
-            const slotShadow = smoothstep(0.0, 0.08, s);
+            // Crisp dark ambient occlusion shadow tucked right inside the printer slit lip
+            const slotShadow = smoothstep(0.0, 0.055, s);
             const bottomDim = lerp(1.0, 0.74, smoothstep(0.58, 1.0, d));
-            return lerp(0.80, 1.0, slotShadow) * bottomDim;
+            return lerp(0.58, 1.0, slotShadow) * bottomDim;
           }
         });
 
@@ -4855,43 +5380,89 @@
     ];
 
     let activeStickyIdx = 0;
-    let stickyManualLockY = null;
+    let stickyLockUntil = 0;
+    const STAGE_SCROLL_STOPS = [0.04, 0.50, 0.94];
+
+    function triggerStageFade(el) {
+      if (!el) return;
+      el.classList.remove('stage-fade');
+      void el.offsetWidth;
+      el.classList.add('stage-fade');
+    }
+
     function setStickyStage(idx, fromClick) {
+      const changed = idx !== activeStickyIdx;
       activeStickyIdx = idx;
-      if (fromClick) stickyManualLockY = window.scrollY;
       const vp = document.getElementById('sticky-viewport');
       const dev = document.getElementById('sticky-device-3d');
+      const titleEl = document.getElementById('st-title');
+      const subEl = document.getElementById('st-sub');
+      const bulletsEl = document.getElementById('st-bullets');
       const st = STAGES[idx];
+
       vp.className = `sticky-viewport mode-${idx}`;
-      document.getElementById('st-title').textContent = st.title;
-      document.getElementById('st-sub').textContent = st.sub;
-      document.getElementById('st-bullets').innerHTML = st.bullets.map(b => `<li><span class="chk-icon">✓</span><span>${b}</span></li>`).join('');
-      document.getElementById('st-specs').innerHTML = st.specs.map(s => `<div class="spec-bento-card ${s.wide ? 'wide' : ''}"><span class="spec-bento-k">${s.k}</span><span class="spec-bento-v">${s.v}</span></div>`).join('');
+      titleEl.textContent = st.title;
+      subEl.textContent = st.sub;
+      bulletsEl.innerHTML = st.bullets.map(b => `<li><span class="chk-icon">✓</span><span>${b}</span></li>`).join('');
+      const specsEl = document.getElementById('st-specs');
+      if (specsEl) {
+        specsEl.innerHTML = st.specs.map(s => `<div class="spec-bento-card ${s.wide ? 'wide' : ''}"><span class="spec-bento-k">${s.k}</span><span class="spec-bento-v">${s.v}</span></div>`).join('');
+      }
       document.getElementById('st-screen-content').innerHTML = st.screen;
       dev.classList.toggle('xray', st.xray);
       dev.style.transform = st.rot;
       document.getElementById('st-cam-bezel').classList.toggle('cam-active', st.cam);
       document.getElementById('st-slip').classList.toggle('out', st.slip);
-      document.querySelectorAll('.st-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
-      document.getElementById('sticky-progress-fill').style.height = `${((idx + 1) / STAGES.length) * 100}%`;
+      document.querySelectorAll('.st-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+        p.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+
+      if (changed) {
+        triggerStageFade(titleEl);
+        triggerStageFade(subEl);
+        triggerStageFade(bulletsEl);
+      }
+
+      const fillEl = document.getElementById('sticky-progress-fill');
+      if (fillEl) {
+        fillEl.style.height = `${((idx + 1) / STAGES.length) * 100}%`;
+      }
+
+      if (fromClick && window.innerWidth > 900) {
+        const track = document.getElementById('architecture');
+        const total = track.offsetHeight - window.innerHeight;
+        if (total > 0) {
+          stickyLockUntil = Date.now() + 900;
+          const trackTop = track.getBoundingClientRect().top + (window.scrollY || 0);
+          window.scrollTo({
+            top: trackTop + STAGE_SCROLL_STOPS[idx] * total,
+            behavior: 'smooth'
+          });
+        }
+      }
     }
     setStickyStage(0, false);
 
-    window.addEventListener('scroll', () => {
-      if (window.innerWidth <= 1020) return;
-      if (stickyManualLockY !== null) {
-        if (Math.abs(window.scrollY - stickyManualLockY) < 140) return;
-        stickyManualLockY = null;
-      }
+    function syncStickyScroll() {
+      if (window.innerWidth <= 900) return;
       const track = document.getElementById('architecture');
+      if (!track) return;
       const rect = track.getBoundingClientRect();
       const total = track.offsetHeight - window.innerHeight;
       if (total <= 0) return;
       const prog = Math.max(0, Math.min(1, -rect.top / total));
-      document.getElementById('sticky-progress-fill').style.height = `${Math.max(12, prog * 100)}%`;
-      const idx = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
+      const fillEl = document.getElementById('sticky-progress-fill');
+      if (fillEl) {
+        fillEl.style.height = `${Math.max(8, prog * 100)}%`;
+      }
+      if (Date.now() < stickyLockUntil) return;
+      const idx = prog < 0.34 ? 0 : (prog < 0.67 ? 1 : 2);
       if (idx !== activeStickyIdx) setStickyStage(idx, false);
-    }, { passive: true });
+    }
+    window.addEventListener('scroll', syncStickyScroll, { passive: true });
+    window.addEventListener('resize', syncStickyScroll, { passive: true });
+    syncStickyScroll();
 
     // Pillar Tabs (Community Commitments)
     const PILLARS = [
@@ -5394,31 +5965,76 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14 });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
       reveals.forEach((el) => io.observe(el));
 
-      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      const progressBar = document.getElementById('scroll-progress');
+      const heroSection = document.getElementById('hero-slab');
+      const heroCrown = document.querySelector('.hero-top-crown');
       const heroStage = document.querySelector('.hero-stage');
+      const heroDock = document.querySelector('.hero-bottom-dock');
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      const illusImgs = document.querySelectorAll('#why-jan-sahayak .community-photo-frame img');
       let ticking = false;
+
       function updateParallax() {
         ticking = false;
         const sy = window.scrollY || 0;
-        if (heroStage && sy < window.innerHeight) {
-          heroStage.style.transform = 'translate3d(0,' + (sy * 0.05).toFixed(1) + 'px,0)';
+        const vh = window.innerHeight || 900;
+
+        // Reading progress hairline
+        if (progressBar) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+          const prog = Math.max(0, Math.min(1, sy / maxScroll));
+          progressBar.style.transform = 'scaleX(' + prog.toFixed(4) + ')';
         }
+
+        // Fast, unmistakable hero depth parallax: headline clears up, 3D kiosk sinks DOWN rapidly in 3D
+        if (heroSection) {
+          const heroH = Math.max(1, heroSection.offsetHeight);
+          const p = Math.max(0, Math.min(1, sy / heroH));
+          if (heroCrown) {
+            heroCrown.style.transform = 'translate3d(0,' + (-p * 64).toFixed(1) + 'px,0)';
+            heroCrown.style.opacity = Math.max(0.05, 1 - p * 1.75).toFixed(3);
+          }
+          if (heroStage) {
+            const sc = (1 - p * 0.04).toFixed(4);
+            heroStage.style.transform = 'translate3d(0,' + (p * 340).toFixed(1) + 'px,0) scale(' + sc + ')';
+          }
+          if (heroDock) {
+            heroDock.style.transform = 'translate3d(0,' + (-p * 24).toFixed(1) + 'px,0)';
+            heroDock.style.opacity = '1';
+          }
+          if (typeof window.__setHeroScrollPose === 'function') {
+            window.__setHeroScrollPose(p * 14, -p * 24);
+          }
+        }
+
+        // Subtle inner-frame parallax on editorial illustrations
+        illusImgs.forEach((img) => {
+          const rect = img.parentElement.getBoundingClientRect();
+          const norm = ((rect.top + rect.height * 0.5) - vh * 0.5) / vh;
+          const shift = Math.max(-18, Math.min(18, norm * -26));
+          img.style.setProperty('--img-py', shift.toFixed(1) + 'px');
+        });
+
+        // Section hardware parallax: positive downward lag as you scroll down
         parallaxEls.forEach((el) => {
           const rect = el.getBoundingClientRect();
-          const factor = parseFloat(el.dataset.parallax || '0.03');
-          const offset = (rect.top - window.innerHeight * 0.5) * factor;
+          const factor = parseFloat(el.dataset.parallax || '0.22');
+          const offset = Math.max(-84, Math.min(84, (vh * 0.45 - rect.top) * factor));
           el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
         });
       }
+
       window.addEventListener('scroll', () => {
         if (!ticking) {
           ticking = true;
           requestAnimationFrame(updateParallax);
         }
       }, { passive: true });
+      window.addEventListener('resize', updateParallax, { passive: true });
+      updateParallax();
     })();
 
   </script>
