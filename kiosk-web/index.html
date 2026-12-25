@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jan Sahayak — Interactive Voice Chat Kiosk</title>
   <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -1401,39 +1404,637 @@
     .journey-card-body { padding: 13px; }
     .journey-card-body h4 { font-size: 13px; font-weight: 700; color: #f09572; margin-bottom: 4px; }
     .journey-card-body p { font-size: 12px; color: rgba(255, 255, 255, 0.72); line-height: 1.5; }
+
+    /* ============================================================
+       UNIFIED SWISS EDITORIAL THEME + MINIMAL TOGGLEABLE DRAWER
+       Matches main Jan Sahayak website (Warm Cream · White · Charcoal · Oxide Red)
+       ============================================================ */
+    :root {
+      --bg-cream: #F5F3EE;
+      --ink-dark: #22262B;
+      --ink-muted: #4D4D4D;
+      --oxide: #BF4B35;
+      --line: rgba(34, 38, 43, 0.12);
+      --ease-ed: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      font-family: "Nohemi", "Plus Jakarta Sans", "Hind", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+      overflow-x: clip;
+    }
+
+    .studio-page-slab {
+      min-height: 100svh !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      background: var(--bg-cream) !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+
+    /* Ultra-minimal full-width top bar */
+    nav.site-nav {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      height: 56px !important;
+      border-radius: 0 !important;
+      background: rgba(245, 243, 238, 0.9) !important;
+      backdrop-filter: blur(12px) !important;
+      border: none !important;
+      border-bottom: 1px solid rgba(34, 38, 43, 0.08) !important;
+      box-shadow: none !important;
+      padding: 0 24px !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      gap: 12px !important;
+      z-index: 120 !important;
+    }
+    .sim-back-link {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      transition: background-color 180ms var(--ease-ed), color 180ms var(--ease-ed), transform 180ms var(--ease-ed);
+      white-space: nowrap;
+    }
+    .sim-back-link:hover {
+      background: rgba(34, 38, 43, 0.06);
+    }
+    .sim-back-link svg {
+      transition: transform 180ms var(--ease-ed);
+    }
+    .sim-back-link:hover svg {
+      transform: translateX(-2px);
+    }
+    .sim-brand-center {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .sim-brand-center .nav-logo-badge {
+      width: 24px !important;
+      height: 24px !important;
+      border-radius: 7px !important;
+      background: #141414 !important;
+      border: none !important;
+    }
+    .sim-controls-toggle {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      border: 1px solid rgba(34, 38, 43, 0.16);
+      border-radius: 999px;
+      padding: 6px 10px 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(34, 38, 43, 0.04);
+      transition: border-color 180ms var(--ease-ed), background-color 180ms var(--ease-ed), transform 140ms var(--ease-ed);
+      white-space: nowrap;
+    }
+    .sim-controls-toggle:hover {
+      border-color: var(--ink-dark);
+      background: #FAF8F4;
+    }
+    .sim-controls-toggle:active {
+      transform: scale(0.97);
+    }
+    .sim-controls-toggle .dock-step-badge {
+      color: var(--oxide) !important;
+      background: rgba(191, 75, 53, 0.1) !important;
+      border: 1px solid rgba(191, 75, 53, 0.22) !important;
+      font-size: 10.5px !important;
+      padding: 2px 7px !important;
+    }
+    @media (max-width: 640px) {
+      nav.site-nav { padding: 0 14px !important; grid-template-columns: auto 1fr auto !important; }
+      .sim-brand-center span { display: none; }
+      .sim-back-link { font-size: 12.5px; padding: 6px 8px 6px 4px; }
+    }
+
+    /* Centered calm hardware stage (NO permanent sidebar!) */
+    .studio-shell {
+      position: static !important;
+      z-index: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 100svh !important;
+      padding: 76px 20px 44px !important;
+      gap: 0 !important;
+    }
+    .sim-controls-toggle:focus-visible {
+      outline: 2px solid var(--ink-dark) !important;
+      outline-offset: 2px !important;
+    }
+    #kiosk-stage.stage-wrap {
+      padding-bottom: 8px !important;
+    }
+    .studio-stage {
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 18px !important;
+    }
+    .sim-stage-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: -0.005em;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Match exact flush 2px #22262B hairline bezel from homepage */
+    .glass-bezel {
+      background: #22262B !important;
+      border-radius: 14px !important;
+      padding: 2px !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 2px 6px rgba(34, 38, 43, 0.08) !important;
+    }
+    .screen-live {
+      border-radius: 12px !important;
+      box-shadow: inset 0 1px 4px rgba(34, 38, 43, 0.05) !important;
+    }
+    .chassis-outer {
+      box-shadow:
+        0 2px 6px rgba(34, 38, 43, 0.07),
+        0 30px 60px -24px rgba(34, 38, 43, 0.22) !important;
+    }
+
+    /* Scrim + Slide-Over Minimal Controls Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 38, 43, 0.22);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-ed);
+      z-index: 190;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    aside.test-rail {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: auto !important;
+      width: min(332px, 92vw) !important;
+      max-width: 92vw !important;
+      height: 100svh !important;
+      overflow-y: auto !important;
+      background: #FFFFFF !important;
+      backdrop-filter: none !important;
+      border: none !important;
+      border-left: 1px solid rgba(34, 38, 43, 0.12) !important;
+      border-radius: 0 !important;
+      padding: 20px 20px 28px !important;
+      box-shadow: -20px 0 48px -24px rgba(34, 38, 43, 0.24) !important;
+      color: var(--ink-dark) !important;
+      transform: translate3d(100%, 0, 0) !important;
+      transition: transform 340ms var(--ease-ed) !important;
+      z-index: 200 !important;
+      gap: 18px !important;
+    }
+    aside.test-rail.open {
+      transform: translate3d(0, 0, 0) !important;
+    }
+    .rail-hdr {
+      border-bottom: 1px solid rgba(34, 38, 43, 0.1) !important;
+      padding-bottom: 14px !important;
+    }
+    .rail-brand strong { color: var(--ink-dark) !important; font-size: 14px !important; }
+    .rail-brand span { color: var(--ink-muted) !important; font-size: 11.5px !important; }
+    .drawer-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 38, 43, 0.14);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-ed), border-color 160ms var(--ease-ed);
+    }
+    .drawer-close-btn:hover {
+      background: var(--bg-cream);
+      border-color: var(--ink-dark);
+    }
+    .rail-label {
+      color: var(--ink-muted) !important;
+      font-size: 10.5px !important;
+      letter-spacing: 0.08em !important;
+    }
+    .pill-group.view-tabs {
+      grid-template-columns: repeat(2, 1fr) !important;
+      background: var(--bg-cream) !important;
+      border: 1px solid rgba(34, 38, 43, 0.1) !important;
+    }
+    .pill {
+      color: var(--ink-muted) !important;
+      background: transparent !important;
+      border: 1px solid rgba(34, 38, 43, 0.1) !important;
+      transition: background-color 160ms var(--ease-ed), color 160ms var(--ease-ed), border-color 160ms var(--ease-ed) !important;
+    }
+    .pill-group.view-tabs .pill {
+      border-color: transparent !important;
+      text-align: center !important;
+    }
+    .pill:hover {
+      color: var(--ink-dark) !important;
+      background: rgba(34, 38, 43, 0.05) !important;
+    }
+    .pill.active-dark {
+      background: var(--ink-dark) !important;
+      color: #FFFFFF !important;
+      border-color: var(--ink-dark) !important;
+    }
+    .pill.active-accent {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border-color: rgba(191, 75, 53, 0.45) !important;
+      font-weight: 700 !important;
+    }
+    .pill.active-accent::after {
+      color: var(--oxide) !important;
+    }
+    .pill-btn {
+      background: #FFFFFF !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.16) !important;
+      transition: background-color 160ms var(--ease-ed), border-color 160ms var(--ease-ed), transform 120ms var(--ease-ed) !important;
+    }
+    .pill-btn:hover {
+      background: var(--bg-cream) !important;
+      border-color: var(--ink-dark) !important;
+    }
+    .pill-btn:active {
+      transform: scale(0.97) !important;
+    }
+    .pill-btn.on {
+      background: var(--ink-dark) !important;
+      color: #FFFFFF !important;
+      border-color: var(--ink-dark) !important;
+    }
+    .pill-btn.primary {
+      background: var(--oxide) !important;
+      color: #FFFFFF !important;
+      border-color: var(--oxide) !important;
+    }
+    .pill-btn.primary:hover {
+      background: #A93E2A !important;
+      border-color: #A93E2A !important;
+    }
+    .rail-hw-foot {
+      color: var(--ink-muted) !important;
+      border-top: 1px solid rgba(34, 38, 43, 0.1) !important;
+      padding-top: 14px !important;
+      font-size: 11px !important;
+      line-height: 1.55 !important;
+    }
+    .rail-hw-foot strong {
+      color: var(--ink-dark) !important;
+    }
+
+    /* Clean light surfaces for secondary 3D / Journey views inside simulator */
+    .showcase-wrap {
+      background: #FFFFFF !important;
+      backdrop-filter: none !important;
+      border: 1px solid rgba(34, 38, 43, 0.12) !important;
+      box-shadow: 0 2px 6px rgba(34, 38, 43, 0.04), 0 20px 44px -24px rgba(34, 38, 43, 0.16) !important;
+      color: var(--ink-dark) !important;
+      max-width: 960px !important;
+      width: 100% !important;
+    }
+    .showcase-wrap h2, .showcase-wrap h3, .showcase-wrap strong,
+    .showcase-title { color: var(--ink-dark) !important; }
+    .showcase-wrap p,
+    .showcase-sub { color: var(--ink-muted) !important; }
+    .cam-btn {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.14) !important;
+      transition: background-color 160ms var(--ease-ed), border-color 160ms var(--ease-ed), color 160ms var(--ease-ed) !important;
+    }
+    .cam-btn:hover { border-color: var(--ink-dark) !important; }
+    .cam-btn.active { background: var(--ink-dark) !important; color: #FFFFFF !important; border-color: var(--ink-dark) !important; }
+    .cam-btn.xray-btn.active { background: var(--ink-dark) !important; color: #FFFFFF !important; border-color: var(--ink-dark) !important; }
+    .cam-btn.slip-btn.active { background: var(--oxide) !important; color: #FFFFFF !important; border-color: var(--oxide) !important; }
+    .scene-3d-viewport {
+      background:
+        linear-gradient(to right, rgba(245, 245, 244, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 245, 244, 0.05) 1px, transparent 1px),
+        #22262B !important;
+      background-size: 48px 48px !important;
+      border: 1px solid rgba(34, 38, 43, 0.16) !important;
+    }
+    .spec-pill {
+      background: var(--bg-cream) !important;
+      border: 1px solid rgba(34, 38, 43, 0.1) !important;
+    }
+    .spec-pill strong { color: var(--ink-dark) !important; }
+    .spec-pill span { color: var(--ink-muted) !important; }
+    .journey-card {
+      background: var(--bg-cream) !important;
+      border: 1px solid rgba(34, 38, 43, 0.1) !important;
+    }
+    .journey-card-body h4 { color: var(--oxide) !important; }
+    .journey-card-body p { color: var(--ink-muted) !important; }
+    .yesno-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .yesno-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 38, 43, 0.2);
+      background: #FFFFFF;
+      color: var(--ink-dark);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease-ed), border-color 160ms var(--ease-ed), color 160ms var(--ease-ed), transform 120ms var(--ease-ed);
+    }
+    .yesno-btn:hover {
+      border-color: var(--oxide);
+      background: rgba(191, 75, 53, 0.08);
+      color: var(--oxide);
+    }
+    .yesno-btn:active {
+      transform: scale(0.96);
+    }
+    .yesno-btn.selected {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       INSIDE-LCD UNIFIED 3-SURFACE SWISS THEME (KIOSK UI + JOURNEYS)
+       Paper #FAF9F6 · White #FFFFFF · Warm Cream #F5F3EE · Charcoal #22262B · Oxide Red #BF4B35
+       ============================================================ */
+    .screen-live {
+      background: #FAF9F6 !important;
+      color: var(--ink-dark) !important;
+    }
+    .screen-top {
+      background: #FFFFFF !important;
+      border-bottom: 1px solid rgba(34, 38, 43, 0.08) !important;
+    }
+    .trust-pill {
+      background: transparent !important;
+      border: none !important;
+      color: var(--ink-muted) !important;
+      padding: 0 !important;
+      font-weight: 600 !important;
+    }
+    .speaker-pill {
+      background: #FFFFFF !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.16) !important;
+      border-radius: 999px !important;
+      transition: background-color 160ms var(--ease-ed), border-color 160ms var(--ease-ed), color 160ms var(--ease-ed) !important;
+    }
+    .speaker-pill:hover {
+      background: var(--bg-cream) !important;
+      border-color: var(--oxide) !important;
+      color: var(--oxide) !important;
+    }
+
+    /* Home screen tiles: crisp monochrome cards, Oxide Red ONLY on urgent 112/181 shield */
+    .legal-home-title {
+      color: var(--ink-dark) !important;
+      letter-spacing: -0.025em !important;
+      font-weight: 700 !important;
+    }
+    .legal-home-sub {
+      color: var(--ink-muted) !important;
+    }
+    .home-tile {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(34, 38, 43, 0.10) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 1px 2px rgba(34, 38, 43, 0.03) !important;
+      transition: transform 180ms var(--ease-ed), border-color 180ms var(--ease-ed), background-color 180ms var(--ease-ed), box-shadow 180ms var(--ease-ed) !important;
+    }
+    .home-tile:hover {
+      background: #FFFFFF !important;
+      border-color: rgba(34, 38, 43, 0.28) !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 8px 18px -12px rgba(34, 38, 43, 0.18) !important;
+    }
+    .home-tile:active {
+      transform: scale(0.985) !important;
+    }
+    .home-tile-icon {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.08) !important;
+    }
+    .home-tile-icon.urgent {
+      background: rgba(191, 75, 53, 0.10) !important;
+      color: var(--oxide) !important;
+      border-color: rgba(191, 75, 53, 0.22) !important;
+    }
+    .home-tile-title { color: var(--ink-dark) !important; font-weight: 700 !important; }
+    .home-tile-sub { color: var(--ink-muted) !important; }
+    .home-tile-arrow { color: rgba(34, 38, 43, 0.36) !important; }
+    .home-tile:hover .home-tile-arrow { color: var(--oxide) !important; }
+
+    /* Journey conversation bubbles: clean white AI card + Charcoal user bubble */
+    .msg-row.ai .msg-meta { color: var(--ink-muted) !important; font-weight: 600 !important; }
+    .msg-row.user .msg-meta { color: var(--oxide) !important; font-weight: 600 !important; }
+    .msg-row.ai .chat-bubble {
+      background: #FFFFFF !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.11) !important;
+      border-left: 1px solid rgba(34, 38, 43, 0.11) !important;
+      border-radius: 14px 14px 14px 4px !important;
+      box-shadow: 0 2px 8px -4px rgba(34, 38, 43, 0.06) !important;
+    }
+    .msg-row.user .chat-bubble {
+      background: var(--ink-dark) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 14px 14px 4px 14px !important;
+      box-shadow: none !important;
+    }
+    .msg-row.user .chat-bubble.streaming {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(191, 75, 53, 0.32) !important;
+    }
+    .live-dot {
+      background: var(--oxide) !important;
+    }
+    .replay-btn {
+      background: #FFFFFF !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.14) !important;
+      border-radius: 999px !important;
+    }
+    .replay-btn:hover {
+      background: var(--bg-cream) !important;
+      border-color: var(--oxide) !important;
+      color: var(--oxide) !important;
+    }
+    .fact-chip {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border: 1px solid rgba(34, 38, 43, 0.12) !important;
+      font-weight: 600 !important;
+    }
+
+    /* Helper photo cards inside journeys */
+    .helper-card {
+      background: var(--bg-cream) !important;
+      border: 1px solid rgba(34, 38, 43, 0.10) !important;
+      border-radius: 10px !important;
+      box-shadow: none !important;
+    }
+    .helper-card-title { color: var(--ink-dark) !important; font-weight: 700 !important; }
+    .helper-card-sub { color: var(--ink-muted) !important; }
+
+    /* Live voice listening / speaking bar — unified Warm Cream + Oxide Red wave */
+    .voice-live-bar,
+    .voice-live-bar.listening,
+    .voice-live-bar.speaking {
+      background: var(--bg-cream) !important;
+      color: var(--ink-dark) !important;
+      border: none !important;
+      border-top: 1px solid rgba(34, 38, 43, 0.10) !important;
+    }
+    .eq-waves span {
+      background: var(--oxide) !important;
+    }
+
+    /* Result checklist cards & primary Oxide Red print button */
+    .results-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(34, 38, 43, 0.12) !important;
+      border-left: 1px solid rgba(34, 38, 43, 0.12) !important;
+      border-radius: 14px !important;
+      box-shadow: 0 2px 8px -4px rgba(34, 38, 43, 0.06) !important;
+      color: var(--ink-dark) !important;
+    }
+    .scheme-item {
+      background: var(--bg-cream) !important;
+      border: 1px solid rgba(34, 38, 43, 0.10) !important;
+      border-left: 2px solid var(--ink-dark) !important;
+      border-radius: 10px !important;
+      padding: 10px 12px !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      align-items: flex-start !important;
+    }
+    .scheme-left { min-width: 0; width: 100%; }
+    .scheme-name { color: var(--ink-dark) !important; line-height: 1.35; }
+    .scheme-meta { color: var(--ink-muted) !important; line-height: 1.4; }
+    .scheme-amt { color: var(--oxide) !important; padding-left: 28px; text-align: left; font-size: 12px !important; }
+    .print-cta {
+      background: var(--oxide) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 999px !important;
+      box-shadow: 0 2px 6px rgba(191, 75, 53, 0.24) !important;
+      transition: background-color 160ms var(--ease-ed), transform 140ms var(--ease-ed) !important;
+    }
+    .print-cta:hover {
+      background: #A93E2A !important;
+      transform: translateY(-1px) !important;
+    }
+    .print-cta:active {
+      transform: scale(0.97) !important;
+    }
+    .print-guide-note {
+      background: var(--bg-cream) !important;
+      color: var(--ink-muted) !important;
+      border: 1px solid rgba(34, 38, 43, 0.10) !important;
+    }
+    .screen-bottom {
+      background: #FFFFFF !important;
+      color: var(--ink-muted) !important;
+      border-top: 1px solid rgba(34, 38, 43, 0.08) !important;
+      font-weight: 500 !important;
+    }
   </style>
 </head>
 <body>
   <div class="studio-page-slab">
-  <nav class="site-nav" aria-label="Primary Navigation">
-    <a class="nav-brand" href="../">
-      <div class="nav-logo-badge"><img class="nav-logo" src="./assets/logo.png?v=2" alt="Jan Sahayak logo" /></div>
-      <div>
-        <div class="nav-title">Jan Sahayak</div>
-        <div class="nav-sub">Sovereign Offline Legal-Aid</div>
-      </div>
+  <nav class="site-nav" aria-label="Simulator Navigation">
+    <a class="sim-back-link" href="../">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      <span>Back to Website</span>
     </a>
 
-    <div class="nav-links">
-      <a class="nav-link" href="../">Overview</a>
-      <a class="nav-link active" href="./">Kiosk Demo</a>
-      <a class="nav-link" href="../hardware/">3D Hardware</a>
-    </div>
+    <a class="sim-brand-center" href="../">
+      <div class="nav-logo-badge"><img class="nav-logo" src="./assets/logo.png?v=2" alt="Jan Sahayak logo" /></div>
+      <span>Jan Sahayak</span>
+    </a>
 
-    <div class="nav-right">
-      <a class="nav-cta" href="../hardware/">3D Hardware Studio →</a>
-    </div>
+    <button type="button" class="sim-controls-toggle" id="controls-toggle-btn" aria-expanded="false" aria-controls="controls-drawer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Controls</span>
+      <span id="turn-status" class="dock-step-badge" title="Interaction Turn">0/6</span>
+    </button>
   </nav>
 
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+
   <div class="studio-shell">
-    <!-- Left Prototype Testing Console (Stripe / Linear Clean Rail) -->
-    <aside class="test-rail">
+    <!-- Minimal Toggleable Slide-Over Controls Drawer (Closed by default) -->
+    <aside class="test-rail" id="controls-drawer" aria-label="Simulator Controls" aria-hidden="true">
       <div class="rail-hdr">
         <div class="rail-brand">
-          <strong>Jan Sahayak · Voice Simulator</strong>
-          <span>Interactive simulation — not connected to the physical kiosk</span>
+          <strong>Simulator Controls</strong>
+          <span>Browser simulation, offline voice clips</span>
         </div>
-        <span id="turn-status" class="dock-step-badge" title="Interaction Turn">0/6</span>
+        <button type="button" class="drawer-close-btn" id="controls-close-btn" aria-label="Close controls">×</button>
       </div>
 
       <div class="rail-sec">
@@ -1699,37 +2300,7 @@
     </div>
   </section>
 
-  <!-- FIELD JOURNEY PHOTO STORYBOARD -->
-  <section id="journey-stage" class="drawer-section hidden">
-    <div style="text-align:center;">
-      <h2 style="font-size:18px; font-weight:700; color:#ffffff;">Legal Aid Field Journey: Wall Hardware to Nyay Kendra Desk</h2>
-      <p style="font-size:13px; color:rgba(255,255,255,0.66); margin-top:4px;">Mounted flush outside the Legal Aid clinic so citizens start free case intake cleanly in voice, scan notices privately, and walk inside with their checklist slip.</p>
-    </div>
-    <div class="journey-grid">
-      <div class="journey-card">
-        <img src="assets/sq_hardware_wall.jpg" alt="Wall-mounted slim Jan Sahayak unit outside Legal Aid clinic" />
-        <div class="journey-card-body">
-          <h4>1. Front of Legal Aid Clinic</h4>
-          <p>Flush matte off-white unit outside the Nyay Kendra wall; citizens press the terracotta voice button to speak in Hindi, Maithili, Bhojpuri, or Surjapuri.</p>
-        </div>
-      </div>
-      <div class="journey-card">
-        <img src="assets/sq_doc_cam.jpg" alt="Document scanning and QR/OCR alignment" />
-        <div class="journey-card-body">
-          <h4>2. Notice &amp; Card Scan</h4>
-          <p>Holds eviction notices, contractor slips, or Aadhaar to the top pinhole camera; key details are extracted while photos are wiped immediately in RAM.</p>
-        </div>
-      </div>
-      <div class="journey-card">
-        <img src="assets/sq_safety_181.jpg" alt="Zero-fee Legal Aid desk counseling inside Nyay Kendra" />
-        <div class="journey-card-body">
-          <h4>3. Legal Aid Counsel Desk</h4>
-          <p>Carries the printed 80mm Hindi checklist slip straight inside to the Janman Legal Fellow &amp; 15100 panel advocate for zero-fee filing.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+      <p id="sim-stage-hint" class="sim-stage-hint">Press the red mic button to speak. Open <strong>Controls</strong> for case flows, dialects, and 3D view.</p>
     </main>
   </div>
   </div>
@@ -1737,92 +2308,92 @@
   <script src="assets/audio/manifest.js"></script>
   <script>
     const ICONS = {
-      pension: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M11 8c2 0 3 1 3 2.5S13 13 11 13h-1l4 5"/></svg>`,
-      ration: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 13h-11L5 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>`,
-      maternal: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M4 20v-2a5 5 0 015-5h1a5 5 0 015 5v2"/><circle cx="17.5" cy="10.5" r="2"/></svg>`,
-      house: `<svg width="20" height="20" fill="none" stroke="#0f766e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
-      help: `<svg width="20" height="20" fill="none" stroke="#d9531e" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>`
+      pension: `<svg width="20" height="20" fill="none" stroke="#22262B" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M11 8c2 0 3 1 3 2.5S13 13 11 13h-1l4 5"/></svg>`,
+      ration: `<svg width="20" height="20" fill="none" stroke="#22262B" stroke-width="1.9" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 13h-11L5 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg>`,
+      maternal: `<svg width="20" height="20" fill="none" stroke="#22262B" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M4 20v-2a5 5 0 015-5h1a5 5 0 015 5v2"/><circle cx="17.5" cy="10.5" r="2"/></svg>`,
+      house: `<svg width="20" height="20" fill="none" stroke="#22262B" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>`,
+      help: `<svg width="20" height="20" fill="none" stroke="#BF4B35" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></svg>`
     };
 
     const DIALECTS = {
       hi: {
         name: 'हिन्दी',
-        greet: 'नमस्ते दीदी! नीचे वाला गोल बटन दबाकर बोलें — मैं सुनकर आपकी सरकारी मदद बताऊँगी।',
+        greet: 'नमस्ते। नीचे लाल बटन दबाकर अपना सवाल बोलें। कोई जानकारी सहेजी नहीं जाती।',
         tap: 'बोलने के लिए नीचे गोल बटन दबाएं',
         talking: 'सुन रहे हैं — स्क्रीन पर लिखा जा रहा है...',
         camHint: 'बटन दबाकर सामने कैमरे के आगे कागज़ पकड़ें',
         alignMsg: 'कागज़ को चारों कोनों के बीच सीधा पकड़ें...',
         lockedMsg: 'बिल्कुल सही ✓ · उम्र व पता पढ़ा गया, फ़ोटो हटाई गई',
-        done: 'सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं',
-        printCue: 'सहायता पर्ची निकालने के लिए नीचे हरा बटन दबाएं:',
+        done: 'सहायता पर्ची निकालने के लिए नीचे लाल बटन दबाएं',
+        printCue: 'सहायता पर्ची निकालने के लिए नीचे लाल बटन दबाएं:',
         printBtn: 'सहायता पर्ची निकालें',
         printedHint: 'नीचे स्लॉट से पर्ची ले लें · और पूछने के लिए गोल बटन दबाएं',
         moreOrDone: 'क्या आपको कुछ और पूछना है या कोई और मदद चाहिए? पूछने के लिए गोल बटन फिर से दबाएं, या काम पूरा होने पर लाल बटन दबाएं।',
         askMoreBtn: 'और जानकारी पूछें',
         finishRedBtn: 'काम पूरा हुआ',
-        followUpUser: 'दीदी से कागज़ बनवाने के बाद मेरा काम कितने दिन में शुरू होगा?',
-        followUpAi: 'मोबिलाइज़र दीदी आज ही आपके कागज़ की अर्ज़ी लगवा देंगी — आमतौर पर 10 से 15 दिन में काम आगे बढ़ जाता है।',
-        goodbye: 'धन्यवाद दीदी! आपका यह सत्र पूरा हो गया है और आपकी कोई भी बात मशीन में सेव नहीं रखी गई है।',
+        followUpUser: 'आवेदन देने के बाद प्रक्रिया कितने दिन में शुरू होती है?',
+        followUpAi: 'आवेदन जमा होने के बाद सामान्यतः 10 से 15 दिन में प्रक्रिया आगे बढ़ती है।',
+        goodbye: 'सत्र पूरा हुआ। कोई जानकारी मशीन में सहेजी नहीं गई है।',
         endedHint: 'सत्र पूरा हुआ · नया शुरू करने के लिए गोल बटन दबाएं'
       },
       mai: {
         name: 'मैथिली',
-        greet: 'प्रणाम दीदी! नीचाँक गोल बटन दबा कऽ बाजू — हम अहाँक सरकारी मदद बतायब।',
+        greet: 'नमस्कार। नीचाँ लाल बटन दबा अपन सवाल बाजू। कोनो जानकारी सेव नहि होयत।',
         tap: 'बजबाक लेल नीचाँ गोल बटन दबाउ',
         talking: 'सुनि रहल छी — स्क्रीन पर लिखल जा रहल अछि...',
         camHint: 'बटन दबा कऽ ऊपर कैमरा सोझाँ कागज राखू',
         alignMsg: 'कागज केँ चारू कोनक बीच सीधा राखू...',
         lockedMsg: 'बिल्कुल सही ✓ · उम्र आ पता पढ़ल गेल, फ़ोटो हटा देल गेल',
-        done: 'सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ',
-        printCue: 'सहायता पर्ची निकालबाक लेल नीचाँ हरियर बटन दबाउ:',
+        done: 'सहायता पर्ची निकालबाक लेल स्क्रीन पर लाल बटन दबाउ',
+        printCue: 'सहायता पर्ची निकालबाक लेल नीचाँ लाल बटन दबाउ:',
         printBtn: 'सहायता पर्ची निकालू',
         printedHint: 'नीचाँ स्लॉट सँ पर्ची लिअ · आर पूछबाक लेल गोल बटन दबाउ',
         moreOrDone: 'की अहाँ केँ किछु आर पूछबाक अछि वा कोनो आर मदद चाही? पूछबाक लेल गोल बटन फेर दबाउ, वा काम पूरा भेला पर लाल बटन दबाउ।',
         askMoreBtn: 'आर जानकारी पूछू',
         finishRedBtn: 'काम पूरा भेल',
-        followUpUser: 'दीदी सँ कागज बनबेला केँ बाद हमर काम कतेक दिन मे शुरू होयत?',
-        followUpAi: 'मोबिलाइज़र दीदी आइये अहाँक कागजक अर्जी लगवा देताह — आम तौर पर 10 सँ 15 दिन मे काम आगू बढ़ि जाइत अछि।',
-        goodbye: 'धन्यवाद दीदी! अहाँक ई सत्र पूरा भऽ गेल अछि आ कोनो बात मशीन मे सेव नहि राखल गेल अछि।',
+        followUpUser: 'आवेदन देलाक बाद प्रक्रिया कतेक दिन मे शुरू होयत?',
+        followUpAi: 'आवेदन जमा भेलाक बाद सामान्यतः 10 सँ 15 दिन मे प्रक्रिया आगू बढ़ैत अछि।',
+        goodbye: 'सत्र पूरा भेल। कोनो जानकारी सेव नहि कयल गेल अछि।',
         endedHint: 'सत्र पूरा भेल · नव शुरू करबाक लेल गोल बटन दबाउ'
       },
       bho: {
         name: 'भोजपुरी',
-        greet: 'प्रणाम दीदी! नीचे वाला गोल बटन दबा के बोलीं — हम रउआ सरकारी मदद बताइब।',
+        greet: 'नमस्कार। नीचे लाल बटन दबा के आपन सवाल बोलीं। कवनो जानकारी सेव ना होई।',
         tap: 'बोले खातिर नीचे गोल बटन दबाईं',
         talking: 'सुनत बानी — स्क्रीन प लिखा रहल बा...',
         camHint: 'बटन दबा के ऊपर कैमरा के सामने कागज पकड़ीं',
         alignMsg: 'कागज के चारों कोना के बीच सीधा पकड़ीं...',
         lockedMsg: 'बिल्कुल ठीक ✓ · उमिर आ पता पढ़ल गइल, फ़ोटो हटा दिहल गइल',
-        done: 'सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं',
-        printCue: 'सहायता पर्ची निकाले खातिर नीचे हरियर बटन दबाईं:',
+        done: 'सहायता पर्ची निकाले खातिर स्क्रीन प लाल बटन दबाईं',
+        printCue: 'सहायता पर्ची निकाले खातिर नीचे लाल बटन दबाईं:',
         printBtn: 'सहायता पर्ची निकालीं',
         printedHint: 'नीचे स्लॉट से पर्ची ले लीं · आउर पूछे खातिर गोल बटन दबाईं',
         moreOrDone: 'का रउआ कुछ अउरी पूछे के बा भा कवनो अउरी मदद चाहीं? पूछे खातिर गोल बटन फिर दबाईं, भा काम पूरा होखे प लाल बटन दबाईं।',
         askMoreBtn: 'अउरी जानकारी पूछीं',
         finishRedBtn: 'काम पूरा भइल',
-        followUpUser: 'दीदी से कागज बनवला के बाद हमर काम कतना दिन में शुरू होई?',
-        followUpAi: 'मोबिलाइज़र दीदी आज ही रउआ कागज के अर्जी लगवा दीहें — आम तौर प 10 से 15 दिन में काम आगे बढ़ जाला।',
-        goodbye: 'धन्यवाद दीदी! रउआ ई सत्र पूरा हो गइल बा आ कवनो बात मशीन में सेव नइखे रखल गइल।',
+        followUpUser: 'आवेदन देला के बाद प्रक्रिया कतना दिन में शुरू होई?',
+        followUpAi: 'आवेदन जमा भइला के बाद सामान्यतः 10 से 15 दिन में प्रक्रिया आगे बढ़ेला।',
+        goodbye: 'सत्र पूरा भइल। कवनो जानकारी सेव नइखे कइल गइल।',
         endedHint: 'सत्र पूरा भइल · नया शुरू करे खातिर गोल बटन दबाईं'
       },
       sur: {
         name: 'सुरजापुरी',
-        greet: 'प्रणाम दीदी! नीचे वाला गोल बटन टिपि के कहा — मुई तोक सरकारी मदद बतामु।',
+        greet: 'नमस्कार। नीचे लाल बटन टिपि के अपन सवाल कहा। कोनो जानकारी सेव नाय हबे।',
         tap: 'कहिबा तने नीचे गोल बटन टिपा',
         talking: 'सुनि छु — स्क्रीन ते लिखा हय छे...',
         camHint: 'बटन टिपि के ऊपर कैमरा आगू कागज धरा',
         alignMsg: 'कागज के चारू कोना के बीच सीधा धरा...',
         lockedMsg: 'एकदम ठीक ✓ · उमर आर पता पढ़ा गेल, फ़ोटो हटाय देल गेल',
-        done: 'सहायता पर्ची निकालबा तने स्क्रीन ते सबुज बटन टिपा',
-        printCue: 'सहायता पर्ची निकालबा तने नीचे सबुज बटन टिपा:',
+        done: 'सहायता पर्ची निकालबा तने स्क्रीन ते लाल बटन टिपा',
+        printCue: 'सहायता पर्ची निकालबा तने नीचे लाल बटन टिपा:',
         printBtn: 'सहायता पर्ची निकाला',
         printedHint: 'नीचे स्लॉट से पर्ची ला · आर पूछबा तने गोल बटन टिपा',
         moreOrDone: 'की तोक कुछ आर पूछबा छे या कोनो आर मदद चही? पूछबा तने गोल बटन फेर टिपा, या काम पूरा हले लाल बटन टिपा।',
         askMoreBtn: 'आर जानकारी पूछा',
         finishRedBtn: 'काम पूरा हेल',
-        followUpUser: 'दीदी से कागज बनाबा के बाद मोर काम केतना दिन ते शुरू हबे?',
-        followUpAi: 'मोबिलाइज़र दीदी आज ही तोर कागज के अर्जी लगाय देबे — आम तौर ते 10 से 15 दिन ते काम आगू बढ़ि जाछे।',
-        goodbye: 'धन्यवाद दीदी! तोर ई सत्र पूरा हय गेल छे आर कोनो कथा मशीन ते सेव नाय रखल गेल छे।',
+        followUpUser: 'आवेदन देला के बाद प्रक्रिया केतना दिन ते शुरू हबे?',
+        followUpAi: 'संबंधित कार्यालय में आवेदन जमा होने के बाद सामान्यतः 10 से 15 दिन में प्रक्रिया आगे बढ़ती है।',
+        goodbye: 'सत्र पूरा हुआ। कोई जानकारी सहेजी नहीं गई है।',
         endedHint: 'सत्र पूरा हेल · नया शुरू करबा तने गोल बटन टिपा'
       }
     };
@@ -1835,20 +2406,20 @@
           {
             speaker: 'user',
             text: {
-              hi: 'दीदी, ठेकेदार ने तीन महीने की मज़दूरी रोक ली है और मालिक घर खाली करने की धमकी दे रहा है — मेरे पास वकील के पैसे नहीं हैं।',
-              mai: 'दीदी, ठेकेदार तीन मासक मजूरी रोकि लेलक आ मालिक घर खाली करबाक धमकी दैत अछि — हमरा लग वकीलक पैसा नहि अछि।',
-              bho: 'दीदी, ठेकेदार तीन महीना के मजूरी रोक लेले बा आ मालिक घर खाली करावे के धमकी देत बा — हमरा लगे वकील खातिर पइसा नइखे।',
-              sur: 'दीदी, ठेकेदार तीन मास के हाजिरा रोक लिस आर मालिक घर खाली करे के धमकी देय छे — मोर लगे वकील खातिर टाका नाय छे।'
+              hi: 'ठेकेदार ने तीन महीने की मज़दूरी रोक ली है और मालिक घर खाली करने की धमकी दे रहा है — मेरे पास वकील के पैसे नहीं हैं।',
+              mai: 'ठेकेदार तीन मासक मजूरी रोकि लेलक आ मालिक घर खाली करबाक धमकी दैत अछि — हमरा लग वकीलक पैसा नहि अछि।',
+              bho: 'ठेकेदार तीन महीना के मजूरी रोक लेले बा आ मालिक घर खाली करावे के धमकी देत बा — हमरा लगे वकील खातिर पइसा नइखे।',
+              sur: 'ठेकेदार तीन मास के हाजिरा रोक लिस आर मालिक घर खाली करे के धमकी देय छे — मोर लगे वकील खातिर टाका नाय छे।'
             },
             tags: ['मज़दूरी बकाया (3 माह)', 'बेदखली की धमकी', '₹0 वकील खर्च']
           },
           {
             speaker: 'assistant',
             text: {
-              hi: 'घबराएं नहीं दीदी, यह मशीन जनमन न्याय केंद्र के बाहर ही लगी है। मुफ़्त सरकारी वकील आपका हक़ है — अगर नोटिस या कोई काम की पर्ची है, तो ऊपर कैमरे के सामने सीधा दिखाएं।',
-              mai: 'चिनता नहि करू दीदी, ई मशीन जनमन न्याय केंद्रक बाहर लागल अछि। मुफ़्त वकील अहाँक हक़ अछि — जँ कोनो नोटिस वा मजूरीक कागज अछि तँ ऊपर कैमरा सोझाँ देखाउ।',
-              bho: 'घबराईं मत दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल बा। मुफ़्त वकील रउआ हक ह — अगर कवनो नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने देखाईं।',
-              sur: 'चिंता नाय कर दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल छे। मुफ़्त वकील तोर हक छे — यदि कोनो नोटिस चाहे कागज छे त ऊपर कैमरा आगू देखा।'
+              hi: 'मुफ़्त सरकारी वकील की मदद कानूनी अधिकार है। क्या आपके पास लिखित नोटिस या काम की पर्ची है?',
+              mai: 'मुफ़्त सरकारी वकीलक मदद कानूनी अधिकार अछि। की अहाँ लग लिखित नोटिस वा कामक पर्ची अछि?',
+              bho: 'मुफ़्त सरकारी वकील के मदद कानूनी अधिकार ह। का रउआ लगे लिखित नोटिस भा काम के पर्ची बा?',
+              sur: 'मुफ़्त सरकारी वकील के मदद कानूनी अधिकार छे। की तोर लगे लिखित नोटिस या काम के पर्ची छे?'
             },
             helper: {
               src: 'assets/sq_hardware_wall.jpg',
@@ -1879,10 +2450,10 @@
           {
             speaker: 'assistant',
             text: {
-              hi: 'सब कुछ साफ मिल गया दीदी। क्या आपने पहले थाने या लेबर ऑफिस में कोई शिकायत लिखवाई है?',
-              mai: 'सभ बात नीक सँ मिल गेल दीदी। की अहाँ पहिने थाना वा लेबर ऑफिस मे कोनो शिकायत लिखौने छी?',
-              bho: 'सब बात साफ मिल गइल दीदी। का रउआ पहिले थाना भा लेबर ऑफिस में कवनो शिकायत लिखवनी ह?',
-              sur: 'सब बात साफ मिलि गेल दीदी। की तुई आगे थाना चाहे लेबर ऑफिस ते कोनो शिकायत लिखाइ छे?'
+              hi: 'जानकारी दर्ज हुई। क्या आपने पहले थाने या श्रम विभाग में शिकायत दी है?',
+              mai: 'जानकारी दर्ज भेल। की अहाँ पहिने थाना वा श्रम विभाग मे शिकायत देने छी?',
+              bho: 'जानकारी दर्ज भइल। का रउआ पहिले थाना भा श्रम विभाग में शिकायत देनी ह?',
+              sur: 'जानकारी दर्ज हेल। की तुई आगे थाना या श्रम विभाग ते शिकायत देली छे?'
             }
           },
           {
@@ -1896,10 +2467,10 @@
           }
         ],
         spokenResult: {
-          hi: 'आपको जनमन न्याय केंद्र और सरकारी लीगल एड से मुफ़्त वकील, बकाया मज़दूरी का दावा और घर खाली कराने से रोकने की अर्ज़ी पक्का मिलेगी। अब कानूनी सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
-          mai: 'अहाँ केँ जनमन न्याय केंद्र आ सरकारी लीगल एड सँ मुफ़्त वकील, बकाया मजूरी आ घर बचेबाक अर्जी पक्का भेटत। आब कानूनी सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
-          bho: 'रउआ जनमन न्याय केंद्र आ सरकारी लीगल एड से मुफ़्त वकील, बकाया मजूरी आ घर बचावे के अर्जी पक्का मिली। अब कानूनी सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
-          sur: 'तोक जनमन न्याय केंद्र आर सरकारी लीगल एड से मुफ़्त वकील, बकाया हाजिरा आर घर बचाबा के अर्जी पक्का मिलि। अब कानूनी सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+          hi: 'उपलब्ध जानकारी: जिला लीगल एड (15100) से मुफ़्त सलाह और बकाया मज़दूरी दावे की प्रक्रिया उपलब्ध है। पर्ची लेने के लिए नीचे लाल बटन दबाएं।',
+          mai: 'अहाँ केँ जनमन न्याय केंद्र आ सरकारी लीगल एड सँ मुफ़्त वकील, बकाया मजूरी आ घर बचेबाक अर्जी पक्का भेटत। आब कानूनी सहायता पर्ची निकालबाक लेल स्क्रीन पर लाल बटन दबाउ।',
+          bho: 'रउआ जनमन न्याय केंद्र आ सरकारी लीगल एड से मुफ़्त वकील, बकाया मजूरी आ घर बचावे के अर्जी मिलने की जांची। अब कानूनी सहायता पर्ची निकाले खातिर स्क्रीन प लाल बटन दबाईं।',
+          sur: 'तोक जनमन न्याय केंद्र आर सरकारी लीगल एड से मुफ़्त वकील, बकाया हाजिरा आर घर बचाबा के अर्जी मिलने की जांचि। अब कानूनी सहायता पर्ची निकालबा खातिर स्क्रीन ते लाल बटन दबा।'
         },
         postPrintGuide: {
           hi: 'आपकी कानूनी सहायता पर्ची नीचे से निकल आई है, इसे ले लें। अब यह पर्ची और अपना नोटिस लेकर सामने जनमन न्याय केंद्र (लीगल एड) के अंदर जाइए — वहां बैठे वकील और लीगल फ़ेलो आज ही बिना किसी फ़ीस के आपकी अर्ज़ी लिखेंगे।',
@@ -1929,13 +2500,13 @@
           sur: 'की वकील चाहे कोर्ट के कागज बनाबा ते कोनो फ़ीस चाहे खर्चा लागी?'
         },
         followUpAi: {
-          hi: 'बिल्कुल नहीं दीदी! जनमन न्याय केंद्र और सरकारी लीगल एड 15100 से वकील, टाइपिंग और कोर्ट अर्ज़ी सब पूरी तरह मुफ़्त है — किसी को एक रुपया नहीं देना है।',
-          mai: 'बिल्कुल नहि दीदी! जनमन न्याय केंद्र आ सरकारी लीगल एड 15100 सँ वकील आ अर्जी सभटा मुफ़्त अछि — किनको एक रुपया नहि देबाक अछि।',
-          bho: 'बिल्कुल ना दीदी! जनमन न्याय केंद्र आ सरकारी लीगल एड 15100 से वकील, टाइपिंग आ अर्जी सब मुफ़्त बा — केहू के एक रुपया नइखे देवे के।',
-          sur: 'एकदम नाय दीदी! जनमन न्याय केंद्र आर सरकारी लीगल एड 15100 से वकील, टाइपिंग आर अर्जी सब मुफ़्त छे — काहू के एक टाका नाय देबा छे।'
+          hi: 'सरकारी लीगल एड (15100) के तहत पात्र आवेदकों के लिए सलाह और अर्ज़ी में कोई सरकारी फ़ीस नहीं लगती।',
+          mai: 'सरकारी लीगल एड (15100) सँ पात्र आवेदक लेल सलाह आ अर्जी मे कोनो सरकारी फ़ीस नहि लगैत अछि।',
+          bho: 'सरकारी लीगल एड (15100) से पात्र आवेदक खातिर सलाह आ अर्जी में कवनो सरकारी फ़ीस ना लागेला।',
+          sur: 'सरकारी लीगल एड (15100) से पात्र आवेदक खातिर सलाह आर अर्जी ते कोनो सरकारी फ़ीस नाय लागे छे।'
         },
         results: [
-          { icon: 'help', status: 'मुफ़्त · पक्का अधिकार', ok: true, name: 'जनमन न्याय केंद्र व जिला लीगल एड वकील (DLSA 15100)', amount: '₹0 फ़ीस', meta: 'पूर्णिया लीगल एड फ़ेलो व पैनल वकील · बिना खर्च केस व सलाह' },
+          { icon: 'help', status: 'निःशुल्क सहायता · 15100', ok: true, name: 'जनमन न्याय केंद्र व जिला लीगल एड वकील (DLSA 15100)', amount: '₹0 फ़ीस', meta: 'पूर्णिया लीगल एड फ़ेलो व पैनल वकील · बिना खर्च केस व सलाह' },
           { icon: 'pension', status: 'अर्ज़ी तैयार होगी', ok: true, name: 'बकाया मज़दूरी दावा व बेदखली रोक (स्टे) अर्ज़ी', amount: 'पूरा बकाया + घर सुरक्षा', meta: 'लेबर ऑफिस व सिविल कोर्ट में मुफ़्त नोटिस और पैरवी' }
         ],
         note: 'यह मशीन जनमन न्याय केंद्र के बाहर लगी है — गोपनीय कागज़ स्कैन के बाद तुरंत हटा दिए जाते हैं।',
@@ -1958,10 +2529,10 @@
           {
             speaker: 'assistant',
             text: {
-              hi: 'समझ गई दीदी। अगर आधार या बड़ा कागज़ साथ है, तो ऊपर वाले कैमरे के सामने सीधा पकड़ें।',
-              mai: 'बुझि गेलहुँ दीदी। जँ आधार वा पैघ कागज संग अछि, तँ ऊपर कैमराक सोझाँ सीधा राखू।',
-              bho: 'समझ गइनी दीदी। अगर आधार भा बड़ कागज बा, त ऊपर कैमरा के सामने सीधा पकड़ीं।',
-              sur: 'बुझि गेनु दीदी। यदि आधार या बड़का कागज छे, त ऊपर कैमरा के आगू सीधा धरा।'
+              hi: 'यदि आधार कार्ड साथ है, तो ऊपर कैमरे के सामने रखें।',
+              mai: 'यदि आधार कार्ड संग अछि, तँ ऊपर कैमराक सोझाँ राखू।',
+              bho: 'अगर आधार कार्ड साथ बा, त ऊपर कैमरा के सामने राखीं।',
+              sur: 'यदि आधार कार्ड साथ छे, त ऊपर कैमरा के आगू धरा।'
             },
             helper: {
               src: 'assets/sq_doc_cam.jpg',
@@ -1992,7 +2563,7 @@
           {
             speaker: 'assistant',
             text: {
-              hi: 'बहुत अच्छा। क्या रहने का कागज़ और पति का मृत्यु प्रमाण पत्र बना हुआ है?',
+              hi: 'उम्र 62 वर्ष और पूर्णिया दर्ज हुआ। क्या निवास और मृत्यु प्रमाण पत्र बने हुए हैं?',
               mai: 'बहुत नीक। की रहबाक कागज आ मृत्यु प्रमाण पत्र बनल अछि?',
               bho: 'बहुत बढ़िया। का रहे वाला कागज आ मृत्यु प्रमाण पत्र बनल बा?',
               sur: 'खूब भला। की रहे वाला कागज आर मृत्यु प्रमाण पत्र बनल आछे?'
@@ -2009,24 +2580,24 @@
           }
         ],
         spokenResult: {
-          hi: 'आपको विधवा पेंशन और नया राशन कार्ड पक्का मिलेगा। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
-          mai: 'अहाँ केँ विधवा पेंशन आ नया राशन कार्ड पक्का भेटत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
-          bho: 'रउआ विधवा पेंशन आ नया राशन कार्ड पक्का मिली। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
-          sur: 'तोक विधवा पेंशन आर नया राशन कार्ड पक्का मिलि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+          hi: 'विधवा पेंशन और नए राशन कार्ड की प्रक्रिया के आवश्यक कागज़ नीचे सूची में हैं। पर्ची लेने के लिए नीचे लाल बटन दबाएं।',
+          mai: 'अहाँ केँ विधवा पेंशन आ नया राशन कार्ड पक्का भेटत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर लाल बटन दबाउ।',
+          bho: 'रउआ विधवा पेंशन आ नया राशन कार्ड मिलने की जांची। अब सहायता पर्ची निकाले खातिर स्क्रीन प लाल बटन दबाईं।',
+          sur: 'तोक विधवा पेंशन आर नया राशन कार्ड मिलने की जांचि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते लाल बटन दबा।'
         },
         postPrintGuide: {
-          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे ले लें। यह पर्ची और अपने कागज़ की फ़ोटो कॉपी लेकर जनमन दीदी या पास के प्रखंड कार्यालय (ब्लॉक) जाइए — वहाँ इसी पर्ची से आपका फ़ॉर्म भर दिया जाएगा।',
-          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, एकरा लऽ लिअ। ई पर्ची आ कागज़क फ़ोटो कॉपी लऽ केँ जनमन दीदी वा प्रखंड कार्यालय जाउ — ओतऽ अही पर्ची सँ फ़ॉर्म भरि देल जायत।',
-          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, एकरा ले लीं। ई पर्ची आ कागज़ के कॉपी ले के जनमन दीदी चाहे ब्लॉक ऑफिस जाईं — उहाँ एही पर्ची से फ़ॉर्म भरा जाई।',
-          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, ईटा ले ले। ई पर्ची आर कागज़ के कॉपी ले के जनमन दीदी चाहे ब्लॉक ऑफिस जा — उहाँ यही पर्ची से फ़ॉर्म भरी देबे।'
+          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे ले लें। यह पर्ची और अपने कागज़ की फ़ोटो कॉपी लेकर कानूनी सहायता कार्यकर्ता या पास के प्रखंड कार्यालय (ब्लॉक) जाइए — वहाँ इसी पर्ची से आपका फ़ॉर्म भर दिया जाएगा।',
+          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, एकरा लऽ लिअ। ई पर्ची आ कागज़क फ़ोटो कॉपी लऽ केँ सहायता कार्यकर्ता वा प्रखंड कार्यालय जाउ — ओतऽ अही पर्ची सँ फ़ॉर्म भरि देल जायत।',
+          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, एकरा ले लीं। ई पर्ची आ कागज़ के कॉपी ले के सहायता कार्यकर्ता चाहे ब्लॉक ऑफिस जाईं — उहाँ एही पर्ची से फ़ॉर्म भरा जाई।',
+          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, ईटा ले ले। ई पर्ची आर कागज़ के कॉपी ले के सहायता कार्यकर्ता चाहे ब्लॉक ऑफिस जा — उहाँ यही पर्ची से फ़ॉर्म भरी देबे।'
         },
         postHelper: {
           src: 'assets/sq_rtps_counter.jpg',
           title: {
-            hi: 'कहाँ जाना है: जनमन दीदी या ब्लॉक (RTPS) काउंटर',
-            mai: 'कतऽ जायब: जनमन दीदी वा ब्लॉक (RTPS) काउंटर',
-            bho: 'कहाँ जाईं: जनमन दीदी चाहे ब्लॉक (RTPS) काउंटर',
-            sur: 'कहाँ जाबे: जनमन दीदी चाहे ब्लॉक (RTPS) काउंटर'
+            hi: 'कहाँ जाना है: कानूनी सहायता कार्यकर्ता या ब्लॉक (RTPS) काउंटर',
+            mai: 'कतऽ जायब: सहायता कार्यकर्ता वा ब्लॉक (RTPS) काउंटर',
+            bho: 'कहाँ जाईं: सहायता कार्यकर्ता चाहे ब्लॉक (RTPS) काउंटर',
+            sur: 'कहाँ जाबे: सहायता कार्यकर्ता चाहे ब्लॉक (RTPS) काउंटर'
           },
           sub: {
             hi: 'सहायता पर्ची लेकर यहाँ जाएं — आपका फ़ॉर्म यहीं भरा जाएगा',
@@ -2036,8 +2607,8 @@
           }
         },
         results: [
-          { icon: 'pension', status: 'पक्का मिलेगा', ok: true, name: 'विधवा पेंशन (इंदिरा गांधी / लक्ष्मीबाई)', amount: '₹400–₹1,100/माह', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · मृत्यु कागज़ व पासबुक' },
-          { icon: 'ration', status: 'पक्का मिलेगा', ok: true, name: 'नया राशन कार्ड', amount: '5–35 किग्रा/माह', meta: 'ब्लॉक काउंटर · रहने व आमदनी का कागज़ (दीदी मदद करेंगी)' }
+          { icon: 'pension', status: 'पात्रता जांच', ok: true, name: 'विधवा पेंशन (इंदिरा गांधी / लक्ष्मीबाई)', amount: '₹400–₹1,100/माह', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · मृत्यु कागज़ व पासबुक' },
+          { icon: 'ration', status: 'पात्रता जांच', ok: true, name: 'नया राशन कार्ड', amount: '5–35 किग्रा/माह', meta: 'ब्लॉक काउंटर · रहने व आमदनी का कागज़ (सहायता केंद्र पर मार्गदर्शन)' }
         ],
         note: '62 साल की उम्र से माँ-बच्चे वाली योजनाएं अपने-आप हटा दी गईं।',
         missing: ['रहने का कागज़ (निवास)', 'पति का मृत्यु कागज़']
@@ -2059,18 +2630,18 @@
           {
             speaker: 'assistant',
             text: {
-              hi: 'कोई बात नहीं दीदी, बिना कागज़ के भी पूरी मदद दिखेगी। क्या आपका मज़दूर कार्ड अभी चालू है?',
-              mai: 'कोनो बात नहि दीदी, बिना कार्ड केँ सेहो मदद देखायब। की अहाँक मजूर कार्ड चालू अछि?',
-              bho: 'कवनो बात नइखे दीदी, बिना कागज़ के भी मदद दिखी। का रउआ मज़दूर कार्ड अभी चालू बा?',
-              sur: 'कोनो बात नाय दीदी, बिना कागज के भी मदद देखाबे। की तोर मज़दूर कार्ड अभी चालू आछे?'
+              hi: 'बिना कागज़ के भी प्रारंभिक जानकारी उपलब्ध है। क्या आपका मज़दूर कार्ड अभी सक्रिय है?',
+              mai: 'बिना कागजक सेहो जानकारी उपलब्ध अछि। की अहाँक मजूर कार्ड सक्रिय अछि?',
+              bho: 'बिना कागज़ के भी जानकारी उपलब्ध बा। का रउआ मज़दूर कार्ड सक्रिय बा?',
+              sur: 'बिना कागज के भी जानकारी उपलब्ध छे। की तोर मज़दूर कार्ड सक्रिय छे?'
             },
             helper: {
               src: 'assets/sq_anganwadi.jpg',
               title: {
-                hi: 'मदद तस्वीर: आंगनवाड़ी दीदी और जच्चा-बच्चा कार्ड',
-                mai: 'मदद फोटो: आंगनवाड़ी दीदी आ जच्चा-बच्चा कार्ड',
-                bho: 'मदद फोटो: आंगनवाड़ी दीदी आ जच्चा-बच्चा कार्ड',
-                sur: 'मदद फोटो: आंगनवाड़ी दीदी आर जच्चा-बच्चा कार्ड'
+                hi: 'मदद तस्वीर: आंगनवाड़ी कार्यकर्ता और जच्चा-बच्चा कार्ड',
+                mai: 'मदद फोटो: आंगनवाड़ी कार्यकर्ता आ जच्चा-बच्चा कार्ड',
+                bho: 'मदद फोटो: आंगनवाड़ी कार्यकर्ता आ जच्चा-बच्चा कार्ड',
+                sur: 'मदद फोटो: आंगनवाड़ी कार्यकर्ता आर जच्चा-बच्चा कार्ड'
               },
               sub: {
                 hi: 'मातृ वंदना ₹5,000 के लिए बस यह गुलाबी कार्ड काम आता है',
@@ -2091,24 +2662,24 @@
           }
         ],
         spokenResult: {
-          hi: 'आपको मातृ वंदना योजना में पाँच हज़ार रुपये पक्का मिलेंगे, और मज़दूर कार्ड जांच के बाद पच्चीस हज़ार की मदद मिल सकती है। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
-          mai: 'अहाँ केँ मातृ वंदना मे पाँच हजार रुपया पक्का भेटत, आ मजूर कार्ड जाँचक बाद पच्चीस हजार मिलि सकैत अछि। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
-          bho: 'रउआ मातृ वंदना में पाँच हजार रुपया पक्का मिली, आ मज़दूर कार्ड जांच के बाद पच्चीस हजार मिल सकेला। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
-          sur: 'तोक मातृ वंदना ते पाँच हजार टाका पक्का मिलि, आर मज़दूर कार्ड जांच के बाद पच्चीस हजार मिलि पारि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+          hi: 'मातृ वंदना योजना (₹5,000) की जानकारी उपलब्ध है। मज़दूर कार्ड की पुष्टि के बाद अतिरिक्त सहायता की पात्रता जाँची जाएगी। पर्ची के लिए नीचे लाल बटन दबाएं।',
+          mai: 'अहाँ केँ मातृ वंदना मे पाँच हजार रुपया पक्का भेटत, आ मजूर कार्ड जाँचक बाद पच्चीस हजार मिलि सकैत अछि। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर लाल बटन दबाउ।',
+          bho: 'रउआ मातृ वंदना में पाँच हजार रुपया मिलने की जांची, आ मज़दूर कार्ड जांच के बाद पच्चीस हजार मिल सकेला। अब सहायता पर्ची निकाले खातिर स्क्रीन प लाल बटन दबाईं।',
+          sur: 'तोक मातृ वंदना ते पाँच हजार टाका मिलने की जांचि, आर मज़दूर कार्ड जांच के बाद पच्चीस हजार मिलि पारि। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते लाल बटन दबा।'
         },
         postPrintGuide: {
-          hi: 'आपकी सहायता पर्ची निकल आई है, नीचे से उठा लें। यह पर्ची और अपना जच्चा-बच्चा कार्ड लेकर आंगनवाड़ी दीदी या जनमन दीदी को दिखाएं — मज़दूर कार्ड की आगे की जांच भी ब्लॉक से करवा दी जाएगी।',
-          mai: 'अहाँक सहायता पर्ची निकलि आयल अछि, नीचाँ सँ लऽ लिअ। ई पर्ची आ जच्चा-बच्चा कार्ड लऽ केँ आंगनवाड़ी वा जनमन दीदी केँ देखाउ — मजूर कार्डक जाँच सेहो ब्लॉक सँ भऽ जायत।',
-          bho: 'रउआ सहायता पर्ची निकल गइल बा, नीचे से उठा लीं। ई पर्ची आ जच्चा-बच्चा कार्ड ले के आंगनवाड़ी भा जनमन दीदी के देखाईं — मज़दूर कार्ड के जांच भी ब्लॉक से हो जाई।',
-          sur: 'तोर सहायता पर्ची निकलि आयल छे, नीचे से उठा ले। ई पर्ची आर जच्चा-बच्चा कार्ड ले के आंगनवाड़ी चाहे जनमन दीदी के देखा — मज़दूर कार्ड के जांच भी ब्लॉक से होय जाबे।'
+          hi: 'आपकी सहायता पर्ची निकल आई है, नीचे से उठा लें। यह पर्ची और अपना जच्चा-बच्चा कार्ड लेकर आंगनवाड़ी कार्यकर्ता या सहायता केंद्र को दिखाएं — मज़दूर कार्ड की आगे की जांच भी ब्लॉक से करवा दी जाएगी।',
+          mai: 'अहाँक सहायता पर्ची निकलि आयल अछि, नीचाँ सँ लऽ लिअ। ई पर्ची आ जच्चा-बच्चा कार्ड लऽ केँ आंगनवाड़ी वा सहायता कार्यकर्ता केँ देखाउ — मजूर कार्डक जाँच सेहो ब्लॉक सँ भऽ जायत।',
+          bho: 'रउआ सहायता पर्ची निकल गइल बा, नीचे से उठा लीं। ई पर्ची आ जच्चा-बच्चा कार्ड ले के आंगनवाड़ी भा सहायता कार्यकर्ता के देखाईं — मज़दूर कार्ड के जांच भी ब्लॉक से हो जाई।',
+          sur: 'तोर सहायता पर्ची निकलि आयल छे, नीचे से उठा ले। ई पर्ची आर जच्चा-बच्चा कार्ड ले के आंगनवाड़ी चाहे सहायता कार्यकर्ता के देखा — मज़दूर कार्ड के जांच भी ब्लॉक से होय जाबे।'
         },
         postHelper: {
           src: 'assets/sq_rtps_counter.jpg',
           title: {
-            hi: 'कहाँ जाना है: आंगनवाड़ी केंद्र या जनमन / ब्लॉक दीदी',
-            mai: 'कतऽ जायब: आंगनवाड़ी केंद्र वा जनमन / ब्लॉक दीदी',
-            bho: 'कहाँ जाईं: आंगनवाड़ी केंद्र चाहे जनमन / ब्लॉक दीदी',
-            sur: 'कहाँ जाबे: आंगनवाड़ी केंद्र चाहे जनमन / ब्लॉक दीदी'
+            hi: 'कहाँ जाना है: आंगनवाड़ी केंद्र या सहायता केंद्र / ब्लॉक काउंटर',
+            mai: 'कतऽ जायब: आंगनवाड़ी केंद्र वा सहायता केंद्र / ब्लॉक काउंटर',
+            bho: 'कहाँ जाईं: आंगनवाड़ी केंद्र चाहे सहायता केंद्र / ब्लॉक काउंटर',
+            sur: 'कहाँ जाबे: आंगनवाड़ी केंद्र चाहे सहायता केंद्र / ब्लॉक काउंटर'
           },
           sub: {
             hi: 'पर्ची दिखाकर ₹5,000 मातृ वंदना व मज़दूर कार्ड जांच दोनों पाएं',
@@ -2118,7 +2689,7 @@
           }
         },
         results: [
-          { icon: 'maternal', status: 'पक्का मिलेगा', ok: true, name: 'प्रधानमंत्री मातृ वंदना योजना', amount: '₹5,000', meta: 'पास का आंगनवाड़ी · जच्चा-बच्चा कार्ड व बैंक पासबुक' },
+          { icon: 'maternal', status: 'पात्रता जांच', ok: true, name: 'प्रधानमंत्री मातृ वंदना योजना', amount: '₹5,000', meta: 'पास का आंगनवाड़ी · जच्चा-बच्चा कार्ड व बैंक पासबुक' },
           { icon: 'pension', status: 'जांच के बाद संभव', ok: false, name: 'मज़दूर कार्ड वाली बच्चे के जन्म की मदद', amount: '₹25,000', meta: 'मज़दूर कार्ड चालू होने की जांच के बाद मिलेगा' }
         ],
         note: 'कोई कागज़ न होने पर भी आपका नाम किसी मदद से काटा नहीं गया।',
@@ -2141,10 +2712,10 @@
           {
             speaker: 'assistant',
             text: {
-              hi: 'भीड़ के शोर से ठीक सुनाई नहीं दिया दीदी — एक बार फिर बोलें, क्या आपका पक्का घर नहीं है?',
-              mai: 'भीड़ सँ नीक सँ नहि सुनल गेल दीदी — एक बेर फेर बाजू, की अहाँक पक्का घर नहि अछि?',
-              bho: 'भीड़ से ठीक से ना सुनाइल दीदी — एक बेर फिर बोलीं, का रउआ पक्का घर नइखे?',
-              sur: 'हल्ला से ठीक से नाय सुना गेल दीदी — एक बार फेर कहा, की तोर पक्का घर नाय छे?'
+              hi: 'आवाज़ स्पष्ट नहीं आई। कृपया पुष्टि करें: क्या आपका पक्का घर नहीं है?',
+              mai: 'आवाज स्पष्ट नहि आयल। कृपया पुष्टि करू: की अहाँक पक्का घर नहि अछि?',
+              bho: 'आवाज़ साफ ना आइल। पुष्टि करीं: का रउआ पक्का घर नइखे?',
+              sur: 'आवाज़ साफ नाय आइल। पुष्टि करा: की तोर पक्का घर नाय छे?'
             },
             helper: {
               src: 'assets/sq_mic_speak.jpg',
@@ -2174,24 +2745,24 @@
           }
         ],
         spokenResult: {
-          hi: 'आपको आवास योजना में घर बनाने के लिए मदद पक्का मिलेगी, और बाढ़ नुकसान की लिस्ट में जांच होगी। अब सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
-          mai: 'अहाँ केँ आवास योजना मे घर बनेबाक मदद पक्का भेटत, आ बाढ़ि लिस्ट मे जाँच होयत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
-          bho: 'रउआ आवास योजना में घर बनावे के मदद पक्का मिली, आ बाढ़ लिस्ट में जांच होई। अब सहायता पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
-          sur: 'तोक आवास योजना ते घर बनाबा के मदद पक्का मिलि, आर बान्धा लिस्ट ते जांच हबे। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+          hi: 'पुष्टि हुई। आवास योजना और बाढ़ सहायता सर्वे की प्रक्रिया पर्ची में दर्ज है। पर्ची लेने के लिए नीचे लाल बटन दबाएं।',
+          mai: 'अहाँ केँ आवास योजना मे घर बनेबाक मदद पक्का भेटत, आ बाढ़ि लिस्ट मे जाँच होयत। आब सहायता पर्ची निकालबाक लेल स्क्रीन पर लाल बटन दबाउ।',
+          bho: 'रउआ आवास योजना में घर बनावे के मदद मिलने की जांची, आ बाढ़ लिस्ट में जांच होई। अब सहायता पर्ची निकाले खातिर स्क्रीन प लाल बटन दबाईं।',
+          sur: 'तोक आवास योजना ते घर बनाबा के मदद मिलने की जांचि, आर बान्धा लिस्ट ते जांच हबे। अब सहायता पर्ची निकालबा खातिर स्क्रीन ते लाल बटन दबा।'
         },
         postPrintGuide: {
-          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे संभाल कर ले लें। यह पर्ची लेकर जनमन दीदी या अपने वार्ड सदस्य / पंचायत के पास जाइए — घर बनाने और बाढ़ सहायता के लिए इसी से नाम दर्ज होगा।',
-          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, संभारि केँ लऽ लिअ। ई पर्ची लऽ केँ जनमन दीदी वा अपन वार्ड सदस्य / पंचायत लग जाउ — अही सँ नाम दर्ज होयत।',
-          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, संभार के ले लीं। ई पर्ची ले के जनमन दीदी चाहे आपन वार्ड सदस्य / पंचायत में जाईं — एही से नाम चढ़ जाई।',
-          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, संभारि के ले ले। ई पर्ची ले के जनमन दीदी चाहे आपन वार्ड सदस्य / पंचायत ऑफिस जा — यही से नाम चढ़ी जाबे।'
+          hi: 'आपकी सहायता पर्ची नीचे से निकल आई है, इसे संभाल कर ले लें। यह पर्ची लेकर कानूनी सहायता कार्यकर्ता या अपने वार्ड सदस्य / पंचायत के पास जाइए — घर बनाने और बाढ़ सहायता के लिए इसी से नाम दर्ज होगा।',
+          mai: 'अहाँक सहायता पर्ची नीचाँ सँ निकलि आयल अछि, संभारि केँ लऽ लिअ। ई पर्ची लऽ केँ सहायता कार्यकर्ता वा अपन वार्ड सदस्य / पंचायत लग जाउ — अही सँ नाम दर्ज होयत।',
+          bho: 'रउआ सहायता पर्ची नीचे से निकल गइल बा, संभार के ले लीं। ई पर्ची ले के सहायता कार्यकर्ता चाहे आपन वार्ड सदस्य / पंचायत में जाईं — एही से नाम चढ़ जाई।',
+          sur: 'तोर सहायता पर्ची नीचे से बाहर हइ गेल छे, संभारि के ले ले। ई पर्ची ले के सहायता कार्यकर्ता चाहे आपन वार्ड सदस्य / पंचायत ऑफिस जा — यही से नाम चढ़ी जाबे।'
         },
         postHelper: {
           src: 'assets/sq_awas_flood.jpg',
           title: {
-            hi: 'कहाँ जाना है: जनमन दीदी या वार्ड / पंचायत आवास सर्वे',
-            mai: 'कतऽ जायब: जनमन दीदी वा वार्ड / पंचायत सर्वे',
-            bho: 'कहाँ जाईं: जनमन दीदी चाहे वार्ड / पंचायत सर्वे',
-            sur: 'कहाँ जाबे: जनमन दीदी चाहे वार्ड / पंचायत सर्वे'
+            hi: 'कहाँ जाना है: कानूनी सहायता कार्यकर्ता या वार्ड / पंचायत आवास सर्वे',
+            mai: 'कतऽ जायब: सहायता कार्यकर्ता वा वार्ड / पंचायत सर्वे',
+            bho: 'कहाँ जाईं: सहायता कार्यकर्ता चाहे वार्ड / पंचायत सर्वे',
+            sur: 'कहाँ जाबे: सहायता कार्यकर्ता चाहे वार्ड / पंचायत सर्वे'
           },
           sub: {
             hi: 'आवास और बाढ़ नुकसान की लिस्ट में यही पर्ची से नाम चढ़ेगा',
@@ -2201,7 +2772,7 @@
           }
         },
         results: [
-          { icon: 'house', status: 'पक्का मिलेगा', ok: true, name: 'प्रधानमंत्री आवास योजना', amount: '₹1.2–₹2 लाख', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · ज़मीन का पर्चा और पासबुक' },
+          { icon: 'house', status: 'पात्रता जांच', ok: true, name: 'प्रधानमंत्री आवास योजना', amount: '₹1.2–₹2 लाख', meta: 'ब्लॉक ऑफिस / नगर निगम पूर्णिया · ज़मीन का पर्चा और पासबुक' },
           { icon: 'ration', status: 'जांच के बाद संभव', ok: false, name: 'बाढ़ नुकसान की सरकारी मदद', amount: 'पंचायत जांच', meta: 'पंचायत की बाढ़ लिस्ट में नाम देखने के बाद' }
         ],
         note: 'भीड़ के शोर वाली गलती को बोलकर पहले ही ठीक कर लिया गया।',
@@ -2223,16 +2794,16 @@
           }
         ],
         spokenResult: {
-          hi: 'आप सुरक्षित हैं दीदी। कोई बात सेव नहीं हो रही है — तुरंत एक सौ इक्यासी पर मदद मिलेगी। बिना नाम वाली सहायता पर्ची निकालने के लिए स्क्रीन पर हरा बटन दबाएं।',
-          mai: 'अहाँ सुरक्षित छी दीदी। कोनो बात सेव नहि भऽ रहल अछि — तुरंत एक सौ इक्यासी पर मदद भेटत। बिना नाम वला पर्ची निकालबाक लेल स्क्रीन पर हरियर बटन दबाउ।',
-          bho: 'रउआ सुरक्षित बानी दीदी। कवनो बात सेव नइखे हो रहल — तुरंत एक सौ इक्यासी प मदद मिली। बिना नाम वाला पर्ची निकाले खातिर स्क्रीन प हरियर बटन दबाईं।',
-          sur: 'तुई सुरक्षित छु दीदी। कोनो कथा सेव नाय हय छे — तुरंत एक सौ इक्यासी ते मदद मिलि। बिना नाम वाला पर्ची निकालबा खातिर स्क्रीन ते सबुज बटन दबा।'
+          hi: 'इस सत्र की कोई जानकारी सहेजी नहीं जा रही है। तुरंत मदद के लिए 112 या महिला हेल्पलाइन 181 पर संपर्क करें। बिना नाम वाली पर्ची के लिए नीचे लाल बटन दबाएं।',
+          mai: 'ई सत्रक कोनो जानकारी सेव नहि भऽ रहल अछि। तुरंत मदद लेल 112 वा 181 उपलब्ध अछि। बिना नाम वला पर्ची लेल नीचाँ लाल बटन दबाउ।',
+          bho: 'एह सत्र के कवनो जानकारी सेव नइखे हो रहल। तुरंत मदद खातिर 112 भा 181 उपलब्ध बा। बिना नाम वाला पर्ची खातिर नीचे लाल बटन दबाईं।',
+          sur: 'ई सत्र के कोनो जानकारी सेव नाय हय छे। तुरंत मदद खातिर 112 या 181 उपलब्ध छे। बिना नाम वाला पर्ची खातिर नीचे लाल बटन दबा।'
         },
         postPrintGuide: {
-          hi: 'आपकी बिना नाम वाली मदद पर्ची नीचे से निकल आई है — इस पर आपका नाम या पता नहीं लिखा है। इसमें 181 हेल्पलाइन नंबर और पास के सखी वन स्टॉप केंद्र का पता है। किसी भी फ़ोन से 181 पर कॉल करें या यह पर्ची जनमन दीदी को अकेले में दिखाएं।',
-          mai: 'अहाँक बिना नाम वला मदद पर्ची नीचाँ सँ निकलि आयल अछि — एहि पर अहाँक नाम वा पता नहि लिखल अछि। एहि मे 181 नंबर आ सखी वन स्टॉप केंद्रक पता अछि। कोनो फ़ोन सँ 181 पर कॉल करू वा ई पर्ची जनमन दीदी केँ अकेला मे देखाउ।',
-          bho: 'रउआ बिना नाम वाला मदद पर्ची नीचे से निकल गइल बा — एह प रउआ नाम भा पता नइखे लिखल। एह में 181 नंबर आ सखी वन स्टॉप केंद्र के पता बा। कवनो फ़ोन से 181 प कॉल करीं भा ई पर्ची जनमन दीदी के अकेले में देखाईं।',
-          sur: 'तोर बिना नाम वाला मदद पर्ची नीचे से बाहर हइ गेल छे — इते तोर नाम चाहे पता नाय लिखल छे। इते 181 नंबर आर सखी वन स्टॉप केंद्र के पता छे। कोनो फ़ोन से 181 ते कॉल कर चाहे ई पर्ची जनमन दीदी के अकेला ते देखा।'
+          hi: 'आपकी बिना नाम वाली मदद पर्ची नीचे से निकल आई है — इस पर आपका नाम या पता नहीं लिखा है। इसमें 181 हेल्पलाइन नंबर और पास के सखी वन स्टॉप केंद्र का पता है। किसी भी फ़ोन से 181 पर कॉल करें या यह पर्ची सहायता कार्यकर्ता को अकेले में दिखाएं।',
+          mai: 'अहाँक बिना नाम वला मदद पर्ची नीचाँ सँ निकलि आयल अछि — एहि पर अहाँक नाम वा पता नहि लिखल अछि। एहि मे 181 नंबर आ सखी वन स्टॉप केंद्रक पता अछि। कोनो फ़ोन सँ 181 पर कॉल करू वा ई पर्ची सहायता कार्यकर्ता केँ अकेला मे देखाउ।',
+          bho: 'रउआ बिना नाम वाला मदद पर्ची नीचे से निकल गइल बा — एह प रउआ नाम भा पता नइखे लिखल। एह में 181 नंबर आ सखी वन स्टॉप केंद्र के पता बा। कवनो फ़ोन से 181 प कॉल करीं भा ई पर्ची सहायता कार्यकर्ता के अकेले में देखाईं।',
+          sur: 'तोर बिना नाम वाला मदद पर्ची नीचे से बाहर हइ गेल छे — इते तोर नाम चाहे पता नाय लिखल छे। इते 181 नंबर आर सखी वन स्टॉप केंद्र के पता छे। कोनो फ़ोन से 181 ते कॉल कर चाहे ई पर्ची सहायता कार्यकर्ता के अकेला ते देखा।'
         },
         resultHelper: {
           src: 'assets/sq_safety_181.jpg',
@@ -2470,6 +3041,14 @@
     }
 
     function setView(v) { state.view = v; render(); }
+    function answerYesNo(idx, val) {
+      if (!state.yesNoAnswers) state.yesNoAnswers = {};
+      state.yesNoAnswers[`${state.flowId}:${idx}`] = val;
+      render();
+      if (idx === state.cursor - 1 && !state.talking && !state.thinking) {
+        setTimeout(() => { pressTalkButton(); }, 180);
+      }
+    }
     function setFlow(id) {
       stopAuto();
       stopVoicePlayback();
@@ -2773,10 +3352,10 @@
     })();
 
     function renderDock() {
+      if (state.view === 'journey') state.view = 'kiosk';
       document.getElementById('view-pills').innerHTML = [
         ['kiosk', 'Kiosk'],
-        ['3d', '3D'],
-        ['journey', 'Journey']
+        ['3d', '3D']
       ].map(([id, lbl]) => `<button class="pill ${state.view === id ? 'active-dark' : ''}" onclick="setView('${id}')">${lbl}</button>`).join('');
 
       document.getElementById('flow-pills').innerHTML = Object.entries(FLOWS).map(([id, f]) =>
@@ -2793,7 +3372,8 @@
 
       document.getElementById('kiosk-stage').classList.toggle('hidden', state.view !== 'kiosk');
       document.getElementById('showcase-stage').classList.toggle('hidden', state.view !== '3d');
-      document.getElementById('journey-stage').classList.toggle('hidden', state.view !== 'journey');
+      const hintEl = document.getElementById('sim-stage-hint');
+      if (hintEl) hintEl.classList.toggle('hidden', state.view !== 'kiosk');
     }
 
     function updateVoiceChrome() {
@@ -3029,9 +3609,25 @@
             `
           });
         } else {
+          const msgText = st.text[state.lang] || '';
+          const isQuestion = msgText.trim().endsWith('?');
+          const ynLabels = {
+            hi: ['हाँ', 'नहीं'],
+            mai: ['हँ', 'नहि'],
+            bho: ['हाँ', 'नाहीं'],
+            sur: ['हाँ', 'नाय']
+          }[state.lang] || ['हाँ', 'नहीं'];
+          const chosenKey = `${state.flowId}:${idx}`;
+          const chosen = (state.yesNoAnswers && state.yesNoAnswers[chosenKey]) || null;
+          const yesNoHtml = isQuestion ? `
+            <div class="yesno-row" role="group" aria-label="Yes or No confirmation">
+              <button type="button" class="yesno-btn ${chosen === 'yes' ? 'selected' : ''}" onclick="answerYesNo(${idx}, 'yes')">${ynLabels[0]}</button>
+              <button type="button" class="yesno-btn ${chosen === 'no' ? 'selected' : ''}" onclick="answerYesNo(${idx}, 'no')">${ynLabels[1]}</button>
+            </div>
+          ` : '';
           items.push({
             key: `step-${idx}`,
-            sig: baseSig,
+            sig: `${baseSig}:${chosen || ''}`,
             html: `
               <div class="msg-row ai">
                 <div class="msg-meta">
@@ -3039,7 +3635,8 @@
                   <button class="replay-btn" onclick="speakReply(FLOWS[state.flowId].steps[${idx}].text[state.lang])">🔊 सुनें</button>
                 </div>
                 <div class="chat-bubble">
-                  <div>${st.text[state.lang]}</div>
+                  <div>${msgText}</div>
+                  ${yesNoHtml}
                   ${renderHelperCard(st.helper, state.lang)}
                 </div>
               </div>
@@ -3117,7 +3714,7 @@
                       <div class="scheme-left">
                         <div style="margin-top:2px;">${ICONS[r.icon]}</div>
                         <div>
-                          <div class="scheme-name">${r.name} · <span style="color:${r.ok ? '#0f766e' : '#b45309'}">${r.status}</span></div>
+                          <div class="scheme-name">${r.name} · <span style="color:${r.ok ? '#22262B' : '#BF4B35'}">${r.status}</span></div>
                           <div class="scheme-meta">${r.meta}</div>
                         </div>
                       </div>
@@ -3316,7 +3913,7 @@
             <div class="slip-item">
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 6px; align-items:baseline;">
                 <span style="font-weight:700; font-size:11.5px;">${r.name}</span>
-                <span style="font-family:monospace; font-weight:700; font-size:10.5px; color:#0f766e;">${r.amount}</span>
+                <span style="font-family:monospace; font-weight:700; font-size:10.5px; color:#BF4B35;">${r.amount}</span>
               </div>
               <div style="font-size:10.5px; color:#52525b; margin-top:2px;">${r.meta}</div>
             </div>
@@ -3349,6 +3946,30 @@
       window.speechSynthesis.onvoiceschanged = () => {};
     }
     render();
+
+    // Minimal Toggleable Controls Drawer
+    (function initControlsDrawer() {
+      const toggleBtn = document.getElementById('controls-toggle-btn');
+      const closeBtn = document.getElementById('controls-close-btn');
+      const drawer = document.getElementById('controls-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (!toggleBtn || !drawer || !backdrop) return;
+
+      function setOpen(open) {
+        drawer.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      toggleBtn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+      if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+      backdrop.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
+      });
+    })();
   </script>
 </body>
 </html>

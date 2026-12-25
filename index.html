@@ -39,6 +39,7 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; }
+    html.smooth-wheel-active { scroll-behavior: auto !important; }
 
     body {
       font-family: "Nohemi", "Plus Jakarta Sans", "Inter", "Hind", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
@@ -500,14 +501,15 @@
     }
 
     .lcd-bezel-tight {
-      width: 310px; height: 344px; background: #141414; border-radius: 12px; padding: 12px 10px;
+      width: 310px; height: 344px; background: #22262B; border-radius: 14px; padding: 2px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.08), 0 2px 6px rgba(20,20,20,0.16);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.65), 0 2px 6px rgba(34,38,43,0.08);
     }
     .device-3d.xray .lcd-bezel-tight { background: rgba(20,20,20,0.18); }
     .lcd-active {
-      width: 100%; height: 100%; border-radius: 6px; background: #faf9f6; overflow: hidden; padding: 10px 12px;
+      width: 100%; height: 100%; border-radius: 12px; background: #faf9f6; overflow: hidden; padding: 10px 12px;
       display: flex; flex-direction: column; justify-content: space-between; color: #141414;
+      box-shadow: inset 0 1px 4px rgba(34,38,43,0.05);
     }
     .device-3d.xray .lcd-active { opacity: 0.14; }
     .lcd-top { display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; font-weight: 600; color: #52504c; }
@@ -2490,16 +2492,29 @@
       display: none !important;
     }
     .hero-slab {
-      padding: 104px 36px 72px !important;
+      padding: 88px 36px 56px !important;
       gap: 0 !important;
       justify-content: center !important;
       height: auto !important;
-      min-height: 100vh !important;
+      min-height: 100svh !important;
     }
     .hero-top-crown {
-      margin-bottom: 44px !important;
+      margin-bottom: 24px !important;
       position: relative;
       z-index: 40 !important;
+    }
+    .hero-h1 {
+      font-size: clamp(34px, 3.8vw, 52px) !important;
+      line-height: 1.08 !important;
+    }
+    .hero-top-crown p {
+      font-size: 14.5px !important;
+      color: #5B5549 !important;
+      margin-top: 8px !important;
+      letter-spacing: -0.01em !important;
+    }
+    .hero-orbit-vp {
+      height: 412px !important;
     }
     .hero-triad {
       display: flex !important;
@@ -2509,19 +2524,22 @@
     }
     .hero-bottom-dock {
       justify-content: center !important;
-      margin-top: 44px !important;
+      margin-top: 22px !important;
       position: relative;
       z-index: 40 !important;
     }
     .scale-hero {
-      transform: scale(0.94) !important;
+      transform: scale(0.80) !important;
       transform-origin: center center !important;
     }
     @media (max-width: 820px) {
-      .hero-slab { padding: 92px 20px 60px !important; min-height: auto !important; }
-      .hero-top-crown { margin-bottom: 32px !important; }
-      .scale-hero { transform: scale(0.80) !important; }
-      .hero-bottom-dock { margin-top: 24px !important; }
+      .hero-slab { padding: 84px 20px 52px !important; min-height: auto !important; }
+      .hero-top-crown { margin-bottom: 20px !important; }
+      .hero-h1 { font-size: clamp(30px, 8.2vw, 40px) !important; }
+      .hero-top-crown p { font-size: 13.5px !important; }
+      .hero-orbit-vp { height: 368px !important; }
+      .scale-hero { transform: scale(0.72) !important; }
+      .hero-bottom-dock { margin-top: 18px !important; }
     }
 
     /* Asymmetric Apple Bento Grid for #safeguards */
@@ -3528,10 +3546,10 @@
     }
     #how-it-works .how-kiosk-screen {
       height: 344px;
-      border-width: 9px;
+      border: 2px solid #22262B;
       border-radius: 13px;
       padding: 18px 16px;
-      box-shadow: inset 0 2px 10px rgba(20, 17, 15, 0.08);
+      box-shadow: inset 0 1px 6px rgba(34, 38, 43, 0.05), 0 1px 0 rgba(255, 255, 255, 0.65);
     }
     #how-it-works .how-kiosk-chin {
       grid-template-columns: 36px 1fr 40px;
@@ -4161,22 +4179,20 @@
                     <div class="arducam-bezel" id="hero-cam-bezel"><div class="m12-lens"></div><span class="cam-pin-led"></span></div>
                   </div>
                   <div class="lcd-bezel-tight">
-                    <div class="lcd-active">
-                      <div class="lcd-top">
-                        <span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · कुछ सेव नहीं</span>
-                        <span class="lcd-listen-pill" id="hero-lcd-pill">सुनें</span>
+                    <div class="lcd-active" style="display:flex;flex-direction:column;justify-content:center;position:relative;padding:16px 14px;">
+                      <div class="lcd-top" style="position:absolute;top:14px;left:14px;right:14px;border:none;padding:0;">
+                        <span style="font-size:10.5px;color:#059669;font-weight:700;letter-spacing:-0.01em;">● सुन रही हूँ…</span>
                       </div>
-                      <div class="lcd-hl">
-                        <h2>अपनी बात बोलकर कहें</h2>
-                        <p>मुफ़्त कानूनी मदद व सरकारी योजनाएं · ₹0 फ़ीस</p>
+                      <div style="text-align:center;">
+                        <h2 style="font-size:21px;font-weight:700;color:#22262B;letter-spacing:-0.02em;margin:0 0 18px 0;line-height:1.25;">अपनी बात कहें</h2>
+                        <div class="how-wave" style="height:48px;gap:5px;" aria-hidden="true">
+                          <span style="width:4.5px;"></span>
+                          <span style="width:4.5px;"></span>
+                          <span style="width:4.5px;"></span>
+                          <span style="width:4.5px;"></span>
+                          <span style="width:4.5px;"></span>
+                        </div>
                       </div>
-                      <div class="lcd-list">
-                        <div class="lcd-row"><div><span class="r-main">मज़दूरी या कानूनी नोटिस</span><span class="r-sub">मुफ़्त वकील · 15100</span></div><span style="color:#a8a29e;">›</span></div>
-                        <div class="lcd-row"><div><span class="r-main">मारपीट या तुरंत खतरा</span><span class="r-sub">आपातकाल 112 · महिला मदद 181</span></div><span style="color:#a8a29e;">›</span></div>
-                        <div class="lcd-row"><div><span class="r-main">पेंशन, राशन या कागज़</span><span class="r-sub">वैकल्पिक कागज़ जांच</span></div><span style="color:#a8a29e;">›</span></div>
-                        <div class="lcd-row"><div><span class="r-main">मातृत्व व मज़दूर कार्ड</span><span class="r-sub">₹5,000 से ₹25,000 मदद</span></div><span style="color:#a8a29e;">›</span></div>
-                      </div>
-                      <div class="lcd-foot" id="hero-lcd-foot">बोलने के लिए नीचे गोल बटन दबाएं</div>
                     </div>
                   </div>
                   <div class="lower-chin">
@@ -4345,7 +4361,7 @@
                         <div>✓ दस्तावेज़: आधार / पर्ची</div>
                         <div style="border-top:1px dashed rgba(20,17,15,0.22);margin-top:5px;padding-top:4px;color:#D9391B;font-weight:700;display:flex;justify-content:space-between;">
                           <span>₹0 फ़ीस</span>
-                          <span>RAM-only</span>
+                          <span>Not saved</span>
                         </div>
                       </div>
                     </div>
@@ -4432,9 +4448,9 @@
             <p id="st-sub">Jan Sahayak uses locally running speech recognition to understand everyday spoken queries, including regional language variations.</p>
           </div>
           <div class="stage-switcher" role="tablist" aria-label="Architecture Layers">
-            <button class="st-pill active" onclick="setStickyStage(0, true)">01 Voice AI</button>
-            <button class="st-pill" onclick="setStickyStage(1, true)">02 RAM OCR</button>
-            <button class="st-pill" onclick="setStickyStage(2, true)">03 Hardware X-Ray</button>
+            <button class="st-pill active" onclick="setStickyStage(0, true)">01 Voice</button>
+            <button class="st-pill" onclick="setStickyStage(1, true)">02 Scan</button>
+            <button class="st-pill" onclick="setStickyStage(2, true)">03 Hardware</button>
           </div>
         </div>
 
@@ -4581,11 +4597,11 @@
       <div class="sec-wrap">
         <div class="faq-balanced-grid" data-reveal>
           <div>
-            <span class="ed-eyebrow">06 · Questions &amp; Answers</span>
+            <span class="ed-eyebrow">FAQ</span>
             <h2 class="ed-h2">Common questions</h2>
             <p class="ed-sub" style="margin-top: 12px;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
             <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">
-              Technical or pilot questions? <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="color: var(--vermilion); font-weight: 600; text-decoration: none;">Open an issue ↗</a>
+              Questions about a pilot or hardware? <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="color: var(--vermilion); font-weight: 600; text-decoration: none;">Open an issue ↗</a>
             </p>
           </div>
 
@@ -4600,7 +4616,7 @@
             </details>
             <details class="faq-item">
               <summary>Does the kiosk store voice recordings or personal information?</summary>
-              <p>Voice inputs and optional document scans are processed in volatile memory during the session, with sensitive numbers masked during lookup. Session data is cleared once the interaction ends.</p>
+              <p>Voice inputs and optional document scans are processed in temporary memory during the session, with sensitive numbers masked during lookup. Session data is cleared once the interaction ends.</p>
             </details>
             <details class="faq-item">
               <summary>How reliable are its legal answers?</summary>
@@ -4949,7 +4965,7 @@
         drawDashLine(102);
 
         drawCheckRow(148, 'मुफ़्त लीगल एड (15100)', '₹0 फ़ीस', 'बकाया मज़दूरी व नोटिस दावा');
-        drawCheckRow(226, 'कागज़ जांच (RAM-Only)', 'सुरक्षित', 'आधार + बैंक पासबुक + हाज़िरी');
+        drawCheckRow(226, 'कागज़ जांच (सेव नहीं)', 'सुरक्षित', 'आधार + बैंक पासबुक + हाज़िरी');
         drawCheckRow(304, 'राशन कार्ड / पेंशन मदद', '₹1,100/माह', 'आरटीपीएस काउंटर सहायता');
 
         drawDashLine(360);
@@ -5384,14 +5400,14 @@
         title: 'Legal information, spoken in familiar languages.',
         sub: 'Jan Sahayak uses locally running speech recognition to understand everyday spoken queries, including regional language variations.',
         bullets: [
-          'IndicConformer-based speech recognition (MIT) tuned for noisy clinic rooms',
+          'Open-source Hindi speech recognition tuned for noisy rooms (MIT)',
           'Local language packs. Our Purnia pilot starts with Hindi, Maithili, Bhojpuri, and Surjapuri.',
-          'Offline inference: ~89% word accuracy on noisy-room Hindi speech tests (10.9% WER)'
+          'About 89% word accuracy in noisy-room Hindi tests (prototype)'
         ],
         specs: [
-          { k: 'Noisy-Room Hindi Accuracy', v: '~89%', wide: false },
+          { k: 'Hindi Accuracy', v: '~89%', wide: false },
           { k: 'Language Packs', v: 'Modular', wide: false },
-          { k: 'Network Mode', v: 'Offline Edge', wide: true }
+          { k: 'Network Mode', v: 'Offline', wide: true }
         ],
         xray: false, cam: false, slip: false, rot: 'rotateX(-6deg) rotateY(-22deg)',
         screen: `
@@ -5407,9 +5423,9 @@
         title: 'Understand documents without retaining them.',
         sub: 'Documents can be presented for on-device text extraction and explanation, with session data cleared according to the device lifecycle.',
         bullets: [
-          'Local document processing on-device when a visitor chooses to scan',
-          'Sensitive information masking for Aadhaar digits during lookup',
-          'Session-based data handling with 57 automated safety tests passing'
+          'Reads a paper notice on-device only when the visitor chooses to scan',
+          'Hides Aadhaar digits while checking eligibility rules',
+          'Clears every session automatically, backed by 57 safety checks'
         ],
         specs: [
           { k: 'Safety Tests', v: '57 / 57', wide: false },
@@ -5418,7 +5434,7 @@
         ],
         xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
         screen: `
-          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>RAM-ONLY · MASKED</span><span class="lcd-listen-pill" style="background:#dcfce7;color:#166534;">लॉक ✓</span></div>
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>कुछ सेव नहीं · सुरक्षित</span><span class="lcd-listen-pill" style="background:#dcfce7;color:#166534;">लॉक ✓</span></div>
           <div class="lcd-hl"><h2>कागज़ की जांच पूरी हुई</h2><p>आधार अंक छुपाकर फ़ोटो तुरंत हटाई गई</p></div>
           <div class="lcd-list">
             <div class="lcd-row" style="border-left:3px solid #16a34a;"><div><span class="r-main">अवधि व उम्र सत्यापित</span><span class="r-sub">XXXX •••• 4821 · पूर्णिया</span></div><span style="color:#16a34a;font-weight:800;">✓</span></div>
@@ -5430,9 +5446,9 @@
         title: 'Zero cloud. Zero cables. Zero guesswork.',
         sub: 'Built around accessible, replaceable components rather than a sealed proprietary box.',
         bullets: [
-          'Jetson Orin Nano 8GB compute module running locally on 25W power',
-          'Integrated 7-inch touchscreen and standard 80mm thermal printer',
-          'Open OpenSCAD enclosure CAD and hardware documentation (CERN-OHL-P-2.0)'
+          'Compact 25W onboard computer running completely offline',
+          '7-inch portrait display and standard 80mm thermal receipt printer',
+          'Open enclosure CAD files and build guide (CERN-OHL-P-2.0)'
         ],
         specs: [
           { k: 'Compute', v: 'Jetson 8GB', wide: false },
@@ -5441,7 +5457,7 @@
         ],
         xray: true, cam: false, slip: true, rot: 'rotateX(-10deg) rotateY(-32deg)',
         screen: `
-          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>X-RAY HARDWARE SPEC</span><span class="lcd-listen-pill">DP→HDMI</span></div>
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>OPEN HARDWARE</span><span class="lcd-listen-pill">Open CAD</span></div>
           <div class="lcd-hl"><h2>80mm सहायता पर्ची तैयार</h2><p>लीगल एड फ़ेलो से पहले पूरी जानकारी</p></div>
           <div class="lcd-foot">Jetson Orin Nano · Waveshare 7"</div>`
       }
@@ -5503,10 +5519,12 @@
         if (total > 0) {
           stickyLockUntil = Date.now() + 900;
           const trackTop = track.getBoundingClientRect().top + (window.scrollY || 0);
-          window.scrollTo({
-            top: trackTop + STAGE_SCROLL_STOPS[idx] * total,
-            behavior: 'smooth'
-          });
+          const destY = trackTop + STAGE_SCROLL_STOPS[idx] * total;
+          if (typeof window.__smoothScrollTo === 'function') {
+            window.__smoothScrollTo(destY);
+          } else {
+            window.scrollTo({ top: destY, behavior: 'smooth' });
+          }
         }
       }
     }
@@ -5572,9 +5590,9 @@
         wages: {
           en: 'Do not worry—this terminal stands outside the Janman Justice Centre. A free government lawyer is your right. If you have a notice or wage slip, hold it straight before the top camera.',
           langs: {
-            hi: { text: 'घबराएं नहीं दीदी, यह मशीन जनमन न्याय केंद्र के बाहर ही लगी है। मुफ़्त सरकारी वकील आपका हक़ है — अगर नोटिस या कोई काम की पर्ची है, तो ऊपर कैमरे के सामने सीधा दिखाएं।', audio: './kiosk-web/assets/audio/v_550cca54fb.mp3' },
+            hi: { text: 'मुफ़्त सरकारी वकील की मदद कानूनी अधिकार है। यदि नोटिस या काम की पर्ची है, तो ऊपर कैमरे के सामने रखें।', audio: './kiosk-web/assets/audio/v_550cca54fb.mp3' },
             mai: { text: 'चिनता नहि करू दीदी, ई मशीन जनमन न्याय केंद्रक बाहर लागल अछि। मुफ़्त वकील अहाँक हक़ अछि — जँ कोनो नोटिस वा मजूरीक कागज अछि तँ ऊपर कैमरा सोझाँ देखाउ।', audio: './kiosk-web/assets/audio/v_8851aea4be.mp3' },
-            bho: { text: 'घबराईं मत दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल बा। मुफ़्त वकील रउआ हक ह — अगर कवनो नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने देखाईं।', audio: './kiosk-web/assets/audio/v_30de956dff.mp3' },
+            bho: { text: 'मुफ़्त सरकारी वकील के मदद कानूनी अधिकार ह। अगर नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने राखीं।', audio: './kiosk-web/assets/audio/v_30de956dff.mp3' },
             sur: { text: 'चिंता नाय कर दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल छे। मुफ़्त वकील तोर हक छे — यदि कोनो नोटिस चाहे कागज छे त ऊपर कैमरा आगू देखा।', audio: './kiosk-web/assets/audio/v_86e40fdab0.mp3' }
           }
         },
@@ -5684,8 +5702,8 @@
           slip: false
         },
         {
-          status: 'IMX179 CAMERA · RAM-ONLY',
-          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">RAM-only</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Processed in RAM · Nothing saved</div>',
+          status: 'DOCUMENT SCAN · NOT SAVED',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">Not saved</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Nothing saved on device</div>',
           ptt: 'ready',
           slip: false
         },
@@ -5749,9 +5767,9 @@
         wages: {
           en: 'Do not worry—this terminal stands outside the Janman Justice Centre. A free government lawyer is your right. If you have a notice or wage slip, hold it straight before the top camera.',
           langs: {
-            hi: { text: 'घबराएं नहीं दीदी, यह मशीन जनमन न्याय केंद्र के बाहर ही लगी है। मुफ़्त सरकारी वकील आपका हक़ है — अगर नोटिस या कोई काम की पर्ची है, तो ऊपर कैमरे के सामने सीधा दिखाएं।', audio: './kiosk-web/assets/audio/v_550cca54fb.mp3' },
+            hi: { text: 'मुफ़्त सरकारी वकील की मदद कानूनी अधिकार है। यदि नोटिस या काम की पर्ची है, तो ऊपर कैमरे के सामने रखें।', audio: './kiosk-web/assets/audio/v_550cca54fb.mp3' },
             mai: { text: 'चिनता नहि करू दीदी, ई मशीन जनमन न्याय केंद्रक बाहर लागल अछि। मुफ़्त वकील अहाँक हक़ अछि — जँ कोनो नोटिस वा मजूरीक कागज अछि तँ ऊपर कैमरा सोझाँ देखाउ।', audio: './kiosk-web/assets/audio/v_8851aea4be.mp3' },
-            bho: { text: 'घबराईं मत दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल बा। मुफ़्त वकील रउआ हक ह — अगर कवनो नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने देखाईं।', audio: './kiosk-web/assets/audio/v_30de956dff.mp3' },
+            bho: { text: 'मुफ़्त सरकारी वकील के मदद कानूनी अधिकार ह। अगर नोटिस भा काम के कागज बा त ऊपर कैमरा के सामने राखीं।', audio: './kiosk-web/assets/audio/v_30de956dff.mp3' },
             sur: { text: 'चिंता नाय कर दीदी, ई मशीन जनमन न्याय केंद्र के बाहर लागल छे। मुफ़्त वकील तोर हक छे — यदि कोनो नोटिस चाहे कागज छे त ऊपर कैमरा आगू देखा।', audio: './kiosk-web/assets/audio/v_86e40fdab0.mp3' }
           }
         },
@@ -5858,8 +5876,8 @@
           kicker: 'BEAT 01 / 03 · PRESS & SPEAK',
           title: 'Press the terracotta button and speak in Hindi.',
           speaker: 'WOMAN SPEAKS · AMBER LED HALO ACTIVE',
-          hi: '“दीदी, ठेकेदार ने दो महीने की मज़दूरी नहीं दी और नोटिस भी दिया है। अब क्या करूँ?”',
-          en: '“Didi, the contractor hasn’t paid two months’ wages and sent a notice. What do I do now?”',
+          hi: '“ठेकेदार ने दो महीने की मज़दूरी नहीं दी और नोटिस भी दिया है। अगला कदम क्या है?”',
+          en: '“My contractor has not paid two months of wages and sent a notice. What is the next step?”',
           screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● सुन रही हूँ… (Offline)</div><div style="text-align:center;"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">अपनी बात कहें</div><div class="how-wave"><span></span><span></span><span></span><span></span><span></span></div></div><div style="font-size:9px;color:#6B6354;text-align:center;">Hindi · Maithili · Bhojpuri · Surjapuri</div>',
           ptt: 'glow',
           notice: false,
@@ -5870,10 +5888,10 @@
         {
           kicker: 'BEAT 02 / 03 · CALM FEMALE VOICE & PAPER CHECK',
           title: 'Kiosk replies in a calm female voice and checks the notice.',
-          speaker: 'KIOSK FEMALE VOICE · OPTIONAL RAM-ONLY SCAN',
-          hi: '“घबराएं नहीं दीदी। मुफ़्त सरकारी वकील आपका हक़ है—अगर नोटिस है, तो ऊपर कैमरे के सामने सीधा दिखाएं।”',
-          en: '“Do not worry, Didi. A free government lawyer is your right—hold your notice before the top camera.”',
-          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया · कुछ सेव नहीं</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">Aadhaar masked in RAM</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Frames wiped immediately</div>',
+          speaker: 'OPTIONAL DOCUMENT SCAN · NOT SAVED',
+          hi: '“मुफ़्त सरकारी वकील की मदद कानूनी अधिकार है। यदि नोटिस है, तो ऊपर कैमरे के सामने रखें।”',
+          en: '“Free legal aid is your right. Hold your notice in front of the top camera.”',
+          screen: '<div style="font-size:9px;color:#059669;font-weight:700;">● कागज़ मिल गया · कुछ सेव नहीं</div><div style="border:1.5px dashed #10B981;border-radius:6px;padding:18px 8px;text-align:center;font-size:11px;font-weight:600;color:#14110F;">नोटिस जांच पूरा<br/><span style="font-size:9px;color:#6B6354;">आधार अंक छिपाए गए</span></div><div style="font-size:9px;color:#6B6354;text-align:center;">Frames wiped immediately</div>',
           ptt: 'ready',
           notice: true,
           slip: false,
@@ -5884,8 +5902,8 @@
           kicker: 'BEAT 03 / 03 · 80MM PARCHI PRINTS',
           title: 'Walk into the legal-aid clinic prepared with your slip.',
           speaker: 'KIOSK FEMALE VOICE · SLIP PRINTED BELOW',
-          hi: '“आपकी सहायता पर्ची निकल आई है। इसे लेकर सामने जनमन न्याय केंद्र के अंदर जाइए—आज ही मुफ़्त अर्ज़ी लिखी जाएगी।”',
-          en: '“Your help slip has printed below. Take it inside Janman Justice Centre—your application will be written for free.”',
+          hi: '“आपकी सहायता पर्ची निकल आई है। इसे लेकर जनमन न्याय केंद्र के अंदर सहायता डेस्क पर जाएं।”',
+          en: '“Your checklist slip has printed below. Take it to the legal aid desk inside.”',
           screen: '<div style="font-size:9px;color:#059669;font-weight:700;">✓ पर्ची तैयार है</div><div style="text-align:center;padding:12px 0;"><div style="width:34px;height:34px;border-radius:50%;background:#10B981;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:6px;">✓</div><div style="font-size:13px;font-weight:700;">पर्ची नीचे से लें</div></div><div style="background:#2c6e49;color:#fff;border-radius:5px;padding:5px;font-size:9.5px;text-align:center;font-weight:600;">15100 · ₹0 मुफ़्त मदद</div>',
           ptt: 'ready',
           notice: false,
@@ -6103,6 +6121,122 @@
       }, { passive: true });
       window.addEventListener('resize', updateParallax, { passive: true });
       updateParallax();
+    })();
+
+    // Calm, Weighted Smooth Wheel Scrolling (Lenis-style, zero external CDN, offline-first)
+    (function initSmoothWheelScroll() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      if (reduced || isCoarsePointer) return;
+
+      document.documentElement.classList.add('smooth-wheel-active');
+
+      const WHEEL_MULT = 0.62; // ~38% slower, deliberate pace per wheel notch
+      const BASE_LERP = 0.085; // velvety inertia settle (Pine Labs / Apple feel)
+      let curY = window.scrollY || 0;
+      let targetY = curY;
+      let lastWrittenY = curY;
+      let rafId = null;
+      let lastTime = 0;
+
+      function getMaxScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function canInnerScroll(el, dy) {
+        let node = el;
+        while (node && node !== document.body && node !== document.documentElement) {
+          const st = window.getComputedStyle(node);
+          const oy = st.overflowY;
+          if ((oy === 'auto' || oy === 'scroll') && node.scrollHeight > node.clientHeight + 2) {
+            if ((dy < 0 && node.scrollTop > 0) || (dy > 0 && node.scrollTop + node.clientHeight < node.scrollHeight - 1)) {
+              return true;
+            }
+          }
+          node = node.parentElement;
+        }
+        return false;
+      }
+
+      function step(now) {
+        const dt = lastTime ? Math.min(64, Math.max(4, now - lastTime)) : 16.67;
+        lastTime = now;
+        const alpha = 1 - Math.pow(1 - BASE_LERP, dt / 16.67);
+        curY += (targetY - curY) * alpha;
+        if (Math.abs(targetY - curY) < 0.45) {
+          curY = targetY;
+          lastWrittenY = Math.round(curY);
+          window.scrollTo(0, lastWrittenY);
+          rafId = null;
+          lastTime = 0;
+          return;
+        }
+        lastWrittenY = curY;
+        window.scrollTo(0, curY);
+        rafId = requestAnimationFrame(step);
+      }
+
+      function kick() {
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(step);
+        }
+      }
+
+      window.__smoothScrollTo = function(destY) {
+        const max = getMaxScroll();
+        if (!rafId) curY = window.scrollY || 0;
+        targetY = Math.max(0, Math.min(max, destY));
+        kick();
+      };
+
+      window.addEventListener('wheel', (e) => {
+        if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+        let dy = e.deltaY;
+        if (e.deltaMode === 1) dy *= 32;
+        else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
+        if (Math.abs(dy) < 0.5 || Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5) return;
+        if (canInnerScroll(e.target, dy)) return;
+
+        e.preventDefault();
+        if (!rafId) {
+          curY = window.scrollY || 0;
+          targetY = curY;
+        }
+        const max = getMaxScroll();
+        targetY = Math.max(0, Math.min(max, targetY + dy * WHEEL_MULT));
+        kick();
+      }, { passive: false });
+
+      // Resync cleanly on scrollbar drags, keyboard jumps, or Find-in-Page
+      window.addEventListener('scroll', () => {
+        const actual = window.scrollY || 0;
+        if (Math.abs(actual - lastWrittenY) > 6) {
+          curY = actual;
+          targetY = actual;
+          lastWrittenY = actual;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+            lastTime = 0;
+          }
+        }
+      }, { passive: true });
+
+      // Route anchor links smoothly through the same weighted glide
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const hash = link.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        const smt = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+        const destY = target.getBoundingClientRect().top + (window.scrollY || 0) - smt;
+        window.__smoothScrollTo(destY);
+        if (history.replaceState) history.replaceState(null, '', hash);
+      });
     })();
 
   </script>
