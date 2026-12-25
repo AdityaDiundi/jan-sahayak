@@ -8,26 +8,28 @@
   <link rel="icon" type="image/png" href="./assets/logo.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=Mukta:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --canvas: #F5EFE2;
-      --charcoal: #14110F;
-      --charcoal-deep: #14110F;
-      --navy: #14110F;
-      --navy-mid: #231E1A;
+      --canvas: #F5F5F4;
+      --charcoal: #22262B;
+      --charcoal-deep: #22262B;
+      --navy: #22262B;
+      --navy-mid: #2E3339;
       --pine: #0f443e;
-      --stone-bg: #EDE4D1;
+      --stone-bg: #ECEAE4;
       --shell: #ebe7df;
       --shell-edge: #dad4c8;
       --pod-edge: #cbc5b8;
-      --ink: #14110F;
-      --muted: #6B6354;
-      --terracotta: #D9391B;
-      --vermilion: #D9391B;
+      --ink: #22262B;
+      --muted: #4D4D4D;
+      --terracotta: #BF4B35;
+      --vermilion: #BF4B35;
+      --magenta: #8F003C;
+      --marigold: #F7C96B;
       --amber: #d97706;
-      --border-light: rgba(20, 17, 15, 0.12);
-      --border-dark: rgba(255, 255, 255, 0.16);
+      --border-light: rgba(34, 38, 43, 0.12);
+      --border-dark: rgba(245, 245, 244, 0.16);
       --radius-macro: 22px;
       --radius-card: 14px;
     }
@@ -37,7 +39,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Mukta", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-family: "Nohemi", "Plus Jakarta Sans", "Inter", "Hind", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
       background: var(--canvas);
       color: var(--ink);
       line-height: 1.5;
@@ -48,8 +50,8 @@
     }
 
     .font-hindi-display {
-      font-family: "Yatra One", "Mukta", serif;
-      font-weight: 400;
+      font-family: "Hind", "Noto Sans Devanagari", sans-serif;
+      font-weight: 700;
     }
 
     .outer-frame {
@@ -251,10 +253,10 @@
       margin-bottom: 24px;
     }
 
-    /* Distinct 3D Sculpted Devanagari Display (Yatra One) */
+    /* Distinct Sculpted Devanagari Display (Yatra One) */
     .hero-h1 {
-      font-family: "Yatra One", "Mukta", serif;
-      font-size: clamp(42px, 4.8vw, 64px);
+      font-family: "Yatra One", "Hind", serif;
+      font-size: clamp(44px, 5vw, 66px);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.01em;
@@ -2352,10 +2354,10 @@
        GENEROUS EDITORIAL WHITESPACE & BALANCED 2-COL FAQ
        ============================================================ */
     .white-band, .gray-slab {
-      padding: 136px 36px !important;
+      padding: 88px 36px !important;
     }
     @media (max-width: 820px) {
-      .white-band, .gray-slab { padding: 84px 20px !important; }
+      .white-band, .gray-slab { padding: 60px 20px !important; }
     }
     .ed-head { margin: 0 0 56px 0 !important; }
     .mat-grid-2 { gap: 56px !important; }
@@ -2449,6 +2451,665 @@
         grid-template-columns: 1fr !important;
         gap: 24px !important;
       }
+    }
+
+    /* ============================================================
+       APPLE HARDWARE LAUNCH PACING: HERO 70% KIOSK, TRUST BENTO & DARK X-RAY
+       ============================================================ */
+    .ed-eyebrow {
+      display: none !important;
+    }
+    .ed-h2 {
+      font-size: clamp(34px, 4.4vw, 52px) !important;
+      letter-spacing: -0.032em !important;
+      line-height: 1.06 !important;
+    }
+    .hero-wing.left,
+    .hero-wing.right,
+    .hero-cta-secondary {
+      display: none !important;
+    }
+    .hero-slab {
+      padding: 104px 36px 72px !important;
+      gap: 0 !important;
+      justify-content: center !important;
+      height: auto !important;
+      min-height: 100vh !important;
+    }
+    .hero-top-crown {
+      margin-bottom: 44px !important;
+      position: relative;
+      z-index: 40 !important;
+    }
+    .hero-triad {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      margin: 0 !important;
+    }
+    .hero-bottom-dock {
+      justify-content: center !important;
+      margin-top: 44px !important;
+      position: relative;
+      z-index: 40 !important;
+    }
+    .scale-hero {
+      transform: scale(0.94) !important;
+      transform-origin: center center !important;
+    }
+    @media (max-width: 820px) {
+      .hero-slab { padding: 92px 20px 60px !important; min-height: auto !important; }
+      .hero-top-crown { margin-bottom: 32px !important; }
+      .scale-hero { transform: scale(0.80) !important; }
+      .hero-bottom-dock { margin-top: 24px !important; }
+    }
+
+    /* Asymmetric Apple Bento Grid for #safeguards */
+    .trust-bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .bento-tile {
+      background: #F3ECE0;
+      border: 1px solid rgba(20, 17, 15, 0.08);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-large { grid-column: span 7; min-height: 260px; }
+    .bento-med { grid-column: span 5; min-height: 260px; background: #14110F; color: #F5F5F7; }
+    .bento-small { grid-column: span 4; min-height: 164px; padding: 28px 28px; }
+    .bento-stat-xl {
+      font-size: clamp(54px, 6.5vw, 84px);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: var(--ink);
+    }
+    .bento-stat-lg {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .bento-med .bento-stat-lg { color: #F5F5F7; }
+    .bento-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 12px;
+      letter-spacing: -0.015em;
+    }
+    .bento-med .bento-label { color: #F5F5F7; }
+    .bento-sub {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .bento-med .bento-sub { color: rgba(245, 245, 247, 0.68); }
+    .bento-slip-chip {
+      align-self: flex-start;
+      background: #FFFDF8;
+      color: #14110F;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      box-shadow: 0 14px 28px -10px rgba(0,0,0,0.45);
+      margin-bottom: 18px;
+    }
+    .bento-slip-chip strong { color: #D9391B; }
+    @media (max-width: 900px) {
+      .bento-large, .bento-med, .bento-small { grid-column: span 12; min-height: auto; }
+    }
+
+    /* Dramatic Pure-Black Dark Band for Hardware X-Ray (#architecture) */
+    #architecture,
+    #architecture .sticky-viewport {
+      background: #0A0A0C !important;
+      color: #F5F5F7 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    #architecture #st-title {
+      color: #F5F5F7 !important;
+      font-size: clamp(30px, 3.8vw, 44px) !important;
+      letter-spacing: -0.03em !important;
+    }
+    #architecture #st-sub {
+      color: rgba(245, 245, 247, 0.68) !important;
+    }
+    #architecture .sticky-bullets li {
+      color: rgba(245, 245, 247, 0.84) !important;
+    }
+    #architecture .chk-icon {
+      color: #D9391B !important;
+    }
+    #architecture .stage-switcher {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    }
+    #architecture .st-pill {
+      color: rgba(245, 245, 247, 0.68) !important;
+    }
+    #architecture .st-pill.active {
+      background: #F5F5F7 !important;
+      color: #0A0A0C !important;
+    }
+    #architecture .spec-bento-card {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    }
+    #architecture .spec-bento-k {
+      color: rgba(245, 245, 247, 0.56) !important;
+    }
+    #architecture .spec-bento-v {
+      color: #F5F5F7 !important;
+    }
+    #architecture .sticky-progress-rail {
+      background: rgba(255, 255, 255, 0.12) !important;
+    }
+    #architecture .sticky-progress-fill {
+      background: #D9391B !important;
+    }
+
+    /* Editorial Hairline Data-Viz Bars for Purnia 1,590-Household Baseline */
+    .field-bars-wrap {
+      margin-top: 52px;
+      padding-top: 44px;
+      border-top: 1px solid rgba(20, 17, 15, 0.12);
+    }
+    .field-bars-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .field-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 56px;
+    }
+    .field-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .field-bar-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field-bar-pct {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .field-bar-pct.accent { color: var(--vermilion); }
+    .field-bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(20, 17, 15, 0.09);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .field-bar-fill {
+      height: 100%;
+      background: #14110F;
+      border-radius: 3px;
+    }
+    .field-bar-fill.accent { background: var(--vermilion); }
+    .field-bar-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .field-equity-strip {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(20, 17, 15, 0.10);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .field-equity-strip strong { color: var(--ink); font-weight: 600; }
+    @media (max-width: 820px) {
+      .field-bars-grid { grid-template-columns: 1fr; gap: 26px; }
+    }
+
+    /* ============================================================
+       STRICT 3-SURFACE SYSTEM: WHITE · WARM CREAM · DEEP CHARCOAL + OXIDE RED
+       LIGHT AIRY NAVBAR (NO BLACK BACKDROP) + GENEROUS WHITESPACE & LINE-HEIGHT
+       ============================================================ */
+    nav.site-nav,
+    #main-nav {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      border-bottom: 1px solid transparent !important;
+      box-shadow: none !important;
+    }
+    nav.site-nav.scrolled,
+    #main-nav.scrolled {
+      background: rgba(245, 243, 238, 0.92) !important;
+      backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(34, 38, 43, 0.08) !important;
+      box-shadow: none !important;
+    }
+    nav.site-nav .nav-brand,
+    nav.site-nav.scrolled .nav-brand,
+    nav.site-nav .nav-link,
+    nav.site-nav.scrolled .nav-link,
+    nav.site-nav .nav-cta,
+    nav.site-nav.scrolled .nav-cta {
+      color: #22262B !important;
+    }
+    nav.site-nav.scrolled .nav-link {
+      color: #4D4D4D !important;
+    }
+    nav.site-nav.scrolled .nav-link:hover,
+    nav.site-nav.scrolled .nav-link.active {
+      color: #22262B !important;
+      background: rgba(34, 38, 43, 0.06) !important;
+    }
+    nav.site-nav.scrolled .nav-dot-sep {
+      color: rgba(34, 38, 43, 0.25) !important;
+    }
+    nav.site-nav.scrolled .nav-cta {
+      border-color: rgba(34, 38, 43, 0.22) !important;
+      background: transparent !important;
+    }
+    nav.site-nav.scrolled .nav-cta:hover {
+      background: #BF4B35 !important;
+      border-color: #BF4B35 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* ============================================================
+       CALM, MINIMAL 960PX EDITORIAL RAIL — NO STRAY VERTICAL DIVIDERS
+       ============================================================ */
+    .sec-wrap {
+      max-width: 960px !important;
+      margin: 0 auto !important;
+      width: 100% !important;
+    }
+    .ed-h2 {
+      font-size: clamp(28px, 3vw, 38px) !important;
+      letter-spacing: -0.028em !important;
+      line-height: 1.14 !important;
+    }
+    .ed-head {
+      text-align: center !important;
+      max-width: 640px !important;
+      margin: 0 auto 52px auto !important;
+    }
+    .ed-sub {
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+      max-width: 56ch !important;
+      margin: 12px auto 0 auto !important;
+      text-align: center !important;
+    }
+    .safeguards-swiss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .safeguards-swiss-grid .insight-sq {
+      flex: none !important;
+      width: 100% !important;
+      height: 244px !important;
+    }
+    @media (max-width: 900px) {
+      .safeguards-swiss-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .safeguards-swiss-grid {
+        grid-template-columns: 1fr;
+      }
+      .safeguards-swiss-grid .insight-sq {
+        height: 210px !important;
+      }
+    }
+    .white-band, .gray-slab {
+      padding: 104px 36px !important;
+    }
+    @media (max-width: 820px) {
+      .white-band, .gray-slab { padding: 68px 20px !important; }
+    }
+    /* Remove ALL stray vertical red line dividers slicing between columns */
+    .mat-card.accent-top::before {
+      display: none !important;
+    }
+    .mat-grid-2 { gap: 40px !important; }
+    .mat-grid-3 { gap: 36px !important; }
+    .mat-grid-4 { gap: 32px !important; }
+    #why-jan-sahayak .community-photo-frame {
+      margin-bottom: 18px !important;
+      border-radius: 10px !important;
+    }
+    #why-jan-sahayak .mat-card h3 {
+      font-size: 18px !important;
+      margin: 4px 0 6px !important;
+    }
+    #why-jan-sahayak .mat-card p {
+      font-size: 14.5px !important;
+      line-height: 1.6 !important;
+    }
+    .insight-sq,
+    .insight-sq.dark,
+    .insight-sq.oxide,
+    .insight-sq.magenta,
+    .insight-sq.marigold {
+      flex: 0 0 256px !important;
+      height: 256px !important;
+      border-top: 1px solid #E5E7EB !important;
+    }
+    .insight-sq.oxide .insight-stat {
+      color: #BF4B35 !important;
+    }
+    .insight-sq.magenta .insight-stat {
+      color: #22262B !important;
+    }
+    .white-band { background: #FFFFFF !important; }
+    .gray-slab { background: #F5F3EE !important; }
+    .hero-h1 { color: #22262B !important; }
+    .hero-h1 em { color: #BF4B35 !important; }
+    .hero-cta-primary { background: #BF4B35 !important; color: #FFFFFF !important; }
+
+    /* Unified clean light Bento Grid for #safeguards */
+    .trust-bento .bento-tile {
+      background: #F5F3EE !important;
+      color: #22262B !important;
+      border: 1px solid #E5E7EB !important;
+      border-radius: 14px !important;
+      box-shadow: none !important;
+    }
+    .trust-bento .bento-med {
+      background: #FFFFFF !important;
+      border: 1px solid #E5E7EB !important;
+      border-top: 2px solid #BF4B35 !important;
+    }
+    .trust-bento .bento-med .bento-stat-lg,
+    .trust-bento .bento-med .bento-label {
+      color: #22262B !important;
+    }
+    .trust-bento .bento-med .bento-sub {
+      color: #4D4D4D !important;
+    }
+    .trust-bento .bento-slip-chip {
+      background: #F5F3EE !important;
+      color: #22262B !important;
+      border: 1px solid #E5E7EB !important;
+      box-shadow: none !important;
+    }
+    .trust-bento .bento-slip-chip strong { color: #BF4B35 !important; }
+
+    /* Dramatic Deep Charcoal band (#architecture) — locked to exact 960px rail */
+    #architecture, #architecture .sticky-viewport {
+      background: #22262B !important;
+      color: #F5F5F4 !important;
+    }
+    #architecture .sticky-viewport {
+      padding: 104px 36px !important;
+      gap: 48px !important;
+      align-items: center !important;
+    }
+    #architecture .sticky-top-bar,
+    #architecture .sticky-body {
+      max-width: 960px !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+    #architecture .sticky-top-bar {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: flex-end !important;
+      gap: 32px !important;
+    }
+    #architecture .sticky-heading {
+      max-width: 560px !important;
+    }
+    #architecture #st-title {
+      font-size: clamp(28px, 3vw, 38px) !important;
+      line-height: 1.14 !important;
+      letter-spacing: -0.028em !important;
+    }
+    #architecture .sticky-body {
+      display: grid !important;
+      grid-template-columns: 1fr 380px !important;
+      align-items: center !important;
+      gap: 48px !important;
+    }
+    #architecture .sticky-center-device {
+      display: flex !important;
+      justify-content: flex-end !important;
+    }
+    #architecture .spec-bento {
+      display: none !important;
+    }
+    #architecture .chk-icon {
+      color: #BF4B35 !important;
+      background: transparent !important;
+    }
+    #architecture .sticky-progress-fill {
+      background: #BF4B35 !important;
+    }
+    @media (max-width: 900px) {
+      #architecture .sticky-top-bar {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+      }
+      #architecture .sticky-body {
+        grid-template-columns: 1fr !important;
+      }
+      #architecture .sticky-center-device {
+        justify-content: center !important;
+      }
+    }
+
+    /* Clean Monochrome Square Insights Carousel (#groundwork) */
+    .insights-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 56px 0 20px;
+      padding-top: 0;
+      border-top: none;
+    }
+    #groundwork .mat-grid-4 .mat-card {
+      text-align: center;
+      align-items: center;
+    }
+    #groundwork .ed-collab-line {
+      text-align: center !important;
+      margin-top: 32px !important;
+    }
+    .insights-head-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4D4D4D;
+    }
+    .insights-nav { display: flex; gap: 8px; }
+    .insights-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      color: #22262B;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .insights-nav-btn:hover {
+      background: #22262B;
+      color: #FFFFFF;
+      border-color: #22262B;
+    }
+    .insights-carousel {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+    .insights-carousel::-webkit-scrollbar { display: none; }
+    .insight-sq,
+    .insight-sq.dark,
+    .insight-sq.oxide,
+    .insight-sq.magenta,
+    .insight-sq.marigold {
+      flex: 0 0 272px;
+      height: 272px;
+      scroll-snap-align: start;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      color: #22262B;
+    }
+    .insight-sq.oxide,
+    .insight-sq.magenta {
+      border-top: 2px solid #BF4B35;
+    }
+    .insight-sq.oxide .insight-stat,
+    .insight-sq.magenta .insight-stat {
+      color: #BF4B35;
+    }
+    .insight-sq.dark .insight-stat {
+      color: #22262B;
+    }
+    .insight-sq.illus {
+      padding: 0;
+      overflow: hidden;
+      background: #EAE2D3;
+      position: relative;
+      border: 1px solid #E5E7EB;
+    }
+    .insight-sq.illus img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .insight-sq.illus .illus-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(34,38,43,0) 0%, rgba(34,38,43,0.88) 100%);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .insight-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #6B7280;
+      opacity: 1;
+    }
+    .insight-stat {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #22262B;
+    }
+    .insight-desc {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #4D4D4D;
+      opacity: 1;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    /* Minimalist Deep Charcoal Dark Footer with Large Wordmark */
+    .footer-slab {
+      background: #22262B !important;
+      color: #F5F5F4 !important;
+      padding: 96px 36px 40px !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      overflow: hidden;
+    }
+    .footer-slab h2,
+    .footer-slab .footer-big-links a,
+    .footer-slab .f-action-row {
+      color: #F5F5F4 !important;
+    }
+    .footer-slab p,
+    .footer-slab .footer-bottom,
+    .footer-slab .footer-bottom a {
+      color: rgba(245, 245, 244, 0.65) !important;
+    }
+    .footer-slab .footer-inner {
+      max-width: 960px !important;
+      margin: 0 auto !important;
+    }
+    .footer-slab .footer-big-links a {
+      border-bottom: 1px solid rgba(245, 245, 244, 0.22) !important;
+      padding-bottom: 4px !important;
+    }
+    .footer-slab .footer-big-links a:hover {
+      border-bottom-color: #BF4B35 !important;
+    }
+    .footer-slab .f-action-row,
+    .footer-slab .f-action-row:last-child {
+      border: none !important;
+      border-top: 1px solid rgba(245, 245, 244, 0.16) !important;
+      border-bottom: 1px solid rgba(245, 245, 244, 0.16) !important;
+    }
+    .footer-slab .f-action-row:hover {
+      border-top-color: #BF4B35 !important;
+      border-bottom-color: #BF4B35 !important;
+      color: #FFFFFF !important;
+    }
+    .footer-slab .footer-bottom {
+      border-top: none !important;
+      padding-top: 12px !important;
+    }
+    .footer-mega-mark {
+      margin-top: 52px;
+      font-size: clamp(48px, 12vw, 152px);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.88;
+      color: rgba(245, 245, 244, 0.07);
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
     }
 
     /* ============================================================
@@ -2563,7 +3224,7 @@
       grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
       align-items: center !important;
       gap: 48px !important;
-      padding: 0 !important;
+      padding: 0 0 84px !important;
       overflow: visible !important;
     }
     #how-it-works .how-step-rail {
@@ -2635,24 +3296,19 @@
     #how-it-works .how-kiosk-wrap {
       grid-column: span 7;
       position: relative;
-      background: #EAE2D3;
-      border: 1px solid rgba(20, 17, 15, 0.10);
-      border-radius: 14px;
-      padding: 52px 28px 142px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
       min-height: auto;
       overflow: visible;
-      justify-content: flex-start;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
     }
     .how-stage-status {
-      position: absolute;
-      top: 18px;
-      left: 22px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(20, 17, 15, 0.56);
+      display: none !important;
     }
     #how-it-works .how-kiosk-ptt {
       cursor: pointer;
@@ -2662,15 +3318,15 @@
       transform: scale(1.06);
     }
     #how-it-works .how-kiosk-shell {
-      width: 312px;
-      background: linear-gradient(170deg, #F4F0E8 0%, #E7E1D5 100%);
-      border: 1.5px solid rgba(20, 17, 15, 0.22);
-      border-radius: 26px;
-      padding: 16px 18px 22px;
+      width: 352px;
+      background: linear-gradient(170deg, #F6F3ED 0%, #E9E3D8 100%);
+      border: 1.5px solid rgba(34, 38, 43, 0.16);
+      border-radius: 28px;
+      padding: 18px 20px 24px;
       box-shadow:
-        0 24px 48px -20px rgba(20, 17, 15, 0.26),
-        0 2px 6px rgba(20, 17, 15, 0.08),
-        inset 0 2px 0 rgba(255, 255, 255, 0.80);
+        0 32px 60px -24px rgba(34, 38, 43, 0.24),
+        0 2px 8px rgba(34, 38, 43, 0.06),
+        inset 0 2px 0 rgba(255, 255, 255, 0.85);
     }
     #how-it-works .how-kiosk-cam {
       width: 20px;
@@ -2689,7 +3345,7 @@
       background: radial-gradient(circle at 35% 35%, #3B4968, #0D111A 70%);
     }
     #how-it-works .how-kiosk-screen {
-      height: 304px;
+      height: 344px;
       border-width: 9px;
       border-radius: 13px;
       padding: 18px 16px;
@@ -2738,7 +3394,7 @@
       border: 1px solid rgba(20, 17, 15, 0.16);
       border-top: none;
       border-radius: 0 0 4px 4px;
-      padding: 10px 10px 12px;
+      padding: 18px 10px 12px;
       font-size: 9.5px;
       line-height: 1.48;
       box-shadow: 0 16px 28px -10px rgba(20, 17, 15, 0.24);
@@ -2759,7 +3415,8 @@
         grid-column: span 1;
       }
       #how-it-works .how-kiosk-wrap {
-        padding: 48px 16px 132px;
+        padding: 12px 0 120px;
+        align-items: center;
       }
       #how-it-works .how-kiosk-shell {
         width: 284px;
@@ -2786,7 +3443,7 @@
     <a class="nav-brand" href="./">
       <div class="nav-logo-badge"><img src="./assets/logo.png?v=2" alt="Jan Sahayak logo" /></div>
       <div class="nav-brand-text">
-        <strong class="font-hindi-display" style="font-size:17px;">जन सहायक</strong>
+        <strong style="font-size:15.5px;font-weight:700;letter-spacing:-0.025em;">Jan Sahayak</strong>
       </div>
     </a>
 
@@ -2814,7 +3471,7 @@
 
       <header class="hero-top-crown">
         <h1 class="hero-h1">अपना हक़, अपनी <em>ज़ुबान</em> में</h1>
-        <p style="font-size:15.5px;color:#6B6354;margin-top:8px;letter-spacing:-0.01em;">Voice-first legal assistance. No internet required.</p>
+        <p style="font-size:16px;color:#6B6354;margin-top:8px;letter-spacing:-0.015em;">Just press and ask. Free legal guidance, completely offline.</p>
       </header>
 
       <div class="hero-triad">
@@ -2957,8 +3614,8 @@
           <div class="hero-wing-icons" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           </div>
-          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Volatile Memory</h2>
-          <p>Processed on-device and cleared after each session.</p>
+          <h2><span style="color:#6B6354;font-weight:400;">02 /</span> Zero Data Saved</h2>
+          <p>Processed on-device and wiped the moment you walk away.</p>
         </div>
       </div>
 
@@ -2979,60 +3636,28 @@
     <section class="white-band" id="why-jan-sahayak">
       <div class="sec-wrap">
         <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">01 · Public Understanding</span>
-          <h2 class="ed-h2">Access to justice shouldn't depend on internet access.</h2>
-          <p class="ed-sub">Legal information can be difficult to access even when the law is clear. Without reliable connectivity, accessible information, or familiarity with government processes, people often struggle to understand which entitlements apply and what steps to take. Jan Sahayak brings essential legal information closer to communities through spoken guidance in familiar languages.</p>
+          <span class="ed-eyebrow">Public Understanding</span>
+          <h2 class="ed-h2">Justice shouldn't require a signal.</h2>
+          <p class="ed-sub">In rural India, people rarely lose their rights in a courtroom. They lose them at a government counter over missing documents. Jan Sahayak gives people clear spoken guidance in their own language, without needing internet access.</p>
         </header>
 
         <div class="mat-grid-2" data-reveal>
           <article class="mat-card">
-            <div class="community-photo-frame" style="margin-bottom: 22px; border: 1px solid rgba(20, 17, 15, 0.10);">
-              <img src="assets/illus_out_of_reach.jpg" alt="Editorial illustration of a rural citizen holding a folded notice outside a tall closed government office window" style="object-position: center center;" loading="lazy">
+            <div class="community-photo-frame" style="border: 1px solid rgba(34, 38, 43, 0.08);">
+              <img src="assets/illus_out_of_reach.jpg" alt="Editorial illustration of a rural citizen holding a folded notice outside a closed government office window" style="object-position: center center;" loading="lazy">
             </div>
-            <span class="mat-kicker">When information is out of reach</span>
-            <h3>Navigating public offices without clear guidance</h3>
-            <p>Without reliable connectivity or accessible information, people often lose daily wages across repeat visits—unsure which entitlement applies or what documents to bring.</p>
+            <span class="mat-kicker">Before</span>
+            <h3>Without clear guidance</h3>
+            <p>Repeat trips and lost daily wages over missing documents or unclear eligibility.</p>
           </article>
           <article class="mat-card accent-top">
-            <div class="community-photo-frame" style="margin-bottom: 22px; border: 1px solid rgba(20, 17, 15, 0.10);">
+            <div class="community-photo-frame" style="border: 1px solid rgba(34, 38, 43, 0.08);">
               <img src="assets/illus_guidance_accessible.jpg" alt="Editorial illustration of a rural woman holding a checklist slip beside a wall-mounted portrait voice kiosk" style="object-position: center center;" loading="lazy">
             </div>
-            <span class="mat-kicker accent">When guidance is accessible</span>
-            <h3>Understand your next step before the counter</h3>
-            <p>Visitors speak in their own language and leave with clear legal information—knowing relevant provisions, required documents, and where to seek help.</p>
+            <span class="mat-kicker accent">With Jan Sahayak</span>
+            <h3>With spoken guidance</h3>
+            <p>Know which schemes apply, which papers to carry, and where to go next.</p>
           </article>
-        </div>
-
-        <div class="agency-pillars" data-reveal>
-          <div class="agency-pillar">
-            <svg class="agency-pillar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M6 25 L16 9 L26 25 Z" stroke="#14110F" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M12 25 L16 18 L20 25" stroke="#14110F" stroke-width="1.3" stroke-linejoin="round"/>
-              <circle cx="24" cy="8" r="2.5" stroke="#D9391B" stroke-width="1.4"/>
-              <line x1="21.5" y1="10.5" x2="26.5" y2="5.5" stroke="#D9391B" stroke-width="1.4"/>
-            </svg>
-            <h4>Works without connectivity</h4>
-            <p>Runs locally on on-device hardware, supporting communities in low-connectivity settlements and block offices.</p>
-          </div>
-          <div class="agency-pillar">
-            <svg class="agency-pillar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="6" y="5" width="20" height="22" rx="2" stroke="#14110F" stroke-width="1.5"/>
-              <line x1="11" y1="11" x2="21" y2="11" stroke="#D9391B" stroke-width="1.5"/>
-              <line x1="11" y1="16" x2="21" y2="16" stroke="#14110F" stroke-width="1.3"/>
-              <line x1="11" y1="21" x2="17" y2="21" stroke="#14110F" stroke-width="1.3"/>
-            </svg>
-            <h4>Everyday rights and urgent assistance</h4>
-            <p>Covers routine entitlements—wages, pensions, ration, housing, maternity—alongside clear routing when urgent help is needed.</p>
-          </div>
-          <div class="agency-pillar">
-            <svg class="agency-pillar-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <circle cx="13" cy="10" r="4" stroke="#14110F" stroke-width="1.5"/>
-              <path d="M5 26 C5 20, 21 20, 21 26" stroke="#14110F" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M22 13 L25 16 L29 10" stroke="#D9391B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h4>From uncertainty to informed action</h4>
-            <p>Helps people prepare with verified legal information before approaching an office counter or legal aid fellow.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -3041,9 +3666,9 @@
     <section class="gray-slab" id="how-it-works">
       <div class="sec-wrap">
         <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">02 · User Experience</span>
+          <span class="ed-eyebrow">User Experience</span>
           <h2 class="ed-h2">How it works</h2>
-          <p class="ed-sub">No forms to fill. No screens to navigate. Just speak, listen, and take the information with you.</p>
+          <p class="ed-sub">No forms to fill, and no menus to navigate. Visitors press one button, speak in their own language, and walk away with a printed checklist of what to do next.</p>
         </header>
 
         <div class="how-workbench" id="how-anim-card" data-reveal>
@@ -3052,28 +3677,28 @@
               <button type="button" class="how-step-item active" data-beat="0">
                 <div class="how-step-head">
                   <span class="how-step-num">01</span>
-                  <span class="how-step-title">Speak naturally</span>
+                  <span class="how-step-title">Hold &amp; speak</span>
                 </div>
-                <p class="how-step-desc">Press and hold the microphone button. Speak naturally in your local language—starting with Hindi, Maithili, Bhojpuri, and Surjapuri in our Bihar pilot.</p>
+                <p class="how-step-desc">Ask in your local language. Starting with Hindi, Maithili, Bhojpuri, and Surjapuri.</p>
               </button>
 
               <button type="button" class="how-step-item" data-beat="1">
                 <div class="how-step-head">
                   <span class="how-step-num">02</span>
-                  <span class="how-step-title">Get spoken guidance</span>
+                  <span class="how-step-title">Listen &amp; scan</span>
                 </div>
-                <p class="how-step-desc">Jan Sahayak processes your query locally and explains relevant rights, entitlements, and next steps. You can also present a document for assistance understanding its contents.</p>
+                <p class="how-step-desc">Hear simple answers on the spot. Show a paper notice if needed, and nothing is saved.</p>
               </button>
 
               <button type="button" class="how-step-item" data-beat="2">
                 <div class="how-step-head">
                   <span class="how-step-num">03</span>
-                  <span class="how-step-title">Take your checklist</span>
+                  <span class="how-step-title">Take your slip</span>
                 </div>
-                <p class="how-step-desc">Receive an 80mm printed summary with relevant entitlements, required documents, and appropriate assistance channels to take to the concerned office or legal aid fellow.</p>
+                <p class="how-step-desc">Leave with an 80mm checklist of rights, documents, and the 15100 helpline.</p>
               </button>
 
-              <div class="how-rail-hint">Click any step or press the red mic button on the kiosk →</div>
+              <div class="how-rail-hint">Click any step or press the red mic button →</div>
             </div>
 
             <div class="how-kiosk-wrap" data-parallax="0.03" aria-label="Interactive Jan Sahayak v2 kiosk">
@@ -3114,203 +3739,59 @@
       </div>
     </section>
 
-    <!-- 03 · TRUST: PRIVACY BY DESIGN & RESPONSIBLE AI -->
+    <!-- TRUST BENTO GRID -->
     <section class="white-band" id="safeguards">
       <div class="sec-wrap">
         <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">03 · Trust</span>
-          <h2 class="ed-h2">Privacy by design &amp; responsible AI</h2>
-          <p class="ed-sub">Access to legal information requires more than an answer. It requires knowing where that answer comes from, what happens to personal information, and when human assistance is necessary.</p>
+          <span class="ed-eyebrow">Trust</span>
+          <h2 class="ed-h2">Private by design.</h2>
+          <p class="ed-sub">Every voice query and document scan runs locally on the device and clears automatically when the session ends. Nothing is sent to the cloud, and uncertain cases are always routed to human legal aid.</p>
         </header>
 
-        <div class="mat-grid-3" data-reveal>
-          <article class="mat-card">
-            <span class="mat-kicker">Data Handling</span>
-            <h3>Processed locally. Cleared after each session.</h3>
-            <p>Voice inputs and document images are processed on the device using volatile memory, masked during lookup, and cleared at the end of the interaction.</p>
-          </article>
-
-          <article class="mat-card accent-top">
-            <span class="mat-kicker accent">Verified Information</span>
-            <h3>Grounded in reviewed legal rules.</h3>
-            <p>Responses come from an audited knowledge base of legal provisions and entitlements. Unmapped queries direct users toward human assistance instead of inventing an answer.</p>
-          </article>
-
-          <article class="mat-card">
-            <span class="mat-kicker">Emergency &amp; Scope</span>
-            <h3>Guidance when possible. Human assistance when necessary.</h3>
-            <p>Jan Sahayak provides preliminary legal information, not legal representation. Situations involving immediate danger are directed to emergency services.</p>
-            <div style="margin-top:8px;padding-top:10px;border-top:1px solid rgba(20,17,15,0.08);font-size:13px;color:var(--ink);">
-              <strong>112</strong> Emergency · <strong>181</strong> Women · <strong>15100</strong> Legal Aid
+        <div class="safeguards-swiss-grid" data-reveal>
+          <!-- 0 Bytes · Empty tick-ruler bar -->
+          <div class="insight-sq">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Outbound Data</span>
+              <span class="insight-stat" style="font-size:32px;color:#BF4B35;">0 B</span>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 · COMMUNITY: BUILT ALONGSIDE COMMUNITIES -->
-    <section class="gray-slab" id="groundwork">
-      <div class="sec-wrap">
-        <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">04 · Community</span>
-          <h2 class="ed-h2">Built alongside Janman People's Foundation in Purnia, Bihar</h2>
-          <p class="ed-sub">Jan Sahayak builds on grassroots legal assistance and community engagement in the Seemanchal region of Bihar, shaped by the issues people encounter when claiming entitlements and seeking legal support.</p>
-        </header>
-
-        <div class="mat-grid-4" data-reveal>
-          <div class="mat-card">
-            <div class="mat-kpi-num">149</div>
-            <h3>Entitlements documented</h3>
-            <p>Documented across central and Bihar government provisions.</p>
-          </div>
-          <div class="mat-card">
-            <div class="mat-kpi-num">67</div>
-            <h3>Reviewed by legal fellows</h3>
-            <p>Entitlement entries reviewed by independent legal fellows.</p>
-          </div>
-          <div class="mat-card">
-            <div class="mat-kpi-num">549</div>
-            <h3>Baselines surveyed</h3>
-            <p>Household baselines surveyed across Purnia district.</p>
-          </div>
-          <div class="mat-card accent-top">
-            <div class="mat-kpi-num accent">227</div>
-            <h3>Legal cases filed</h3>
-            <p>Community legal cases filed and tracked between 2024 and 2026.</p>
-          </div>
-        </div>
-
-        <div class="ed-collab-line" data-reveal>
-          Collaborators: Patna High Court Filing · CNLU Research · Purnia Seemanchal Settlements · DLSA Seemanchal
-        </div>
-
-        <div class="community-photo-grid" data-reveal>
-          <figure class="community-photo-card">
-            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
-              <img src="assets/illus_remote_settlements.jpg" alt="Editorial illustration of a community legal worker and two rural Bihar residents reviewing a document outside a village home" style="object-position: center center;" loading="lazy">
+            <div>
+              <div style="width:100%;height:12px;border-bottom:1px solid #22262B;background:repeating-linear-gradient(90deg,rgba(34,38,43,0.22) 0 1px,transparent 1px 6px);margin-bottom:12px;"></div>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">Sent to the internet. Cleared on-device when you walk away.</p>
             </div>
-            <figcaption>
-              <div class="community-photo-kicker">Working in remote settlements</div>
-              <p class="community-photo-caption">Supporting communities where reliable connectivity cannot be assumed.</p>
-            </figcaption>
-          </figure>
-          <figure class="community-photo-card">
-            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
-              <img src="assets/illus_preparing_services.jpg" alt="Editorial illustration of a woman holding a printed checklist slip at a public service counter window" style="object-position: center center;" loading="lazy">
-            </div>
-            <figcaption>
-              <div class="community-photo-kicker">Preparing for public services</div>
-              <p class="community-photo-caption">Helping residents understand documents and procedures before approaching government offices.</p>
-            </figcaption>
-          </figure>
-          <figure class="community-photo-card">
-            <div class="community-photo-frame" style="border: 1px solid rgba(20, 17, 15, 0.10);">
-              <img src="assets/illus_everyday_entitlements.jpg" alt="Editorial illustration of two women reviewing an open booklet about everyday entitlements at a wooden table" style="object-position: center center;" loading="lazy">
-            </div>
-            <figcaption>
-              <div class="community-photo-kicker">Everyday entitlements</div>
-              <p class="community-photo-caption">Making information about pensions, ration, wages, and maternity benefits easier to access.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · PARTICIPATION: EXPLORE, UNDERSTAND & CONTRIBUTE -->
-    <section class="white-band" id="participate">
-      <div class="sec-wrap">
-        <header class="ed-head" data-reveal>
-          <span class="ed-eyebrow">05 · Participation</span>
-          <h2 class="ed-h2">Explore, inspect, and contribute</h2>
-          <p class="ed-sub">Jan Sahayak is designed as open infrastructure. Explore the experience, inspect the hardware and software, or contribute to making the system more useful, accessible, and maintainable.</p>
-        </header>
-
-      <div class="cards-3col">
-        <a class="art-card" href="./kiosk-web/" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Browser Simulation</span>
-              <span>Regional Voices</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Browser simulator</h3>
-            <p style="margin-top: 10px;">Experience how voice-based legal guidance works, explore supported languages, and see how an interaction becomes a printed checklist.</p>
-          </div>
-          <span style="font-size:13.5px;font-weight:600;color:#D9391B;margin-top:14px;">Open Simulator →</span>
-        </a>
-
-        <a class="art-card" href="./hardware/" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Open Hardware</span>
-              <span>CERN-OHL-P-2.0</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Hardware and CAD</h3>
-            <p style="margin-top: 10px;">Explore the physical architecture, inspect components, and access the enclosure design files.</p>
-          </div>
-          <span style="font-size:13.5px;font-weight:600;color:#14110F;margin-top:14px;">Open 3D Studio →</span>
-        </a>
-
-        <a class="art-card" href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="padding: 26px 24px; min-height: 184px;">
-          <div>
-            <div class="art-meta">
-              <span class="art-badge">Repository</span>
-              <span>MIT · CC-BY-4.0</span>
-            </div>
-            <h3 style="font-size: 19px; margin-top: 14px;">Repository</h3>
-            <p style="margin-top: 10px;">Review the software, legal knowledge architecture, and technical documentation, or contribute to future field deployments.</p>
-          </div>
-          <span style="font-size:13.5px;font-weight:600;color:#14110F;margin-top:14px;">View GitHub ↗</span>
-        </a>
-      </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
-    <section class="gray-slab" id="faq">
-      <div class="sec-wrap">
-        <div class="faq-balanced-grid" data-reveal>
-          <div>
-            <span class="ed-eyebrow">06 · Questions &amp; Answers</span>
-            <h2 class="ed-h2">Common questions</h2>
-            <p class="ed-sub" style="margin-top: 12px;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
-            <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">
-              Technical or pilot questions? <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="color: var(--vermilion); font-weight: 600; text-decoration: none;">Open an issue ↗</a>
-            </p>
           </div>
 
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>What happens when the kiosk has no internet connection?</summary>
-              <p>Speech recognition, document reading, and entitlement lookup run locally on the kiosk hardware, so it works without cellular signal or broadband. The online demo on this website is a browser simulation; field deployments run on the physical unit.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How does Jan Sahayak understand different languages and dialects?</summary>
-              <p>It uses modular, locally running speech recognition so language packs can be adapted by region. Our Purnia pilot begins with Hindi, Maithili, Bhojpuri, and Surjapuri; when speech confidence is low, the kiosk asks the visitor to repeat or offers simple choices rather than guessing.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Does the kiosk store voice recordings or personal information?</summary>
-              <p>Voice inputs and optional document scans are processed in volatile memory during the session, with sensitive numbers masked during lookup. Session data is cleared once the interaction ends.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How reliable are its legal answers?</summary>
-              <p>Responses are matched against a reviewed knowledge base of 149 central and Bihar provisions rather than open-ended AI generation. When a question falls outside mapped rules, the kiosk directs the visitor to a human legal aid fellow.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Why use a dedicated kiosk instead of a smartphone or tablet?</summary>
-              <p>Many people do not own a smartphone or prefer not to speak about sensitive disputes over cloud apps. A shared community kiosk with one physical button, local processing, and a printed 80mm checklist removes device, literacy, and connectivity barriers.</p>
-            </details>
-            <details class="faq-item">
-              <summary>What happens when someone needs a lawyer?</summary>
-              <p>Jan Sahayak provides preliminary legal information, not representation. It prints the relevant documents and helpline numbers (including 15100 for free legal aid) so visitors can meet a legal aid fellow or visit an office counter prepared.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can local technicians maintain and repair the hardware?</summary>
-              <p>Yes. The OpenSCAD enclosure opens with standard screws, and the core parts—7-inch display, USB camera, 80mm thermal printer, and push button—are off-the-shelf components that can be swapped locally, alongside offline rule-pack updates.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can other communities adapt or deploy Jan Sahayak?</summary>
-              <p>Yes. Software is MIT-licensed, enclosure CAD files use CERN-OHL-P-2.0, and the legal rules and evaluation datasets are published under CC-BY-4.0 so other legal-aid groups can inspect and adapt them.</p>
-            </details>
+          <!-- 80 mm · Checklist outline -->
+          <div class="insight-sq">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Takeaway</span>
+              <span class="insight-stat" style="font-size:32px;">80mm</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 120 34" width="120" height="34" aria-hidden="true" style="margin-bottom:10px;display:block;">
+                <rect x="0" y="3" width="28" height="28" rx="3" fill="none" stroke="#22262B" stroke-width="1.4"/>
+                <line x1="6" y1="11" x2="22" y2="11" stroke="#BF4B35" stroke-width="2"/>
+                <line x1="6" y1="17" x2="20" y2="17" stroke="#22262B" stroke-width="1.3"/>
+                <line x1="6" y1="23" x2="17" y2="23" stroke="#9CA3AF" stroke-width="1.3"/>
+              </svg>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">Printed checklist with papers needed &amp; 15100 legal aid (NALSA).</p>
+            </div>
+          </div>
+
+          <!-- 1.2s · Minimal orbital ring -->
+          <div class="insight-sq">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="insight-kicker">Response</span>
+              <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+                <circle cx="22" cy="22" r="16" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
+                <path d="M22 6 A16 16 0 0 1 36.8 28.2" fill="none" stroke="#22262B" stroke-width="2.2"/>
+                <circle cx="36.8" cy="28.2" r="2.5" fill="#22262B"/>
+              </svg>
+            </div>
+            <div>
+              <div class="insight-stat" style="font-size:32px;margin-bottom:8px;">1.2s</div>
+              <p class="insight-desc" style="margin-top:0;padding-top:10px;">Consistent local speed without cellular signal or cloud wait.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -3436,6 +3917,168 @@
     </section>
 
 
+    <!-- 04 · COMMUNITY: BUILT ALONGSIDE COMMUNITIES -->
+    <section class="gray-slab" id="groundwork">
+      <div class="sec-wrap">
+        <header class="ed-head" data-reveal>
+          <span class="ed-eyebrow">Community</span>
+          <h2 class="ed-h2">Grounded in Purnia, Bihar.</h2>
+          <p class="ed-sub">Built with Janman People's Foundation across 12 settlements in Purnia. Most families aren't denied in court. They get turned away at a counter because a document is missing.</p>
+        </header>
+
+        <div class="insights-head-row" data-reveal style="margin-top:0;">
+          <span class="insights-head-label">1,590 households · 149 provisions · 67 reviewed · 227 cases filed</span>
+          <div class="insights-nav">
+            <button type="button" class="insights-nav-btn" aria-label="Scroll insights left" onclick="document.getElementById('insights-carousel').scrollBy({left:-274,behavior:'smooth'})">‹</button>
+            <button type="button" class="insights-nav-btn" aria-label="Scroll insights right" onclick="document.getElementById('insights-carousel').scrollBy({left:274,behavior:'smooth'})">›</button>
+          </div>
+        </div>
+
+        <div class="insights-carousel" id="insights-carousel" data-reveal>
+          <!-- 76.9% · Tick-mark ruler bar pattern -->
+          <div class="insight-sq oxide">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Entitlement Gap</span>
+              <span class="insight-stat" style="font-size:38px;">76.9%</span>
+            </div>
+            <div>
+              <div style="width:100%;height:14px;border-bottom:1px solid #22262B;background:repeating-linear-gradient(90deg,rgba(34,38,43,0.28) 0 1px,transparent 1px 6px);position:relative;margin-bottom:12px;">
+                <div style="position:absolute;left:0;bottom:0;height:6px;width:76.9%;background:#BF4B35;"></div>
+              </div>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">1,222 of 1,590 households face at least one ID or entitlement gap.</p>
+            </div>
+          </div>
+
+          <!-- 45.2% · Diagonal-hatch circles pattern -->
+          <div class="insight-sq dark">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Education</span>
+              <span class="insight-stat" style="font-size:38px;">45.2%</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 220 40" width="100%" height="40" aria-hidden="true" style="margin-bottom:10px;display:block;">
+                <defs>
+                  <pattern id="hatchMono" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="5" stroke="#22262B" stroke-width="1" stroke-opacity="0.45"/>
+                  </pattern>
+                </defs>
+                <circle cx="20" cy="20" r="17" fill="#22262B"/>
+                <circle cx="62" cy="20" r="17" fill="#22262B"/>
+                <circle cx="104" cy="20" r="17" fill="url(#hatchMono)" stroke="#22262B" stroke-width="1" stroke-opacity="0.45"/>
+                <circle cx="146" cy="20" r="17" fill="url(#hatchMono)" stroke="#22262B" stroke-width="1" stroke-opacity="0.45"/>
+                <circle cx="188" cy="20" r="17" fill="url(#hatchMono)" stroke="#22262B" stroke-width="1" stroke-opacity="0.45"/>
+              </svg>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">Never-enrolled kids (ages 4–12) citing “no documents” as #1 barrier.</p>
+            </div>
+          </div>
+
+          <!-- 39.7% · Orbital arc ring with endpoint dot -->
+          <div class="insight-sq magenta">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="insight-kicker">Missing Papers</span>
+              <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <circle cx="32" cy="32" r="24" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
+                <path d="M32 8 A24 24 0 0 1 46.5 51.1" fill="none" stroke="#22262B" stroke-width="2.5"/>
+                <circle cx="46.5" cy="51.1" r="3" fill="#22262B"/>
+              </svg>
+            </div>
+            <div>
+              <div class="insight-stat" style="font-size:36px;margin-bottom:8px;">39.7%</div>
+              <p class="insight-desc" style="margin-top:0;padding-top:10px;">632 households need Caste, Income, and Residence certificates together.</p>
+            </div>
+          </div>
+
+          <!-- 40.4% · Minimal geometric stair-step bars -->
+          <div class="insight-sq">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Food Security</span>
+              <span class="insight-stat" style="font-size:38px;">40.4%</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 220 44" width="100%" height="44" aria-hidden="true" style="margin-bottom:10px;display:block;">
+                <rect x="0" y="6" width="55" height="38" fill="#22262B"/>
+                <rect x="55" y="18" width="55" height="26" fill="#4D4D4D"/>
+                <rect x="110" y="28" width="55" height="16" fill="#D1D5DB"/>
+                <rect x="165" y="36" width="55" height="8" fill="#E5E7EB"/>
+                <line x1="0" y1="43.5" x2="220" y2="43.5" stroke="#22262B" stroke-width="1"/>
+              </svg>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">642 households have no ration card. 87.6% have lived in the same ward over 10 years.</p>
+            </div>
+          </div>
+
+          <!-- 45% · Minimalist horizontal split ticks -->
+          <div class="insight-sq marigold">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <span class="insight-kicker">Voice-First Need</span>
+              <span class="insight-stat" style="font-size:38px;">45%</span>
+            </div>
+            <div>
+              <div style="display:flex;height:8px;width:100%;margin-bottom:12px;border:1px solid #22262B;">
+                <div style="width:45%;background:#22262B;"></div>
+                <div style="width:55%;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(34,38,43,0.18) 4px 5px);"></div>
+              </div>
+              <p class="insight-desc" style="margin-top:0;padding-top:0;border-top:none;">Of responding young women are illiterate or sign-only.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-collab-line" data-reveal style="margin-top:24px;">
+          Collaborators: Patna High Court Filing · CNLU Research · Purnia Seemanchal Settlements · DLSA Seemanchal
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6B: BALANCED 2-COLUMN FAQ -->
+    <section class="white-band" id="faq">
+      <div class="sec-wrap">
+        <div class="faq-balanced-grid" data-reveal>
+          <div>
+            <span class="ed-eyebrow">06 · Questions &amp; Answers</span>
+            <h2 class="ed-h2">Common questions</h2>
+            <p class="ed-sub" style="margin-top: 12px;">Plain answers about how Jan Sahayak works in the browser and in the field.</p>
+            <p style="margin-top: 20px; font-size: 13px; color: var(--muted);">
+              Technical or pilot questions? <a href="https://github.com/AdityaDiundi/jan-sahayak" target="_blank" rel="noopener" style="color: var(--vermilion); font-weight: 600; text-decoration: none;">Open an issue ↗</a>
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What happens when the kiosk has no internet connection?</summary>
+              <p>Speech recognition, document reading, and entitlement lookup run locally on the kiosk hardware, so it works without cellular signal or broadband. The online demo on this website is a browser simulation; field deployments run on the physical unit.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does Jan Sahayak understand different languages and dialects?</summary>
+              <p>It uses modular, locally running speech recognition so language packs can be adapted by region. Our Purnia pilot begins with Hindi, Maithili, Bhojpuri, and Surjapuri; when speech confidence is low, the kiosk asks the visitor to repeat or offers simple choices rather than guessing.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the kiosk store voice recordings or personal information?</summary>
+              <p>Voice inputs and optional document scans are processed in volatile memory during the session, with sensitive numbers masked during lookup. Session data is cleared once the interaction ends.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How reliable are its legal answers?</summary>
+              <p>Responses are matched against a reviewed knowledge base of 149 central and Bihar provisions rather than open-ended AI generation. When a question falls outside mapped rules, the kiosk directs the visitor to a human legal aid fellow.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why use a dedicated kiosk instead of a smartphone or tablet?</summary>
+              <p>Many people do not own a smartphone or prefer not to speak about sensitive disputes over cloud apps. A shared community kiosk with one physical button, local processing, and a printed 80mm checklist removes device, literacy, and connectivity barriers.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens when someone needs a lawyer?</summary>
+              <p>Jan Sahayak provides preliminary legal information, not representation. It prints the relevant documents and helpline numbers (including 15100 for free legal aid) so visitors can meet a legal aid fellow or visit an office counter prepared.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can local technicians maintain and repair the hardware?</summary>
+              <p>Yes. The enclosure opens with standard screws. Its main parts (7-inch screen, USB camera, 80mm thermal printer, and push button) are off-the-shelf and easy to replace locally, with offline updates for legal rules.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can other communities adapt or deploy Jan Sahayak?</summary>
+              <p>Yes. Software is MIT-licensed, enclosure CAD files use CERN-OHL-P-2.0, and the legal rules and evaluation datasets are published under CC-BY-4.0 so other legal-aid groups can inspect and adapt them.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 7: BOLD SHIELD-NAVY ROUNDED FOOTER SLAB -->
     <footer class="footer-slab">
       <div class="footer-inner">
@@ -3464,14 +4107,15 @@
         <div class="footer-bottom">
           <div>Jan Sahayak · MIT (Software) · CERN-OHL-P-2.0 (Hardware) · Partner: Janman People's Foundation</div>
           <div>
-            <a href="./">Overview</a> ·
-            <a href="#why-jan-sahayak">Why It Exists</a> ·
-            <a href="#how-it-works">How It Works</a> ·
-            <a href="#safeguards">Trust</a> ·
-            <a href="#groundwork">Community</a> ·
-            <a href="#participate">Participate</a>
+            <a href="#hero-slab">System</a> ·
+            <a href="#how-it-works">Experience</a> ·
+            <a href="#architecture">Hardware</a> ·
+            <a href="#groundwork">Field Proof</a> ·
+            <a href="#faq">FAQ</a> ·
+            <a href="./kiosk-web/">Simulator</a>
           </div>
         </div>
+        <div class="footer-mega-mark" aria-hidden="true">JAN SAHAYAK</div>
       </div>
     </footer>
   </div>
@@ -4012,7 +4656,7 @@
               const p2 = smoothstep(0.24, 0.64, d);
               const p3 = smoothstep(0.62, 1.0, d);
 
-              const topEntryX = -Math.min(295, viewW * 0.24);
+              const topEntryX = -Math.min(460, viewW * 0.34);
               let x = lerp(topEntryX, -xWing, p1);
               x = lerp(x, xFarR, p2);
               x = lerp(x, -xWing * 0.96, p3);
@@ -4098,17 +4742,17 @@
         sub: 'Jan Sahayak uses locally running speech recognition to understand everyday spoken queries, including regional language variations.',
         bullets: [
           'IndicConformer-based speech recognition (MIT) tuned for noisy clinic rooms',
-          'Modular language packs—Purnia pilot starts with Hindi, Maithili, Bhojpuri, and Surjapuri',
-          'Offline inference on local hardware with a measured 10.9% Hindi ASR WER (prototype)'
+          'Local language packs. Our Purnia pilot starts with Hindi, Maithili, Bhojpuri, and Surjapuri.',
+          'Offline inference: ~89% word accuracy on noisy-room Hindi speech tests (10.9% WER)'
         ],
         specs: [
-          { k: 'Measured Hindi WER', v: '10.9%', wide: false },
+          { k: 'Noisy-Room Hindi Accuracy', v: '~89%', wide: false },
           { k: 'Language Packs', v: 'Modular', wide: false },
           { k: 'Network Mode', v: 'Offline Edge', wide: true }
         ],
         xray: false, cam: false, slip: false, rot: 'rotateX(-6deg) rotateY(-22deg)',
         screen: `
-          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · सुरक्षित</span><span class="lcd-listen-pill">सुन रहा है</span></div>
+          <div class="lcd-top"><span class="lcd-trust"><span class="lcd-trust-dot"></span>बिना इंटरनेट · सुरक्षित</span><span class="lcd-listen-pill">सुन रही हूँ…</span></div>
           <div class="lcd-hl"><h2>अपनी बात बोलकर कहें</h2><p>हिन्दी · मैथिली · भोजपुरी · सुरजापुरी</p></div>
           <div class="lcd-list">
             <div class="lcd-row"><div><span class="r-main">मज़दूरी या कानूनी नोटिस</span><span class="r-sub">मुफ़्त वकील · 15100</span></div><span>›</span></div>
@@ -4126,7 +4770,7 @@
         ],
         specs: [
           { k: 'Safety Tests', v: '57 / 57', wide: false },
-          { k: 'Processing', v: 'Volatile RAM', wide: false },
+          { k: 'Processing', v: 'Zero Data Saved', wide: false },
           { k: 'Rule Matching', v: 'Reviewed Rules', wide: true }
         ],
         xray: false, cam: true, slip: false, rot: 'rotateX(-3deg) rotateY(14deg)',
@@ -4140,8 +4784,8 @@
           <div class="lcd-foot">पर्ची प्रिंट तैयार हो रही है</div>`
       },
       {
-        title: 'Infrastructure that can be inspected and repaired.',
-        sub: 'The physical kiosk is built around accessible, replaceable components rather than a sealed proprietary system.',
+        title: 'Zero cloud. Zero cables. Zero guesswork.',
+        sub: 'Built around accessible, replaceable components rather than a sealed proprietary box.',
         bullets: [
           'Jetson Orin Nano 8GB compute module running locally on 25W power',
           'Integrated 7-inch touchscreen and standard 80mm thermal printer',
