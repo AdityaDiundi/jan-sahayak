@@ -193,11 +193,7 @@
       position: relative;
       min-height: 100vh;
       border-radius: 0;
-      background:
-        radial-gradient(640px circle at var(--mx) var(--my), rgba(217, 57, 27, 0.11), rgba(235, 168, 120, 0.06) 42%, transparent 72%),
-        radial-gradient(900px circle at 18% 22%, rgba(232, 214, 185, 0.55), transparent 60%),
-        radial-gradient(900px circle at 82% 78%, rgba(226, 200, 174, 0.45), transparent 60%),
-        linear-gradient(180deg, #FBF8F1 0%, #F3ECE0 100%);
+      background: #D8CEBC;
       border: none;
       border-bottom: 1px solid rgba(20, 17, 15, 0.09);
       overflow: clip;
@@ -218,19 +214,134 @@
       .hero-slab { min-height: auto; justify-content: flex-start; padding: 78px 20px 56px; }
     }
 
+    /* ============================================================
+       SEAMLESS PHOTOGRAPHY STUDIO CYCLORAMA + LIVING KEY LIGHT
+       Matches matte curved paper sweep with subtle ambient motion
+       ============================================================ */
+    .hero-cyc {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-cyc-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hero-cyc-key {
+      position: absolute;
+      inset: -14%;
+      background:
+        radial-gradient(52% 48% at 50% 34%, rgba(255, 252, 246, 0.62) 0%, rgba(248, 241, 229, 0.24) 48%, transparent 74%);
+      animation: heroCycKeyDrift 18s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .hero-cyc-fill {
+      position: absolute;
+      inset: -12%;
+      background:
+        radial-gradient(46% 36% at 62% 58%, rgba(255, 246, 232, 0.42) 0%, rgba(220, 206, 184, 0.14) 52%, transparent 76%),
+        radial-gradient(42% 38% at 34% 28%, rgba(196, 180, 155, 0.18) 0%, transparent 70%);
+      animation: heroCycFillDrift 24s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    /* Broad, natural elliptical studio softbox backlight leaning subtly with pointer (no circular spotlight blob) */
+    .hero-cyc-cursor {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 76% 58% at var(--mx) 26%, rgba(255, 252, 244, 0.62) 0%, rgba(255, 244, 224, 0.24) 44%, transparent 74%),
+        linear-gradient(108deg, rgba(164, 146, 120, 0.10) 0%, transparent 48%, rgba(255, 250, 238, 0.18) 100%);
+      mix-blend-mode: soft-light;
+    }
+    .hero-cyc-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    /* Grounded 3-layer studio contact shadows locked directly to the kiosk base */
+    .kiosk-shadow-stack {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      --sx: 0px;
+    }
+    /* 1. Soft directional back-wall drop shadow separating ivory chassis from cream roll */
+    .kiosk-wall-cast {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 306px;
+      height: 416px;
+      transform: translate(calc(-50% + 16px + var(--sx)), calc(-50% + 10px));
+      border-radius: 30px;
+      background: radial-gradient(ellipse 68% 72% at 54% 58%, rgba(56, 42, 28, 0.19) 0%, rgba(76, 58, 38, 0.08) 54%, transparent 78%);
+      filter: blur(20px);
+    }
+    /* 2. Soft wide floor cast shadow spreading slightly behind and outward beneath the base */
+    .kiosk-floor-cast {
+      position: absolute;
+      left: 50%;
+      bottom: -20px;
+      width: 372px;
+      height: 30px;
+      transform: translateX(calc(-50% + var(--sx) * 0.6));
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(40, 28, 16, 0.44) 0%, rgba(64, 48, 30, 0.16) 52%, transparent 80%);
+      filter: blur(11px);
+    }
+    /* 3. Razor-tight dark ambient occlusion (AO) contact line directly beneath perspective-projected bottom edge (-3.75px) */
+    .kiosk-ao-line {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 288px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(22, 15, 8, 0.78) 0%, rgba(36, 26, 16, 0.42) 60%, transparent 88%);
+      filter: blur(2.8px);
+    }
+    @media (max-width: 820px) {
+      .kiosk-wall-cast { width: 268px; height: 372px; }
+      .kiosk-floor-cast { width: 320px; height: 24px; bottom: -16px; }
+      .kiosk-ao-line { width: 256px; height: 8px; bottom: -6px; }
+    }
+    @keyframes heroCycKeyDrift {
+      0%, 100% { transform: translate3d(-3.5%, -1.5%, 0) scale(1.0); opacity: 0.88; }
+      50%      { transform: translate3d(3.8%, 2.2%, 0) scale(1.07); opacity: 1.0; }
+    }
+    @keyframes heroCycFillDrift {
+      0%, 100% { transform: translate3d(3%, 1.5%, 0) scale(1.02); opacity: 0.72; }
+      50%      { transform: translate3d(-3.5%, -2%, 0) scale(1.06); opacity: 0.96; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-cyc-key, .hero-cyc-fill { animation: none !important; }
+    }
+    @media (max-width: 720px) {
+      .hero-cyc-svg { transform: scaleX(1.38); transform-origin: center top; }
+    }
+
     /* Soft Center Studio Halo Behind 3D Kiosk */
     .hero-aura {
       position: absolute;
       top: 52%;
       left: 50%;
-      width: 580px;
-      height: 440px;
+      width: 560px;
+      height: 430px;
       transform: translate(-50%, -48%);
       pointer-events: none;
       z-index: 2;
       border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%, rgba(217, 57, 27, 0.14) 0%, rgba(200, 122, 91, 0.06) 46%, transparent 72%);
-      filter: blur(28px);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.42) 0%, rgba(200, 122, 91, 0.04) 48%, transparent 74%);
+      filter: blur(26px);
     }
 
     .hero-webgl-canvas {
@@ -241,9 +352,11 @@
       pointer-events: none;
       display: block;
       z-index: 26;
+      filter: drop-shadow(0 12px 14px rgba(42, 30, 18, 0.24)) drop-shadow(0 3px 5px rgba(42, 30, 18, 0.16));
     }
     .hero-webgl-canvas.back {
       z-index: 8;
+      filter: drop-shadow(10px 18px 22px rgba(48, 36, 22, 0.20)) drop-shadow(2px 6px 8px rgba(48, 36, 22, 0.12));
     }
 
     .hero-top-crown {
@@ -256,7 +369,7 @@
       margin-bottom: 24px;
     }
 
-    /* Distinct Sculpted Devanagari Display (Yatra One) */
+    /* Clean Architectural Devanagari Display (Zero Shadow) */
     .hero-h1 {
       font-family: "Yatra One", "Hind", serif;
       font-size: clamp(44px, 5vw, 66px);
@@ -264,21 +377,13 @@
       line-height: 1.08;
       letter-spacing: -0.01em;
       color: #14110F;
-      text-shadow:
-        0 1px 0 #DDD4C3,
-        0 2px 0 #CEC2AE,
-        0 3px 0 #BFB19B,
-        0 12px 26px rgba(20, 17, 15, 0.10);
+      text-shadow: none;
       margin: 0;
     }
     .hero-h1 em {
       font-style: normal;
-      color: #D9391B;
-      text-shadow:
-        0 1px 0 #B32B12,
-        0 2px 0 #94220D,
-        0 3px 0 #781908,
-        0 12px 26px rgba(217, 57, 27, 0.18);
+      color: #C73E23;
+      text-shadow: none;
     }
 
     .hero-triad {
@@ -370,7 +475,7 @@
     }
     .hero-orbit-vp:active { cursor: grabbing; }
 
-    .scale-hero { transform: scale(0.92); transform-style: preserve-3d; }
+    .scale-hero { transform: scale(0.92); transform-style: preserve-3d; position: relative; z-index: 2; }
     @media (max-width: 620px) {
       .hero-orbit-vp { width: 268px; height: 372px; max-width: 100%; }
       .scale-hero { transform: scale(0.73); }
@@ -467,12 +572,32 @@
 
     .face-front {
       position: absolute; inset: 0; border-radius: 26px;
-      background: linear-gradient(172deg, #efece5 0%, var(--shell) 58%, #e2ddd3 100%);
+      background:
+        radial-gradient(120% 85% at 48% 12%, rgba(255, 254, 250, 0.72) 0%, rgba(255, 254, 250, 0) 58%),
+        linear-gradient(172deg, #F6F3EC 0%, #ECE7DC 58%, #E1DAD0 100%);
       transform: translateZ(61px); transform-style: preserve-3d;
-      box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), inset 0 -3px 6px rgba(20,20,20,0.08), 0 0 0 1px rgba(20,20,20,0.12);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.94),
+        inset 0 -4px 7px rgba(44, 32, 20, 0.09),
+        inset 1px 0 2px rgba(255, 255, 255, 0.55),
+        inset -1px 0 2px rgba(44, 32, 20, 0.05),
+        0 0 0 1px rgba(44, 34, 24, 0.15);
       padding: 10px 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
       backface-visibility: hidden; transition: background 0.25s ease;
     }
+    /* Fine bead-blasted matte solid-surface / ceramic mineral speckle */
+    .face-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0.042;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+    }
+    .device-3d.xray .face-front::before { opacity: 0; }
     .device-3d.xray .face-front { background: rgba(235,231,223,0.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.28); }
     .face-front-rear-rim {
       position: absolute; inset: 0; border-radius: 26px; background: #d9d3c7;
@@ -3705,9 +3830,11 @@
     }
     .hero-bottom-dock > a {
       animation: heroRise 860ms var(--ease-editorial) 260ms backwards;
+      box-shadow: 0 12px 24px -7px rgba(138, 40, 20, 0.44), 0 3px 7px rgba(48, 30, 18, 0.18);
     }
     .hero-bottom-dock > a:nth-child(2) {
       animation-delay: 340ms;
+      box-shadow: 0 10px 22px -7px rgba(48, 34, 20, 0.25), 0 2px 6px rgba(48, 34, 20, 0.10);
     }
 
     /* Smooth GPU-composited scroll parallax targets */
@@ -4105,6 +4232,91 @@
   <div class="outer-frame">
     <!-- SECTION 1: INTERACTIVE GRADIENT HERO + 3D DEVANAGARI HEADLINE + CENTERED KIOSK -->
     <section class="hero-slab" id="hero-slab">
+      <div class="hero-cyc" aria-hidden="true">
+        <svg class="hero-cyc-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Soft blur for photographic studio shadow transitions -->
+            <filter id="cyc-soft" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="16"/>
+            </filter>
+            <!-- Recessed ambient left/right studio walls -->
+            <linearGradient id="cyc-wall-l" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C9BBA5"/>
+              <stop offset="56%" stop-color="#C0B199"/>
+              <stop offset="100%" stop-color="#A99980"/>
+            </linearGradient>
+            <linearGradient id="cyc-wall-r" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#A99980"/>
+              <stop offset="44%" stop-color="#C0B199"/>
+              <stop offset="100%" stop-color="#C9BBA5"/>
+            </linearGradient>
+            <!-- Outer studio floor wings beyond paper roll edge -->
+            <linearGradient id="cyc-floor-wing" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C4B69F"/>
+              <stop offset="14%" stop-color="#DDD3C2"/>
+              <stop offset="55%" stop-color="#E8E0D1"/>
+              <stop offset="100%" stop-color="#EEE7DA"/>
+            </linearGradient>
+            <!-- Main seamless paper sweep: vertical roll -> soft cove curve -> bright studio floor -->
+            <linearGradient id="cyc-roll-v" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E4DAC7"/>
+              <stop offset="28%" stop-color="#EFE8DB"/>
+              <stop offset="56%" stop-color="#EAE2D2"/>
+              <stop offset="68%" stop-color="#E4DAC8"/>
+              <stop offset="76%" stop-color="#EFE8DC"/>
+              <stop offset="88%" stop-color="#F8F4EC"/>
+              <stop offset="100%" stop-color="#F4EFE5"/>
+            </linearGradient>
+            <!-- Soft radial key light sculpted across vertical roll -->
+            <radialGradient id="cyc-roll-key" cx="50%" cy="32%" r="54%">
+              <stop offset="0%" stop-color="#FBF8F2" stop-opacity="0.88"/>
+              <stop offset="52%" stop-color="#F0E9DC" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#C8B9A2" stop-opacity="0.22"/>
+            </radialGradient>
+            <!-- Side falloff shadows hugging the left/right edges of the paper roll -->
+            <linearGradient id="cyc-roll-edge-l" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9A8B74" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#9A8B74" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="cyc-roll-edge-r" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stop-color="#9A8B74" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#9A8B74" stop-opacity="0"/>
+            </linearGradient>
+            <!-- Subtle cove bounce horizon line -->
+            <radialGradient id="cyc-cove-sheen" cx="50%" cy="72%" r="48%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+              <stop offset="58%" stop-color="#F6F0E4" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Background recessed studio walls & outer floor -->
+          <rect x="0" y="0" width="320" height="672" fill="url(#cyc-wall-l)"/>
+          <rect x="1280" y="0" width="320" height="672" fill="url(#cyc-wall-r)"/>
+          <rect x="0" y="652" width="1600" height="248" fill="url(#cyc-floor-wing)"/>
+
+          <!-- Soft drop shadows behind vertical roll edges -->
+          <rect x="274" y="0" width="26" height="632" fill="url(#cyc-roll-edge-r)" opacity="0.52"/>
+          <rect x="1300" y="0" width="26" height="632" fill="url(#cyc-roll-edge-l)" opacity="0.52"/>
+
+          <!-- Exact curved cyclorama paper sweep (vertical roll curving onto floor) -->
+          <path d="M 296 0 L 1304 0 L 1304 510 C 1304 606 1318 648 1358 666 L 1600 792 L 1600 900 L 0 900 L 0 792 L 242 666 C 282 648 296 606 296 510 Z" fill="url(#cyc-roll-v)"/>
+          <path d="M 296 0 L 1304 0 L 1304 510 C 1304 606 1318 648 1358 666 L 1600 792 L 1600 900 L 0 900 L 0 792 L 242 666 C 282 648 296 606 296 510 Z" fill="url(#cyc-roll-key)"/>
+
+          <!-- Feathered side falloff strictly clipped inside the curved roll (no diagonal corner crease) -->
+          <g filter="url(#cyc-soft)" opacity="0.72">
+            <rect x="292" y="0" width="110" height="580" fill="url(#cyc-roll-edge-l)"/>
+            <rect x="1198" y="0" width="110" height="580" fill="url(#cyc-roll-edge-r)"/>
+          </g>
+
+          <!-- Gentle horizontal cove highlight across the bend -->
+          <ellipse cx="800" cy="656" rx="640" ry="96" fill="url(#cyc-cove-sheen)"/>
+        </svg>
+        <div class="hero-cyc-key"></div>
+        <div class="hero-cyc-fill"></div>
+        <div class="hero-cyc-cursor"></div>
+        <div class="hero-cyc-grain"></div>
+      </div>
       <div class="hero-aura" aria-hidden="true"></div>
       <canvas class="hero-webgl-canvas back" id="hero-webgl-back" aria-hidden="true"></canvas>
       <canvas class="hero-webgl-canvas" id="hero-webgl-front" aria-hidden="true"></canvas>
@@ -4126,6 +4338,11 @@
 
         <div class="hero-stage" aria-label="Interactive 3D Jan Sahayak Terminal">
           <div class="hero-orbit-vp" id="hero-orbit">
+            <div class="kiosk-shadow-stack" id="kiosk-shadow-stack" aria-hidden="true">
+              <div class="kiosk-wall-cast"></div>
+              <div class="kiosk-floor-cast"></div>
+              <div class="kiosk-ao-line"></div>
+            </div>
             <div class="scale-hero">
               <div class="device-3d" id="hero-device-3d" style="transform: rotateX(0deg) rotateY(0deg);">
                 <div class="front-slice" style="transform: translateZ(56px);"></div>
@@ -6018,6 +6235,12 @@
         cy += (ty - cy) * 0.08;
         slab.style.setProperty('--mx', cx.toFixed(2) + '%');
         slab.style.setProperty('--my', cy.toFixed(2) + '%');
+        const sh = document.getElementById('kiosk-shadow-stack');
+        if (sh) {
+          // Push soft cast shadow subtly opposite the studio cursor light
+          const offset = ((50 - cx) / 50) * 14;
+          sh.style.setProperty('--sx', offset.toFixed(2) + 'px');
+        }
         if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
           raf = requestAnimationFrame(tick);
         } else {
