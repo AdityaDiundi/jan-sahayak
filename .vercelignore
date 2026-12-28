@@ -1,5 +1,8 @@
-# Do not bundle confidential or local-only PDFs / large root PNGs to Vercel
+# Do not bundle confidential or local-only PDFs / large root PNGs / demo renders to Vercel
 *.pdf
+*.docx
+demo-video
+Jan_Sahayak_Theory_of_Change.png
 Gemini_Generated_Image_*.png
 .git
 .gitignore

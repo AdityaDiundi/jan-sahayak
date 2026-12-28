@@ -3614,6 +3614,36 @@
       color: var(--muted);
       letter-spacing: 0.02em;
     }
+    /* Physical handoff lip: #why-jan-sahayak overlaps #how-it-works so the kiosk glides out from behind it */
+    #why-jan-sahayak {
+      position: relative;
+      z-index: 4;
+      border-bottom: 1px solid rgba(44, 32, 20, 0.08);
+      box-shadow: 0 22px 42px -28px rgba(44, 32, 20, 0.24);
+    }
+    #how-it-works {
+      position: relative;
+      z-index: 2;
+      overflow: clip;
+    }
+    @media (min-width: 901px) {
+      #how-it-works .ed-head {
+        text-align: left !important;
+        margin: 0 auto 36px 0 !important;
+        max-width: 490px !important;
+      }
+      #how-it-works .ed-sub {
+        text-align: left !important;
+        margin: 12px 0 0 0 !important;
+        max-width: 46ch !important;
+      }
+      #how-it-works .how-workbench {
+        position: relative;
+      }
+      #how-it-works .how-kiosk-wrap {
+        margin-top: -120px;
+      }
+    }
     #how-it-works .how-kiosk-wrap {
       grid-column: span 7;
       position: relative;
@@ -3627,6 +3657,9 @@
       flex-direction: column;
       align-items: flex-end;
       justify-content: center;
+      perspective: 1400px;
+      will-change: transform;
+      transform-origin: center top;
     }
     .how-stage-status {
       display: none !important;
@@ -3643,15 +3676,47 @@
       transform: scale(0.93);
     }
     #how-it-works .how-kiosk-shell {
+      position: relative;
       width: 352px;
-      background: linear-gradient(170deg, #F6F3ED 0%, #E9E3D8 100%);
-      border: 1.5px solid rgba(34, 38, 43, 0.16);
+      background:
+        radial-gradient(120% 85% at 48% 12%, rgba(255, 254, 250, 0.72) 0%, rgba(255, 254, 250, 0) 58%),
+        linear-gradient(172deg, #F6F3EC 0%, #ECE7DC 58%, #E1DAD0 100%);
+      border: none;
       border-radius: 28px;
       padding: 18px 20px 24px;
       box-shadow:
-        0 2px 6px rgba(34, 38, 43, 0.08),
-        0 26px 48px -20px rgba(34, 38, 43, 0.22),
-        inset 0 2px 0 rgba(255, 255, 255, 0.85);
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.94),
+        inset 0 -4px 7px rgba(44, 32, 20, 0.09),
+        0 0 0 1px rgba(44, 34, 24, 0.15),
+        0 18px 34px -14px rgba(44, 32, 20, 0.24),
+        0 3px 8px rgba(44, 32, 20, 0.10);
+    }
+    /* Match hero kiosk bead-blasted matte ceramic texture */
+    #how-it-works .how-kiosk-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0.042;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+    }
+    /* Grounded dark AO contact shadow under the emerging kiosk base */
+    #how-it-works .how-kiosk-shell::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 82%;
+      height: 14px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(28, 20, 12, 0.42) 0%, rgba(44, 32, 20, 0.14) 55%, transparent 82%);
+      filter: blur(5px);
+      z-index: -1;
     }
     #how-it-works .how-kiosk-cam {
       width: 20px;
@@ -4556,7 +4621,7 @@
               <div class="how-rail-hint">Click any step or press the red mic button →</div>
             </div>
 
-            <div class="how-kiosk-wrap" data-parallax="0.22" aria-label="Interactive Jan Sahayak v2 kiosk">
+            <div class="how-kiosk-wrap" id="how-kiosk-emerge" aria-label="Interactive Jan Sahayak v2 kiosk">
               <span class="how-stage-status" id="how-stage-status">OFFLINE EDGE · 1.2S RESPONSE</span>
               <div class="how-kiosk-shell">
                 <div class="how-kiosk-cam" aria-hidden="true"></div>
@@ -6334,6 +6399,23 @@
           const offset = Math.max(-84, Math.min(84, (vh * 0.45 - rect.top) * factor));
           el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
         });
+
+        // Continuous physical handoff: #how-it-works kiosk emerges downward from behind #why-jan-sahayak in the open right lane
+        const howSec = document.getElementById('how-it-works');
+        const howKiosk = document.getElementById('how-kiosk-emerge');
+        if (howSec && howKiosk) {
+          const r = howSec.getBoundingClientRect();
+          const raw = (vh - r.top) / (vh * 0.88);
+          const t = Math.max(0, Math.min(1, raw));
+          const eased = 1 - Math.pow(1 - t, 1.55);
+          const isMobile = window.innerWidth <= 900;
+          const startY = isMobile ? -56 : -340;
+          const settleY = (1 - eased) * startY;
+          const sc = isMobile ? 1 : (0.94 + eased * 0.06);
+          const rx = isMobile ? 0 : ((1 - eased) * 8);
+          howKiosk.style.transform =
+            'translate3d(0,' + settleY.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ') rotateX(' + rx.toFixed(2) + 'deg)';
+        }
       }
 
       window.addEventListener('scroll', () => {
